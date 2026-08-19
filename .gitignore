@@ -49,6 +49,7 @@ next-env.d.ts
 .kilocode
 .playwright-mcp
 skills-lock.json
+AGENTS.md
 
 # Resume (copied from submodule at build time)
 /public/resume
