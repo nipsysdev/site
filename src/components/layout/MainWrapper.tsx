@@ -7,7 +7,6 @@ import { Toaster } from 'sonner';
 import { $isAppMounted, $isAppReady } from '@/stores/app-store';
 import AppSidebar from './AppSidebar';
 import AuroraBackground from './AuroraBackground';
-import Footer from './Footer';
 import TopNav from './TopNav';
 
 export default function MainWrapper({
@@ -32,7 +31,6 @@ export default function MainWrapper({
           <main className="flex w-full min-h-0 flex-1 flex-col overflow-hidden">
             {children}
           </main>
-          <Footer />
         </div>
         <AppSidebar />
       </SidebarProvider>

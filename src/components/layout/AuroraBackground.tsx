@@ -72,7 +72,7 @@ export default function AuroraBackground() {
                 <animate
                   attributeName="baseFrequency"
                   dur="14s"
-                  values="0.010 0.024; 0.026 0.012; 0.014 0.028; 0.010 0.024"
+                  values="0.009 0.022; 0.028 0.011; 0.013 0.030; 0.009 0.022"
                   keyTimes="0; 0.33; 0.66; 1"
                   calcMode="spline"
                   keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"
@@ -91,7 +91,7 @@ export default function AuroraBackground() {
                 <animate
                   attributeName="scale"
                   dur="11s"
-                  values="190; 240; 140; 190"
+                  values="170; 260; 130; 170"
                   keyTimes="0; 0.33; 0.66; 1"
                   calcMode="spline"
                   keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"

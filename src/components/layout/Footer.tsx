@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Typography } from '@nipsys/lsd';
+import { Typography } from '@nipsys/lsd';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/intl';
 
@@ -8,22 +8,52 @@ export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
-    <footer className="flex py-(--lsd-spacing-base) w-full border-t border-(--lsd-border)">
-      <div className="mx-auto flex size-full max-w-[1200px] px-(--lsd-spacing-base) items-center justify-between gap-(--lsd-spacing-largest)">
-        <div className="flex items-center gap-[10px]">
-          <span className="status-dot" aria-hidden="true" />
-          <Typography
-            as="span"
-            variant="label1"
-            className="text-[16px]! text-(--lsd-text-secondary)"
+    <footer className="border-t border-(--lsd-border)/30 py-(--lsd-spacing-small) bg-(--lsd-foreground)/30">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-(--lsd-spacing-small) px-(--lsd-spacing-base) text-center">
+        <Typography as="p" variant="label1" className="text-muted">
+          <a
+            href="https://xav.dev"
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline"
           >
-            {t('availableForContracts')}
-          </Typography>
-        </div>
-
-        <Button asChild variant="filled" size="lg" aria-label={t('getInTouch')}>
-          <Link href="/contact">{t('getInTouch')}</Link>
-        </Button>
+            xav.dev
+          </a>
+          {' · '}
+          <a
+            href="https://xav.gwei.site"
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline"
+          >
+            xav.gwei.site
+          </a>
+          {' · '}
+          <a
+            href="https://xav.gwei.domains"
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline"
+          >
+            xav.gwei.domains
+          </a>
+        </Typography>
+        <Typography as="p" variant="label2" className="text-muted">
+          <a
+            href="https://github.com/nipsysdev/site"
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline"
+          >
+            {t('source')}
+          </a>
+          {' · '}
+          <Link href="/mentions-legales" className="link-underline">
+            {t('legal')}
+          </Link>
+          {' · '}
+          <span>Copyright © 2026 Xavier Saliniere</span>
+        </Typography>
       </div>
     </footer>
   );

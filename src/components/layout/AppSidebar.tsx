@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Button,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -32,6 +33,17 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarContent>
+        <div className="px-(--lsd-spacing-base) pt-(--lsd-spacing-base)">
+          <Link
+            href="/"
+            onClick={() => setOpenMobile(false)}
+            className="inline-block text-[16px] font-semibold leading-none text-(--lsd-text-neutral) transition-colors hover:text-(--lsd-primary)"
+          >
+            <span>xav</span>
+            <span className="text-accent">.</span>
+            <span>dev</span>
+          </Link>
+        </div>
         <SidebarGroup>
           <SidebarGroupLabel>{tHeader('navigation')}</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -58,22 +70,24 @@ export default function AppSidebar() {
                 const isActive = lang === currentLocale;
                 return (
                   <Fragment key={lang}>
-                    <button
-                      type="button"
+                    <Button
+                      variant="ghost"
+                      size="square-sm"
+                      aria-pressed={isActive}
                       onClick={() => {
                         if (lang !== currentLocale) {
                           router.replace(pathname, { locale: lang });
                         }
                         setOpenMobile(false);
                       }}
-                      className={`inline-flex items-center justify-center px-1 transition-colors hover:text-(--lsd-text-neutral) ${
+                      className={`text-sm transition-colors ${
                         isActive
                           ? 'text-(--lsd-primary)'
-                          : 'text-(--lsd-text-secondary)'
+                          : 'text-(--lsd-text-secondary) hover:text-(--lsd-text-neutral)'
                       }`}
                     >
                       {lang.toUpperCase()}
-                    </button>
+                    </Button>
                     {index < arr.length - 1 && (
                       <span aria-hidden className="text-(--lsd-text-secondary)">
                         /

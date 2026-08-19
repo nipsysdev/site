@@ -3,6 +3,7 @@
 import { useStore } from '@nanostores/react';
 import { ScrollArea, Typography } from '@nipsys/lsd';
 import { useEffect, useState } from 'react';
+import Footer from '@/components/layout/Footer';
 import { $isAppReady } from '@/stores/app-store';
 import { $repoTree } from '@/stores/repo-store';
 import {
@@ -45,20 +46,23 @@ export default function TerminalEmulator({
 
   return (
     hasWindow && (
-      <ScrollArea type="always" className="flex-1 min-h-0 w-full">
-        <div className="mx-auto w-full max-w-[1200px] px-(--lsd-spacing-base) py-(--lsd-spacing-largest)">
-          {currentEntry &&
-            (currentEntry.output ? (
-              <currentEntry.output entry={currentEntry} />
-            ) : currentEntry.error ? (
-              <Typography variant="body2" color="destructive">
-                {currentEntry.error}
-              </Typography>
-            ) : isRecognizedCommand(currentEntry.cmdName) ? null : (
-              currentEntry.cmdName && (
-                <UnknownCmdOutput cmdName={currentEntry.cmdName} />
-              )
-            ))}
+      <ScrollArea type="always" className="content flex-1 min-h-0 w-full">
+        <div className="w-full">
+          <div className="max-w-[1200px] mx-auto min-h-[80vh] px-(--lsd-spacing-base) py-(--lsd-spacing-largest) mb-(--lsd-spacing-largest)">
+            {currentEntry &&
+              (currentEntry.output ? (
+                <currentEntry.output entry={currentEntry} />
+              ) : currentEntry.error ? (
+                <Typography variant="body2" color="destructive">
+                  {currentEntry.error}
+                </Typography>
+              ) : isRecognizedCommand(currentEntry.cmdName) ? null : (
+                currentEntry.cmdName && (
+                  <UnknownCmdOutput cmdName={currentEntry.cmdName} />
+                )
+              ))}
+          </div>
+          <Footer />
         </div>
       </ScrollArea>
     )

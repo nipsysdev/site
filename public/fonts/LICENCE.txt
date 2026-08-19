@@ -94,3 +94,18 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER
 DEALINGS IN THE FONT SOFTWARE.
+
+-------------------------------
+APPLICABILITY
+-------------------------------
+The Ubuntu Font Licence Version 1.0 above applies to all font files in
+this directory, including:
+  - UbuntuMono-Regular.woff2
+  - UbuntuMono-Bold.woff2
+  - Ubuntu-Regular.woff2  (proportional, weight 400)
+  - Ubuntu-Medium.woff2   (proportional, weight 500)
+  - Ubuntu-Bold.woff2     (proportional, weight 700)
+
+The Ubuntu and Ubuntu Mono typefaces are licensed under the Ubuntu Font
+Licence, Version 1.0. See https://ubuntu.com/legal/font-licence for
+details.
