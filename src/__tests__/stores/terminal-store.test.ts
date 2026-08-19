@@ -6,10 +6,10 @@ import type { RepoEntry } from '@/lib/repo/types';
 import { createVfs } from '@/lib/repo/vfs';
 import { $cwd, $repoTree } from '@/stores/repo-store';
 import {
+  $lastDisplayedCommand,
   $terminalHistory,
   $terminalHistoryIdx,
   $terminalHistoryVisibleIdx,
-  $lastDisplayedCommand,
   $terminalInput,
   $terminalInputReadOnly,
   $terminalKeyEvent,
