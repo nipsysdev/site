@@ -3,15 +3,6 @@
     "title": "Xavier Saliniere",
     "description": "Mon site personnel et décentralisé"
   },
-  "Core": {
-    "menu": "menu",
-    "exit": "quitter",
-    "or": "ou",
-    "na": "N/A",
-    "back": "retour",
-    "backspace": "BACKSPACE",
-    "ctrlc": "CTRL+C"
-  },
   "Pages": {
     "welcome": "bienvenue",
     "whoami": "qui suis-je",
@@ -20,28 +11,16 @@
     "contact": "contact",
     "resume": "cv"
   },
-  "logosDelivery": {
-    "connected": "Connecté",
-    "connecting": "Connexion...",
-    "disconnected": "Déconnecté"
-  },
   "Header": {
     "languageSelector": "Sélecteur de langue",
-    "switchToLightMode": "Passer au mode jour",
-    "switchToDarkMode": "Passer au mode nuit",
     "navigation": "Navigation",
     "menuTrigger": "Ouvrir le menu",
-    "language": "Langue"
+    "language": "Langue",
+    "cta": "Me contacter"
   },
   "Footer": {
-    "availableForContracts": "disponible pour des contrats",
-    "getInTouch": "me contacter"
-  },
-  "Sidebar": {
-    "p2pMessaging": "Logos Delivery",
-    "aboutSite": "À propos de ce site",
-    "checkOutCode": "Voir son code",
-    "andItsUI": "et sa lib UI !"
+    "source": "Source",
+    "legal": "Mentions légales"
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
@@ -87,7 +66,6 @@
   "Terminal": {
     "unknownCmdErr": "commande non reconnue",
     "noMatch": "aucune correspondance",
-    "visitor": "visiteur",
     "cmds": {
       "build-info": {
         "description": "Afficher la date du build et les informations de déploiement"
@@ -127,9 +105,109 @@
       }
     }
   },
-  "Welcome": {
-    "heroLine1": "Bonjour, je suis Xav.",
-    "heroLine2": "Je développe des agents IA pour le support client, l'automatisation des flux de travail et la gestion des connaissances internes."
+  "HomePage": {
+    "hero": {
+      "greeting": "Bonjour, je suis",
+      "name": "Xavier",
+      "subtitle": "Je conçois des logiciels qui redonnent aux gens le contrôle sur leur vie numérique."
+    },
+    "projects": {
+      "heading": "Ce que je construis",
+      "anymatter": {
+        "name": "AnyMatter",
+        "status": "En développement",
+        "tagline": "L'assistant de boîte de réception qui ne passe jamais par le cloud.",
+        "pitch": "Tri intelligent, résumés matinaux, relances que vous auriez autrement manquées — le tout traité entièrement sur votre Mac. Rien n'est envoyé nulle part.",
+        "cta": "Explorer AnyMatter.ai"
+      },
+      "anymaps": {
+        "name": "AnyMaps",
+        "status": "Phase initiale",
+        "tagline": "La plateforme cartographique qui n'appartient à personne — donc à tout le monde.",
+        "pitch": "Une carte pensée d'abord hors ligne, façonnée par ceux qui l'utilisent. N'importe qui peut y contribuer ou construire dessus — mais la plateforme garantit que chaque ajout dit clairement ce qu'il demande de vous, et c'est vous qui décidez de l'ajouter ou non.",
+        "cta": "Voir sur GitHub"
+      }
+    },
+    "principles": {
+      "heading": "Comment je construis",
+      "cta": "En savoir plus",
+      "items": [
+        {
+          "title": "Un logiciel qui ne dépend d'aucun serveur tiers — ni même d'internet.",
+          "description": "Vos outils continuent de fonctionner, avec ou sans connexion. Pas de panne de cloud, pas de maintenance de serveur, pas de permission à demander."
+        },
+        {
+          "title": "Partager ses données ne devrait pas vouloir dire les abandonner.",
+          "description": "Quand vous choisissez de partager, vos données peuvent transiter par n'importe quel réseau et vivre sur n'importe quelle machine — mais vous seul décidez qui peut réellement les lire. Le chiffrement de bout en bout garantit qu'elles restent les vôtres, même hors de votre machine."
+        },
+        {
+          "title": "Un logiciel que vous pouvez vérifier, pas seulement croire.",
+          "description": "Du code source que vous pouvez inspecter, auditer et comprendre — par vous, par un auditeur, par n'importe qui. Non pas espérer que le logiciel fait ce qu'il faut — savoir qu'il le fait."
+        }
+      ]
+    },
+    "workWithMe": {
+      "heading": "Retours de collègues",
+      "linkedinLabel": "Profil LinkedIn",
+      "testimonials": {
+        "one": {
+          "quote": "Il livrait constamment des solutions de grande qualité, tout en gardant en tête les objectifs métier et l'expérience utilisateur.",
+          "author": "Juan Fernando Carrillo",
+          "role": "AI Technical Product Manager, Bell"
+        },
+        "two": {
+          "quote": "Quelqu'un sur qui l'équipe pouvait toujours compter pour livrer des résultats de grande qualité.",
+          "author": "Anne Laurice Peralta",
+          "role": "Software Developer"
+        }
+      }
+    },
+    "techStack": {
+      "heading": "Stack technique",
+      "items": {
+        "rust": {
+          "label": "Rust",
+          "what": "Un langage de programmation aussi rapide que le C++, sans les plantages ni les fuites de mémoire."
+        },
+        "tauri": {
+          "label": "Tauri",
+          "what": "Un framework pour construire des applications de bureau et mobiles minuscules, économes en mémoire et instantanées au démarrage."
+        },
+        "react": {
+          "label": "React",
+          "what": "Une bibliothèque pour construire des interfaces utilisateur à partir de pièces réutilisables."
+        },
+        "deno": {
+          "label": "Deno",
+          "what": "Un runtime où le code ne peut faire que ce qu'il déclare nécessiter — aucun accès aux fichiers à votre insu, aucun appel réseau inattendu."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "Un runtime qui gère des milliers de tâches en même temps, rendant possibles les fonctionnalités en temps réel."
+        },
+        "mlx": {
+          "label": "MLX",
+          "what": "Un framework pour faire tourner l'IA sur Apple Silicon. Pas de cloud, pas de clé d'API, vos données ne quittent jamais votre machine."
+        },
+        "ipfs": {
+          "label": "IPFS",
+          "what": "Un protocole où les fichiers vivent dans un réseau décentralisé plutôt que sur un seul serveur — retrouvés par ce qu'ils contiennent, pas par l'endroit où ils sont stockés."
+        },
+        "logos": {
+          "label": "Logos Stack",
+          "what": "Une stack technique pour des applications qui communiquent entre elles sans serveur intermédiaire — messages, stockage et transactions qui restent privés par défaut."
+        },
+        "wireguard": {
+          "label": "WireGuard",
+          "what": "Un protocole qui connecte vos appareils comme s'ils étaient côte à côte — rapide, simple, avec un chiffrement moderne et robuste intégré."
+        }
+      }
+    },
+    "closing": {
+      "line": "Parlons-en.",
+      "body": "Un projet, une collaboration, ou quelque chose dont vous pensez que je devrais être au courant — je suis ouvert.",
+      "cta": "Lancez la conversation"
+    }
   },
   "BuildInfo": {
     "buildTimeLabel": "Date du build",
@@ -139,16 +217,13 @@
     "gateways": "Passerelles",
     "cidResolving": "Résolution…",
     "cidUnavailable": "CID indisponible",
-    "unknown": "Inconnu",
-    "notConfigured": "Non configuré"
+    "unknown": "Inconnu"
   },
   "Status": {
     "title": "Statut",
     "subtitle": "État des services que je suis fier d'auto-héberger",
-    "connectionStatus": "État de la connexion",
     "loading": "Connexion à Logos Delivery...",
     "waitingForHeartbeats": "En attente de heartbeats...",
-    "errorLabel": "Erreur",
     "lastChecked": "Vu",
     "noStatusMessage": "Aucun message de statut disponible",
     "healthcheckPrefix": "Les vérifications de l'état des services sont effectuées par",
@@ -180,7 +255,7 @@
     "title": "Galerie",
     "subtitle": "Voici les dernières photos que j'ai publiées sur Pixelfed",
     "loading": "Connexion à Logos Delivery...",
-    "notFound": "Aucune publication trouvé.",
+    "notFound": "Aucune publication trouvée.",
     "waitingForFeed": "En attente du flux de publication...",
     "viewOnPixelfed": "Voir sur Pixelfed",
     "feedPrefix": "Le flux Pixelfed est fourni par",

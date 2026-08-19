@@ -27,14 +27,7 @@
   background-color: var(--lsd-background);
   overflow: hidden;
   isolation: isolate;
-
-  /* Glow core alpha — dark default (electric cyan in the void). */
   --glow-alpha: 0.6;
-}
-
-/* Light mode: visibly cyan-tinted bloom on cool paper. */
-.light .aurora-root {
-  --glow-alpha: 0.7;
 }
 
 /* The blurred glow layer — oversized so the soft fade happens before the clip edge. */
@@ -77,6 +70,18 @@
     aurora-pulse 9s ease-in-out 300ms infinite alternate;
 }
 
+/* Ready-state glow position. The @property initial (70%/55%) places the glow on
+   the right side — which is where it stays on mobile. On desktop the homepage
+   is a hero | gap | projects split, so the glow centers in the gap. Matches the
+   @nipsys/lsd useIsMobile breakpoint (< 768px = mobile). Mobile keeps the
+   inherited 70%/55% side position. */
+@media (min-width: 768px) {
+  .aurora-root.is-ready {
+    --light-x: 70%;
+    --light-y: 55%;
+  }
+}
+
 .aurora-canvas-wrap svg {
   display: block;
   width: 100%;
@@ -94,13 +99,13 @@
      For future per-page "relight" glide, re-add: transition: --light-x 300ms ease-in-out, --light-y 300ms ease-in-out; */
 }
 
-/* Tilt: rotates the entire glow so the long axis goes diagonal
-   instead of horizontal. Transform-box: fill-box + transform-origin: center
-   ensures the rotation pivots around the ellipse's own center. */
+/* Tilt: the long axis goes diagonal instead of horizontal and now slowly
+   sweeps the arc (aurora-tilt). transform-box: fill-box + transform-origin:
+   center ensures the rotation pivots around the ellipse's own center. */
 .aurora-rotate {
   transform-box: fill-box;
   transform-origin: center;
-  transform: rotate(-25deg);
+  animation: aurora-tilt 17s ease-in-out infinite alternate;
 }
 
 /* Ambient breathing: slow scale + tiny drift so the scene breathes when idle. */
@@ -119,7 +124,6 @@
   left: 50%;
   transform: translate(-50%, -50%);
   color: var(--lsd-background);
-  text-shadow: none;
   font-size: 1.2rem;
   letter-spacing: 0.15em;
   z-index: 1;
@@ -171,7 +175,19 @@
     transform: scale(1) translate(0%, 0%);
   }
   100% {
-    transform: scale(1.06) translate(1.5%, -1%);
+    transform: scale(1.15) translate(4%, -3.5%);
+  }
+}
+
+/* Orientation sweep: the diagonal tilt oscillates so the long axis of the
+   glow breathes across a wider arc. fill-box + center origin keeps it
+   pivoting around its own center (positioning via .aurora-light is untouched). */
+@keyframes aurora-tilt {
+  0% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(-42deg);
   }
 }
 
@@ -214,22 +230,25 @@
   }
 }
 
-/* Gentle alpha breathe (9s). */
+/* Glow breathing (9s): opacity + size pulse so the glow visibly inhales and
+   exhales. opacity floor (0.58) keeps it from vanishing (multiplied with
+   --glow-alpha 0.6 → ~0.35 at dimmest). 0%/100% match for seamless loop. */
 @keyframes aurora-pulse {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
+  0%,
   100% {
     opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(1.05);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .aurora-canvas-wrap {
     opacity: 1;
+    /* biome-ignore lint/complexity/noImportantStyles: forced motion halt for reduced-motion users; the higher-specificity phase rules win otherwise */
     animation: none !important;
   }
 
@@ -239,19 +258,24 @@
   }
 
   .aurora-breathe {
-    animation: none !important;
+    animation: none;
+  }
+
+  .aurora-rotate {
+    animation: none;
+    transform: rotate(-25deg);
   }
 
   .aurora-light {
-    transition: none !important;
+    transition: none;
   }
 
   .aurora-loading-text {
-    animation: none !important;
+    animation: none;
     opacity: 0.7;
   }
 
   .aurora-loading-text > span {
-    animation: none !important;
+    animation: none;
   }
 }

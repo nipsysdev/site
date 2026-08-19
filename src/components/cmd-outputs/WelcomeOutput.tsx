@@ -1,21 +1,24 @@
 'use client';
 
-import { Typography } from '@nipsys/lsd';
-import { useTranslations } from 'next-intl';
+import ClosingCTA from '@/components/home/ClosingCTA';
+import HeroSection from '@/components/home/HeroSection';
+import PrinciplesSection from '@/components/home/PrinciplesSection';
+import ProofSection from '@/components/home/ProofSection';
+import TechStackSection from '@/components/home/TechStackSection';
+import WorkSection from '@/components/home/WorkSection';
 
 export default function WelcomeOutput() {
-  const t = useTranslations('Welcome');
   return (
     <div
-      className="flex flex-col gap-(--lsd-spacing-small)"
       data-prevent-terminal-focus
+      className="flex w-full flex-col gap-(--lsd-spacing-section)"
     >
-      <Typography as="h1" variant="display2" color="primary">
-        {t('heroLine1')}
-      </Typography>
-      <Typography as="p" variant="h3" color="secondary">
-        {t('heroLine2')}
-      </Typography>
+      <HeroSection />
+      <WorkSection />
+      <PrinciplesSection />
+      <TechStackSection />
+      <ProofSection />
+      <ClosingCTA />
     </div>
   );
 }

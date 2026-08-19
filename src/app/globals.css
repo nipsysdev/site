@@ -5,16 +5,139 @@
   --lsd-font-mono:
     var(--font-ubuntu-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, "Liberation Mono", "Courier New", monospace;
-  /* Legibility halo for text over the aurora — adaptive: pulls the backdrop
-     away from the text color while preserving its hue, instead of stamping the
-     flat bg color. Self-limiting (only reads where text crosses the glow).
-     Dark-mode default below; light mode overrides via .light. */
-  --text-halo: 0 0 2px rgba(246, 242, 234, 0.9);
+  --lsd-font-sans:
+    var(--font-ubuntu), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  /* Legibility halo for text over the aurora — follows the background token
+     so it stays correct if the theme ever changes. */
+  --text-halo: 0 0 15px var(--lsd-background);
+
+  /* Homepage rhythm. App-level values — the lsd spacing scale tops out below
+     section scale. Defined unlayered so they can be consumed as plain CSS
+     variables from Tailwind arbitrary values, e.g. gap-(--lsd-spacing-section). */
+  --lsd-spacing-section: 6rem; /* between major homepage sections */
+  --lsd-content-width: 700px; /* reading-measure sections on the homepage */
 }
 
 html {
   font-family: var(--lsd-font-mono);
+}
+
+.content {
   text-shadow: var(--text-halo);
+}
+
+.font-proportional {
+  font-family: var(--lsd-font-sans);
+}
+
+/* Brand-accent text. Unlayered so it overrides LSD's layered color utilities
+   (e.g. Typography's default text-neutral) without resorting to !important. */
+.text-accent {
+  color: var(--lsd-primary);
+}
+
+/* Inline text links. Reserved for AA-safe link TEXT on the paper background —
+   the brand primary (#0077b3, ~4.4:1) fails AA contrast, so links use the
+   darker hover tone. Blue buttons/CTAs keep using --lsd-primary. Unlayered so
+   it overrides LSD layered color utilities. */
+.text-link {
+  color: var(--lsd-primary-hover);
+}
+
+/* Muted text. Unlayered so it overrides LSD layered color utilities — needed
+   because consumer color utilities load before @nipsys/lsd/css. */
+.text-muted {
+  color: var(--lsd-text-muted);
+}
+
+/*
+ * LSD Card tuning. Unlayered so it beats LSD's @layer utilities.
+ *
+ * Padding — LSD puts padding on the Card sub-sections via generic layered
+ * utilities (lsd:px/py/pb/pt → --lsd-spacing-larger = 1.5rem); the Card itself
+ * has no padding. Overriding the shared class or token would shrink padding
+ * app-wide, so we target the sub-sections by data-slot and halve the value:
+ * --lsd-spacing-small (0.75rem) is exactly half of --lsd-spacing-larger.
+ * Overriding the logical padding-inline/padding-block here also beats the
+ * layered physical pb/pt because unlayered > layered regardless of
+ * logical/physical.
+ *
+ * `:not(.p-0)` on card-content — an unlayered padding rule would otherwise beat
+ * the layered Tailwind `p-0` utility that consumers use for flush layouts (e.g.
+ * GalleryOutput's edge-to-edge image), forcing 12px padding. Excluding `.p-0`
+ * lets deliberate zero-padding layouts win again. Applied to card-content only;
+ * header/footer have no p-0 usage, so they stay minimal.
+ *
+ * card-content flex-grow — LSD's Card already declares `lsd:flex lsd:flex-col`
+ * (display:flex + flex-direction:column) in the component, and nothing here
+ * competes with it, so we don't re-declare those. We only grow the content area
+ * so footers pin to the bottom of equal-height cards in card grids
+ * (e.g. WorkSection's `grid-cols-1 sm:grid-cols-2` with `h-full` cards).
+ *
+ * card-footer justify-content — LSD already sets `display: flex` (lsd:flex) on
+ * the footer; we only add the horizontal alignment to push footer content (CTAs)
+ * to the right.
+ */
+[data-slot="card-header"],
+[data-slot="card-content"]:not(.p-0),
+[data-slot="card-footer"] {
+  padding-inline: var(--lsd-spacing-small);
+  padding-block: var(--lsd-spacing-small);
+}
+
+[data-slot="card-content"] {
+  flex-grow: 1;
+}
+
+[data-slot="card-footer"] {
+  justify-content: flex-end;
+}
+
+/*
+ * LSD Button: give the transparent-background variants a solid foreground
+ * surface so non-filled chrome buttons (outlined / outlined-rounded / ghost /
+ * ghost-rounded) read as solid subtles instead of borderless ghosts. Unlayered
+ * so it beats LSD's @layer utilities — `lsd:bg-transparent` is layered
+ * (background-color:#0000), so an unlayered rule wins without !important.
+ *
+ * Mechanism note — LSD buttons carry NO `data-slot` and NO `data-variant`
+ * attribute; variants are pure cva class strings (see
+ * @nipsys/lsd button/types.js:6-18), so the suggested
+ * `[data-slot="button"][data-variant=...]` shape is not expressible. We instead
+ * target the shared `lsd:bg-transparent` utility that the transparent variants
+ * emit, and let per-variant classes carry the intent:
+ *
+ *  - `filled` / `filled-rounded` keep --lsd-primary: they emit `lsd:bg-lsd-primary`,
+ *    not `lsd:bg-transparent`, so this rule never matches them. `destructive` /
+ *    `success` and their rounded siblings keep their semantic fills the same way
+ *    — they are deliberately left intact (overwriting them to foreground would
+ *    destroy their meaning).
+ *  - `link` is excluded via `:not(.lsd\:underline)`: it is the only variant with
+ *    the always-on `lsd:underline` class (the base uses `lsd:hover:underline`),
+ *    so it stays transparent as inline text rather than gaining a chrome fill.
+ *
+ * Note: cva's default variant IS `filled` (button/types.js:29), so a bare
+ * <Button> is DOM-identical to <Button variant="filled"> — "default foreground,
+ * filled primary" cannot be distinguished, so filled-family buttons remain
+ * primary by design and the override only materializes on the transparent
+ * chrome variants.
+ *
+ * Badge exclusion — the bare `lsd:bg-transparent` selector above ALSO matched
+ * outlined/ghost LSD Badges (badge/types.js:8 emits `lsd:bg-transparent` for the
+ * outlined variant, with no `lsd:underline`), forcing their background to
+ * --lsd-foreground. That is a latent footgun: today it is invisible because
+ * badges sit on foreground cards, but it would break the moment a badge lands
+ * on a non-foreground surface. We exclude badges via their `data-slot="badge"`
+ * marker (Badge.js:28 stamps `data-slot: "badge"` on every badge; Buttons carry
+ * NO data-slot — see Button.js). This is more robust than scoping by element
+ * type (`button`/`a`), which would mis-fire on an `asChild` Badge rendered as an
+ * `<a>` (Slot forwards the merged classes). Specificity: the refined selector is
+ * (0,3,0), unlayered, so it still beats LSD's layered `lsd:bg-transparent`
+ * (0,1,0) for buttons while badges fall back to LSD's transparent utility.
+ */
+.lsd\:bg-transparent:not(.lsd\:underline):not([data-slot="badge"]) {
+  background-color: var(--lsd-foreground);
 }
 
 .status-dot {
@@ -49,9 +172,9 @@ html {
 }
 
 .prompt-cursor--hollow {
-  background-color: transparent !important;
+  background-color: transparent;
   border: 1px solid var(--lsd-primary);
-  animation: none !important;
+  animation: none;
 }
 
 .prompt-cursor--solid {
@@ -61,6 +184,55 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .prompt-cursor {
+    animation: none;
+  }
+}
+
+/* Homepage: fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Never keep content invisible from someone tabbing into it before reveal. */
+.fade-in:not(.is-visible):focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* Links: plain (non-animated) underline on hover and keyboard focus. */
+.link-underline:hover,
+.link-underline:focus-visible {
+  text-decoration: underline;
+}
+
+/* Homepage: tech stack spotlight — crossfade on tech change */
+@keyframes tech-spotlight-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tech-spotlight-content {
+  animation: tech-spotlight-fade 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-in.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tech-spotlight-content {
     animation: none;
   }
 }

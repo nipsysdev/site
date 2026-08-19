@@ -8,7 +8,7 @@
   --lsd-text-secondary: #36332b;
   --lsd-background: #f6f2ea;
   --lsd-foreground: #efeadf;
-  --lsd-border: rgba(224, 213, 194, 0.8);
+  --lsd-border: #0000004d;
   --lsd-destructive: #b91c1c;
   --lsd-text-destructive: #b91c1c;
   --lsd-success: #047857;
@@ -17,6 +17,8 @@
   --lsd-text-warning: #a03d0a;
   --lsd-info: #1d4ed8;
   --lsd-text-info: #1d4ed8;
+  --lsd-text-muted: #6b6b6b;
+  --lsd-primary-hover: #005f8f;
   color: var(--lsd-text-neutral);
   background-color: var(--lsd-background);
 }

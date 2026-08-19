@@ -3,15 +3,6 @@
     "title": "xav.dev",
     "description": "My personal and decentralized website"
   },
-  "Core": {
-    "menu": "menu",
-    "exit": "exit",
-    "or": "or",
-    "na": "N/A",
-    "back": "back",
-    "backspace": "BACKSPACE",
-    "ctrlc": "CTRL+C"
-  },
   "Pages": {
     "welcome": "Welcome",
     "whoami": "About me",
@@ -20,28 +11,16 @@
     "contact": "Contact",
     "resume": "Resume"
   },
-  "logosDelivery": {
-    "connected": "Connected",
-    "connecting": "Connecting...",
-    "disconnected": "Disconnected"
-  },
   "Header": {
     "languageSelector": "Language selector",
-    "switchToLightMode": "Switch to light mode",
-    "switchToDarkMode": "Switch to dark mode",
     "navigation": "Navigation",
     "menuTrigger": "Toggle menu",
-    "language": "Language"
+    "language": "Language",
+    "cta": "Get in touch"
   },
   "Footer": {
-    "availableForContracts": "Available for contracts",
-    "getInTouch": "Get in touch"
-  },
-  "Sidebar": {
-    "p2pMessaging": "Logos Delivery",
-    "aboutSite": "About this site",
-    "checkOutCode": "Check out its code",
-    "andItsUI": "and its UI!"
+    "source": "Source code",
+    "legal": "Legal notice"
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
@@ -87,7 +66,6 @@
   "Terminal": {
     "unknownCmdErr": "command not recognized",
     "noMatch": "no match",
-    "visitor": "visitor",
     "cmds": {
       "build-info": {
         "description": "Show build timestamp and deployment info"
@@ -127,9 +105,109 @@
       }
     }
   },
-  "Welcome": {
-    "heroLine1": "Hi, I'm Xav.",
-    "heroLine2": "I build AI agents for customer support, workflow automation, and internal knowledge."
+  "HomePage": {
+    "hero": {
+      "greeting": "Hello, I'm",
+      "name": "Xavier",
+      "subtitle": "I build software that gives people control over their digital lives."
+    },
+    "projects": {
+      "heading": "See what I'm building",
+      "anymatter": {
+        "name": "AnyMatter",
+        "status": "In development",
+        "tagline": "The inbox assistant that never sees the cloud.",
+        "pitch": "Smart triage, morning briefings, follow-ups you'd otherwise miss — processed entirely on your Mac. Nothing gets uploaded.",
+        "cta": "Explore AnyMatter.ai"
+      },
+      "anymaps": {
+        "name": "AnyMaps",
+        "status": "Early development",
+        "tagline": "The map platform that nobody owns — so everyone can.",
+        "pitch": "An offline-first map shaped by the people who use it. Anyone can contribute or build on it — but the platform ensures every addition is upfront about what it asks of you, and you choose whether to add it.",
+        "cta": "Track development on GitHub"
+      }
+    },
+    "principles": {
+      "heading": "How I build",
+      "cta": "Learn more",
+      "items": [
+        {
+          "title": "Software that doesn't depend on someone else's server — or the internet at all.",
+          "description": "Your tools keep working whether the connection does or not. No cloud outages, no server maintenance, no permission to ask."
+        },
+        {
+          "title": "Sharing data shouldn't mean surrendering it.",
+          "description": "When you choose to share, your data can pass through any network and live on any machine — but only you decide who can actually read it. End-to-end encryption keeps it yours, even off your machine."
+        },
+        {
+          "title": "Software you can verify, not just trust.",
+          "description": "Source code you can inspect, audit, and understand — by you, by an auditor, by anyone. Not hoping the software does the right thing — so you can know it does."
+        }
+      ]
+    },
+    "workWithMe": {
+      "heading": "Words from colleagues",
+      "linkedinLabel": "LinkedIn profile",
+      "testimonials": {
+        "one": {
+          "quote": "He consistently delivered high-quality solutions while keeping both business goals and user experience in mind.",
+          "author": "Juan Fernando Carrillo",
+          "role": "AI Technical Product Manager, Bell"
+        },
+        "two": {
+          "quote": "Someone the team could always rely on to deliver high-quality results.",
+          "author": "Anne Laurice Peralta",
+          "role": "Software Developer"
+        }
+      }
+    },
+    "techStack": {
+      "heading": "Tech Stack",
+      "items": {
+        "rust": {
+          "label": "Rust",
+          "what": "A programming language that runs as fast as C++ without the crashes and memory leaks."
+        },
+        "tauri": {
+          "label": "Tauri",
+          "what": "A framework for building apps across desktop and mobile that are tiny, light on memory, and start instantly."
+        },
+        "react": {
+          "label": "React",
+          "what": "A library for building user interfaces from reusable pieces."
+        },
+        "deno": {
+          "label": "Deno",
+          "what": "A runtime where code can only do what it declares it needs — no hidden file access, no surprise network calls."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "A runtime that handles thousands of tasks at the same time, making real-time features possible."
+        },
+        "mlx": {
+          "label": "MLX",
+          "what": "A framework for running AI on Apple Silicon. No cloud, no API keys, your data never leaves your machine."
+        },
+        "ipfs": {
+          "label": "IPFS",
+          "what": "A protocol where files live across a decentralized network instead of a single server — found by what they contain, not where they're stored."
+        },
+        "logos": {
+          "label": "Logos Stack",
+          "what": "A technology stack for apps that talk to each other without a server in the middle — messages, storage, and transactions that stay private by default."
+        },
+        "wireguard": {
+          "label": "WireGuard",
+          "what": "A protocol for connecting your devices as if they sat next to each other — fast, simple, and with strong, modern encryption built in."
+        }
+      }
+    },
+    "closing": {
+      "line": "Let's talk.",
+      "body": "Whether it's a project, a collaboration, or something you think I should hear about — I'm open.",
+      "cta": "Start the conversation"
+    }
   },
   "BuildInfo": {
     "buildTimeLabel": "Build Time",
@@ -139,16 +217,13 @@
     "gateways": "Gateways",
     "cidResolving": "Resolving…",
     "cidUnavailable": "CID unavailable",
-    "unknown": "Unknown",
-    "notConfigured": "Not configured"
+    "unknown": "Unknown"
   },
   "Status": {
     "title": "Status",
     "subtitle": "Status of the services that I proudly self-host",
-    "connectionStatus": "Connection Status",
     "loading": "Connecting to Logos Delivery...",
     "waitingForHeartbeats": "Waiting for heartbeats...",
-    "errorLabel": "Error",
     "lastChecked": "Seen",
     "noStatusMessage": "No status message available",
     "healthcheckPrefix": "Healthchecks are performed by",
