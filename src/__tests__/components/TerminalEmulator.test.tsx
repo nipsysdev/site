@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildCommandEntry } from '@/__tests__/fixtures/terminal-fixtures';
 import TerminalEmulator from '@/components/terminal/TerminalEmulator';
@@ -10,6 +11,16 @@ import {
 } from '@/stores/terminal-store';
 import type { CommandEntry } from '@/types/terminal';
 import { Command } from '@/types/terminal';
+
+vi.mock('next-intl', () => ({
+  useTranslations: vi.fn(() => (key: string) => key),
+}));
+
+vi.mock('@/i18n/intl', () => ({
+  Link: ({ href, children }: { href: string; children: ReactNode }) => (
+    <a href={href}>{children}</a>
+  ),
+}));
 
 vi.mock('@nanostores/react', () => ({
   useStore: vi.fn((store) => store.get()),
