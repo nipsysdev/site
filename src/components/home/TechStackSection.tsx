@@ -7,7 +7,8 @@ import FadeIn from '@/components/home/FadeIn';
 import { TECH_ICON_NAMES, TechIcon } from '@/components/home/tech-icons';
 import { useInView } from '@/hooks/useInView';
 
-const AUTO_ADVANCE_MS = 5000;
+// Full rotation stays around one minute: 15 tabs × 4 s = 60 s.
+const AUTO_ADVANCE_MS = 4000;
 const TECH_COUNT = TECH_ICON_NAMES.length;
 const PANEL_ID = 'techstack-panel';
 

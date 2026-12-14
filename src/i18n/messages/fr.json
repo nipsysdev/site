@@ -141,6 +141,50 @@
       "heading": "Stack technique",
       "lede": "Je suis spécialisé dans les outils conçus pour la sécurité, la performance et la décentralisation.",
       "items": {
+        "typescript": {
+          "label": "TypeScript",
+          "what": "Un langage qui ajoute un système de types à JavaScript, pour repérer les erreurs avant que le code ne s'exécute."
+        },
+        "vue": {
+          "label": "Vue",
+          "what": "Un framework pour construire des interfaces utilisateur, des petits composants aux grandes applications."
+        },
+        "angular": {
+          "label": "Angular",
+          "what": "Un framework pour construire de grandes applications, avec la structure et les conventions intégrées."
+        },
+        "react": {
+          "label": "React",
+          "what": "Une bibliothèque pour construire des interfaces utilisateur à partir de pièces réutilisables."
+        },
+        "nextjs": {
+          "label": "Next.js",
+          "what": "Le framework React avec lequel ce site est construit — il gère les pages, le routage et le rendu."
+        },
+        "vite": {
+          "label": "Vite",
+          "what": "Un outil de build qui sert le code pendant le développement et produit le bundle de production."
+        },
+        "tailwindcss": {
+          "label": "Tailwind CSS",
+          "what": "Un framework CSS où le design s'écrit directement dans le HTML, avec des classes utilitaires."
+        },
+        "pinia": {
+          "label": "Pinia",
+          "what": "La gestion d'état pour Vue — un espace partagé où les composants lisent et mettent à jour les mêmes données."
+        },
+        "cypress": {
+          "label": "Cypress",
+          "what": "Un outil de test qui pilote l'application dans un vrai navigateur et vérifie qu'elle fonctionne de bout en bout."
+        },
+        "playwright": {
+          "label": "Playwright",
+          "what": "Un outil de test pour les tests end-to-end dans de vrais navigateurs, avec prise en charge de Chromium, Firefox et WebKit."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "Un runtime qui gère des milliers de tâches en même temps et rend possibles les fonctionnalités en temps réel."
+        },
         "rust": {
           "label": "Rust",
           "what": "Un langage de programmation aussi rapide que le C++, sans plantages ni fuites de mémoire."
@@ -149,18 +193,6 @@
           "label": "Tauri",
           "what": "Un framework pour construire des applications de bureau et mobiles minuscules, économes en mémoire et instantanées au démarrage."
         },
-        "react": {
-          "label": "React",
-          "what": "Une bibliothèque pour construire des interfaces utilisateur à partir de pièces réutilisables."
-        },
-        "deno": {
-          "label": "Deno",
-          "what": "Un runtime où le code ne peut faire que ce qu'il déclare nécessiter — aucun accès aux fichiers à votre insu, aucun appel réseau inattendu."
-        },
-        "node": {
-          "label": "Node.js",
-          "what": "Un runtime qui gère des milliers de tâches en même temps et rend possibles les fonctionnalités en temps réel."
-        },
         "mlx": {
           "label": "MLX",
           "what": "Un framework pour faire tourner l'IA sur Apple Silicon. Pas de cloud, pas de clé d'API, vos données ne quittent jamais votre machine."
@@ -168,14 +200,6 @@
         "ipfs": {
           "label": "IPFS",
           "what": "Un protocole où les fichiers sont répartis sur un réseau décentralisé plutôt que stockés sur un seul serveur — on les retrouve par leur contenu, pas par leur emplacement."
-        },
-        "logos": {
-          "label": "Logos Stack",
-          "what": "Une stack technique pour des applications qui communiquent entre elles sans serveur intermédiaire — messages, stockage et transactions qui restent privés par défaut."
-        },
-        "wireguard": {
-          "label": "WireGuard",
-          "what": "Un protocole qui connecte vos appareils comme s'ils étaient côte à côte — rapide, simple, avec un chiffrement moderne et robuste intégré."
         }
       }
     },

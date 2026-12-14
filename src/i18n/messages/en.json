@@ -141,6 +141,50 @@
       "heading": "Tech Stack",
       "lede": "I specialize in tools designed for safety, performance, and decentralization.",
       "items": {
+        "typescript": {
+          "label": "TypeScript",
+          "what": "A language that adds a type system to JavaScript, so errors are caught before the code runs."
+        },
+        "vue": {
+          "label": "Vue",
+          "what": "A framework for building user interfaces, from small components to large applications."
+        },
+        "angular": {
+          "label": "Angular",
+          "what": "A framework for building large applications, with structure and conventions built in."
+        },
+        "react": {
+          "label": "React",
+          "what": "A library for building user interfaces from reusable pieces."
+        },
+        "nextjs": {
+          "label": "Next.js",
+          "what": "The React framework this site is built with — it handles pages, routing and rendering."
+        },
+        "vite": {
+          "label": "Vite",
+          "what": "A build tool that serves code during development and bundles it for production."
+        },
+        "tailwindcss": {
+          "label": "Tailwind CSS",
+          "what": "A CSS framework where the design is written directly in the HTML with utility classes."
+        },
+        "pinia": {
+          "label": "Pinia",
+          "what": "State management for Vue — a shared place where components read and update the same data."
+        },
+        "cypress": {
+          "label": "Cypress",
+          "what": "A test runner that drives the app in a real browser to verify it works end to end."
+        },
+        "playwright": {
+          "label": "Playwright",
+          "what": "A test runner for end-to-end tests in real browsers, with support for Chromium, Firefox and WebKit."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "A runtime that handles thousands of tasks at the same time, making real-time features possible."
+        },
         "rust": {
           "label": "Rust",
           "what": "A programming language that runs as fast as C++ without the crashes and memory leaks."
@@ -149,18 +193,6 @@
           "label": "Tauri",
           "what": "A framework for building apps across desktop and mobile that are tiny, light on memory, and start instantly."
         },
-        "react": {
-          "label": "React",
-          "what": "A library for building user interfaces from reusable pieces."
-        },
-        "deno": {
-          "label": "Deno",
-          "what": "A runtime where code can only do what it declares it needs — no hidden file access, no surprise network calls."
-        },
-        "node": {
-          "label": "Node.js",
-          "what": "A runtime that handles thousands of tasks at the same time, making real-time features possible."
-        },
         "mlx": {
           "label": "MLX",
           "what": "A framework for running AI on Apple Silicon. No cloud, no API keys, your data never leaves your machine."
@@ -168,14 +200,6 @@
         "ipfs": {
           "label": "IPFS",
           "what": "A protocol where files live across a decentralized network instead of a single server — found by what they contain, not where they're stored."
-        },
-        "logos": {
-          "label": "Logos Stack",
-          "what": "A technology stack for apps that talk to each other without a server in the middle — messages, storage, and transactions that stay private by default."
-        },
-        "wireguard": {
-          "label": "WireGuard",
-          "what": "A protocol for connecting your devices as if they sat next to each other — fast, simple, and with strong, modern encryption built in."
         }
       }
     },
