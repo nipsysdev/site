@@ -17,6 +17,7 @@
      variables from Tailwind arbitrary values, e.g. gap-(--lsd-spacing-section). */
   --lsd-spacing-section: 6rem; /* between major homepage sections */
   --lsd-content-width: 700px; /* reading-measure sections on the homepage */
+  --lsd-shell-width: 1200px; /* full-width shell columns: TopNav, terminal content, Footer */
 }
 
 html {
@@ -51,6 +52,21 @@ html {
   color: var(--lsd-text-muted);
 }
 
+/* Hero display type without the line-height the variant carries. Unlayered so
+   it overrides LSD Typography's layered line-height utility (display4 sets
+   lsd:leading-[3.5rem]); consumer utilities load before @nipsys/lsd/css. */
+.display-leading-none {
+  line-height: 1;
+}
+
+/* Prompt input width. styled-jsx sets `all: unset` + `width: inherit` on this
+   input via an inline <style jsx> (which lands after this stylesheet, so it
+   wins ties), leaving the input at its intrinsic width; the ID is the only
+   specificity that beats it without !important. */
+#prompt {
+  width: 100%;
+}
+
 /*
  * LSD Card tuning. Unlayered so it beats LSD's @layer utilities.
  *
@@ -72,8 +88,8 @@ html {
  * card-content flex-grow — LSD's Card already declares `lsd:flex lsd:flex-col`
  * (display:flex + flex-direction:column) in the component, and nothing here
  * competes with it, so we don't re-declare those. We only grow the content area
- * so footers pin to the bottom of equal-height cards in card grids
- * (e.g. WorkSection's `grid-cols-1 sm:grid-cols-2` with `h-full` cards).
+ * so footers pin to the bottom of equal-height cards when consumers stack
+ * Cards in grids with `h-full`.
  *
  * card-footer justify-content — LSD already sets `display: flex` (lsd:flex) on
  * the footer; we only add the horizontal alignment to push footer content (CTAs)
@@ -102,8 +118,8 @@ html {
  * (background-color:#0000), so an unlayered rule wins without !important.
  *
  * Mechanism note — LSD buttons carry NO `data-slot` and NO `data-variant`
- * attribute; variants are pure cva class strings (see
- * @nipsys/lsd button/types.js:6-18), so the suggested
+ * attribute; variants are pure cva class strings (see @nipsys/lsd
+ * button/types.js, where the cva variant strings are defined), so the suggested
  * `[data-slot="button"][data-variant=...]` shape is not expressible. We instead
  * target the shared `lsd:bg-transparent` utility that the transparent variants
  * emit, and let per-variant classes carry the intent:
@@ -117,20 +133,20 @@ html {
  *    the always-on `lsd:underline` class (the base uses `lsd:hover:underline`),
  *    so it stays transparent as inline text rather than gaining a chrome fill.
  *
- * Note: cva's default variant IS `filled` (button/types.js:29), so a bare
- * <Button> is DOM-identical to <Button variant="filled"> — "default foreground,
- * filled primary" cannot be distinguished, so filled-family buttons remain
- * primary by design and the override only materializes on the transparent
- * chrome variants.
+ * Note: cva's default variant IS `filled` (see @nipsys/lsd button/types.js),
+ * so a bare <Button> is DOM-identical to <Button variant="filled"> — "default
+ * foreground, filled primary" cannot be distinguished, so filled-family buttons
+ * remain primary by design and the override only materializes on the
+ * transparent chrome variants.
  *
  * Badge exclusion — the bare `lsd:bg-transparent` selector above ALSO matched
- * outlined/ghost LSD Badges (badge/types.js:8 emits `lsd:bg-transparent` for the
+ * outlined/ghost LSD Badges (badge/types.js emits `lsd:bg-transparent` for the
  * outlined variant, with no `lsd:underline`), forcing their background to
  * --lsd-foreground. That is a latent footgun: today it is invisible because
  * badges sit on foreground cards, but it would break the moment a badge lands
  * on a non-foreground surface. We exclude badges via their `data-slot="badge"`
- * marker (Badge.js:28 stamps `data-slot: "badge"` on every badge; Buttons carry
- * NO data-slot — see Button.js). This is more robust than scoping by element
+ * marker (the Badge component stamps `data-slot: "badge"` on every badge;
+ * Buttons carry NO data-slot). This is more robust than scoping by element
  * type (`button`/`a`), which would mis-fire on an `asChild` Badge rendered as an
  * `<a>` (Slot forwards the merged classes). Specificity: the refined selector is
  * (0,3,0), unlayered, so it still beats LSD's layered `lsd:bg-transparent`

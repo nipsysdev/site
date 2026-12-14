@@ -1,6 +1,7 @@
 'use client';
 
 import { useStore } from '@nanostores/react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { $isAppReady } from '@/stores/app-store';
@@ -9,6 +10,7 @@ type AuroraPhase = 'loading' | 'transitioning' | 'ready';
 
 export default function AuroraBackground() {
   const isAppReady = useStore($isAppReady);
+  const tLoading = useTranslations('Loading');
   const [phase, setPhase] = useState<AuroraPhase>('loading');
 
   useEffect(() => {
@@ -117,8 +119,7 @@ export default function AuroraBackground() {
 
       {phase === 'loading' && (
         <div className="aurora-loading-text">
-          <span className="aurora-loading-text-en">Please wait</span>
-          <span className="aurora-loading-text-fr">Veuillez patienter</span>
+          <span>{tLoading('pleaseWait')}</span>
         </div>
       )}
     </div>

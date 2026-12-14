@@ -14,7 +14,11 @@ export default function HeroSection() {
     >
       <div className="my-auto flex flex-col gap-(--lsd-spacing-base)">
         <div className="flex flex-col justify-center items-start gap-(--lsd-spacing-smallest)">
-          <Typography as="p" variant="display4" className="leading-none!">
+          <Typography
+            as="p"
+            variant="display4"
+            className="display-leading-none"
+          >
             {t('hero.greeting')}
           </Typography>
           <Typography as="h1" variant="display1" className="font-proportional">

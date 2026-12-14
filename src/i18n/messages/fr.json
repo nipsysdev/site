@@ -14,7 +14,11 @@
     "navigation": "Navigation",
     "menuTrigger": "Ouvrir le menu",
     "language": "Langue",
-    "cta": "Me contacter"
+    "cta": "Me contacter",
+    "primary": "Principale"
+  },
+  "Loading": {
+    "pleaseWait": "Veuillez patienter"
   },
   "Footer": {
     "source": "Source",

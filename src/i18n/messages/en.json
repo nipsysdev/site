@@ -14,7 +14,11 @@
     "navigation": "Navigation",
     "menuTrigger": "Toggle menu",
     "language": "Language",
-    "cta": "Get in touch"
+    "cta": "Get in touch",
+    "primary": "Primary"
+  },
+  "Loading": {
+    "pleaseWait": "Please wait"
   },
   "Footer": {
     "source": "Source code",

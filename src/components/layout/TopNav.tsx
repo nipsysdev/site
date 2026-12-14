@@ -15,7 +15,8 @@ import { $terminalPromptRef } from '@/stores/terminal-store';
 
 /** Shared class fragments — extracted to keep the mobile/desktop branches DRY. */
 const HEADER_BASE = 'sticky top-0 z-20 flex w-full items-center';
-const INNER_BASE = 'mx-auto w-full max-w-[1200px] px-(--lsd-spacing-base)';
+const INNER_BASE =
+  'mx-auto w-full max-w-(--lsd-shell-width) px-(--lsd-spacing-base)';
 /**
  * Chrome bottom edge. The 1px width (border-b) is reserved at all times so
  * toggling never shifts layout — only the color swaps. The idle and solid
@@ -92,12 +93,12 @@ export default function TopNav() {
   useEffect(() => setHasWindow(typeof window !== 'undefined'), []);
 
   useEffect(() => {
-    if (hasWindow && isAppReady) {
-      setTimeout(() => {
-        $terminalPromptRef.set(headerPrompt);
-        headerPrompt.current?.focus();
-      }, 100);
-    }
+    if (!hasWindow || !isAppReady) return;
+    const timer = setTimeout(() => {
+      $terminalPromptRef.set(headerPrompt);
+      headerPrompt.current?.focus();
+    }, 100);
+    return () => clearTimeout(timer);
   }, [hasWindow, isAppReady]);
 
   const activePath = pathname === '/' ? pathname : pathname.replace(/\/+$/, '');
@@ -148,7 +149,7 @@ export default function TopNav() {
           {wordmark}
 
           <nav
-            aria-label="Primary"
+            aria-label={tHeader('primary')}
             className="flex flex-1 flex-wrap items-center justify-center gap-(--lsd-spacing-smaller)"
           >
             {Object.entries(Routes).map(([routeName, routePath]) => {

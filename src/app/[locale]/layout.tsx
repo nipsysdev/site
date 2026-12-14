@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import HtmlShell from '@/app/html-shell';
 import MainWrapper from '@/components/layout/MainWrapper';
 import { routing } from '@/i18n/intl';
 import type { RouteData } from '@/types/routing';
@@ -27,8 +28,10 @@ export default async function Layout({
   setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider>
-      <MainWrapper>{children}</MainWrapper>
-    </NextIntlClientProvider>
+    <HtmlShell lang={locale}>
+      <NextIntlClientProvider>
+        <MainWrapper>{children}</MainWrapper>
+      </NextIntlClientProvider>
+    </HtmlShell>
   );
 }

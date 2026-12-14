@@ -9,7 +9,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-(--lsd-border)/30 py-(--lsd-spacing-small) bg-(--lsd-foreground)/30">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-(--lsd-spacing-small) px-(--lsd-spacing-base) text-center">
+      <div className="mx-auto flex w-full max-w-(--lsd-shell-width) flex-col items-center gap-(--lsd-spacing-small) px-(--lsd-spacing-base) text-center">
         <Typography as="p" variant="label1" className="text-muted">
           <a
             href="https://xav.dev"

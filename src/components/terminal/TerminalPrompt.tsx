@@ -123,7 +123,6 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
               type="text"
               spellCheck="false"
               readOnly={isReadOnly || !!entry}
-              className="w-full!"
               style={{ caretColor: 'transparent' }}
               onChange={(e) => {
                 $terminalInput.set(e.target.value);

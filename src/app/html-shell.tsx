@@ -1,5 +1,5 @@
 import localFont from 'next/font/local';
-import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
 import LoadSequence from '@/components/LoadSequence';
 import 'tailwindcss/index.css';
 import '@nipsys/lsd/css';
@@ -47,26 +47,23 @@ const ubuntu = localFont({
   preload: true,
 });
 
-export async function generateMetadata() {
-  const tMeta = await getTranslations({ locale: 'en', namespace: 'Metadata' });
-
-  return {
-    title: tMeta('title'),
-    description: tMeta('description'),
-    // Favicons/icons are provided via App Router file conventions:
-    // src/app/favicon.ico, src/app/icon.svg, src/app/apple-icon.png
-    // and src/app/manifest.ts. These auto-inject the <link>/<meta> tags.
-  };
-}
-
-export default function RootLayout({
+/**
+ * Shared document shell for the app's two root layouts: the localized one at
+ * [locale] (lang from the locale param) and the unlocalized one (root redirect
+ * and 404, lang falls back to the default locale). Next.js has no way to read
+ * the [locale] segment from a shared ancestor of it, so <html> must live
+ * below the segment that owns the param.
+ */
+export default function HtmlShell({
+  lang,
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  lang: string;
+  children: ReactNode;
 }>) {
   return (
     <html
-      lang="en"
+      lang={lang}
       data-theme="paper-blue"
       suppressHydrationWarning
       className={`light ${ubuntuMono.variable} ${ubuntu.variable}`}
