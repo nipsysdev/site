@@ -3,10 +3,11 @@ interface StaticOutputProps {
 }
 
 /**
- * Crawlable stand-in for the client-only terminal output. `sr-only` keeps the
- * text in the accessibility/DOM tree for crawlers; `inert` is essential —
- * without it every interactive descendant (tabs, links, buttons) inside the
- * hidden copy stays keyboard-focusable, creating invisible focus traps.
+ * Crawlable stand-in for the client-only terminal output. The hidden copy
+ * exists for search engines: `aria-hidden` and `inert` keep it out of the
+ * accessibility tree and the tab order (screen-reader users read the visible
+ * interface, which carries the full texts through its dialogs), while
+ * crawlers still index its text.
  */
 export default function StaticOutput({ children }: StaticOutputProps) {
   return (
