@@ -266,12 +266,11 @@ describe('terminal-utils', () => {
         expect(parseTerminalEntry('welcome').cmdName).toBe(Command.Welcome);
       });
 
-      it('parses status command', () => {
-        expect(parseTerminalEntry('status').cmdName).toBe(Command.Status);
-      });
-
-      it('parses gallery command', () => {
-        expect(parseTerminalEntry('gallery').cmdName).toBe(Command.Gallery);
+      it('treats removed commands as unrecognized', () => {
+        expect(parseTerminalEntry('status').cmdName).toBe('status');
+        expect(parseTerminalEntry('status').output).toBeUndefined();
+        expect(parseTerminalEntry('gallery').cmdName).toBe('gallery');
+        expect(parseTerminalEntry('gallery').output).toBeUndefined();
       });
 
       it('parses resume command', () => {

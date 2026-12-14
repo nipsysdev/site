@@ -65,7 +65,7 @@ html {
  *
  * `:not(.p-0)` on card-content — an unlayered padding rule would otherwise beat
  * the layered Tailwind `p-0` utility that consumers use for flush layouts (e.g.
- * GalleryOutput's edge-to-edge image), forcing 12px padding. Excluding `.p-0`
+ * an edge-to-edge image), forcing 12px padding. Excluding `.p-0`
  * lets deliberate zero-padding layouts win again. Applied to card-content only;
  * header/footer have no p-0 usage, so they stay minimal.
  *

@@ -6,8 +6,6 @@
   "Pages": {
     "welcome": "Welcome",
     "whoami": "About me",
-    "gallery": "Gallery",
-    "status": "Status",
     "contact": "Contact",
     "resume": "Resume"
   },
@@ -93,12 +91,6 @@
       },
       "whoami": {
         "description": "Allow me to introduce myself"
-      },
-      "gallery": {
-        "description": "View the last pictures I posted on Pixelfed"
-      },
-      "status": {
-        "description": "Display my self-hosted services status"
       },
       "resume": {
         "description": "View my resume/CV"
@@ -237,23 +229,6 @@
     "cidUnavailable": "CID unavailable",
     "unknown": "Unknown"
   },
-  "Status": {
-    "title": "Status",
-    "subtitle": "Status of the services that I proudly self-host",
-    "loading": "Connecting to Logos Delivery...",
-    "waitingForHeartbeats": "Waiting for heartbeats...",
-    "lastChecked": "Seen",
-    "noStatusMessage": "No status message available",
-    "healthcheckPrefix": "Healthchecks are performed by",
-    "healthcheckSuffix": ". Which runs as a systemd service on a VPS.",
-    "dpulseSignsPrefix": "signs, and publishes the results which are then retrieved by this static site via",
-    "logosDeliverySuffix": ", a peer-to-peer & censorship-resistant messaging network.",
-    "status": {
-      "healthy": "Stable",
-      "degraded": "Degraded",
-      "down": "Down"
-    }
-  },
   "Resume": {
     "title": "Resume",
     "subtitle": "View and download my resume in PDF format",
@@ -268,20 +243,6 @@
     "generationSuffix": " to generate my resume files. See the repo ",
     "repoLink": "here",
     "generationEnd": "."
-  },
-  "Gallery": {
-    "title": "Gallery",
-    "subtitle": "Here are the most recent pictures I posted on Pixelfed",
-    "loading": "Connecting to Logos Delivery...",
-    "notFound": "No posts found.",
-    "waitingForFeed": "Waiting for feed entries...",
-    "viewOnPixelfed": "View on Pixelfed",
-    "feedPrefix": "Pixelfed feed is provided by",
-    "feedSuffix": ". Which runs as a systemd service on a VPS.",
-    "dpulseSignsPrefix": "retrieves, signs, and publishes the feed which is then retrieved by this static site via",
-    "logosDeliverySuffix": ", a peer-to-peer & censorship-resistant messaging network.",
-    "previousImage": "Previous image",
-    "nextImage": "Next image"
   },
   "Cat": {
     "loading": "Please wait. Fetching {file} from GitHub."

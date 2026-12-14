@@ -11,7 +11,7 @@ CLI commands instead of traditional UI.
 
 ## What makes it unique
 
-- **Terminal interface** — Type commands like `whoami`, `resume`, `status`,
+- **Terminal interface** — Type commands like `whoami`, `resume`,
   `contact`
 - **Peer-to-peer data retrieval** — Real-time service health and recent Pixelfed
   posts fetch via Logos Delivery (A censorship resistant P2P messaging network)
@@ -25,8 +25,6 @@ CLI commands instead of traditional UI.
 | `whoami`  | About me — bio, skills, GPG key        |
 | `resume`  | View/download my CV                    |
 | `contact` | Email, social links, messaging         |
-| `status`  | Live health of my self-hosted services |
-| `gallery` | Recent photos from Pixelfed            |
 | `help`    | List all commands                      |
 
 **Keyboard:** `Tab` for autocomplete, `↑↓` for history, `Ctrl+C` to cancel.

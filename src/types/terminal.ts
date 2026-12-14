@@ -5,12 +5,10 @@ export enum Command {
   Cat = 'cat',
   Cd = 'cd',
   Contact = 'contact',
-  Gallery = 'gallery',
   Help = 'help',
   Ls = 'ls',
   Pwd = 'pwd',
   Resume = 'resume',
-  Status = 'status',
   Welcome = 'welcome',
   Whoami = 'whoami',
 }
