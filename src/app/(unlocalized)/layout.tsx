@@ -3,7 +3,10 @@ import HtmlShell from '@/app/html-shell';
 import { routing } from '@/i18n/intl';
 
 export async function generateMetadata() {
-  const tMeta = await getTranslations({ locale: 'en', namespace: 'Metadata' });
+  const tMeta = await getTranslations({
+    locale: routing.defaultLocale,
+    namespace: 'Metadata',
+  });
 
   return {
     title: tMeta('title'),

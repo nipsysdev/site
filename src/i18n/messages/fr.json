@@ -3,6 +3,11 @@
     "title": "Xavier Saliniere",
     "description": "Xavier Saliniere, développeur front-end senior avec dix ans d'expérience — TypeScript, Vue, Angular, React. Auparavant chez Bell Canada, Renault Digital et Yanport."
   },
+  "NotFound": {
+    "heading": "Page introuvable",
+    "message": "La page que vous cherchez n'existe pas.",
+    "backToHome": "Aller à la page d'accueil"
+  },
   "Pages": {
     "welcome": "bienvenue",
     "whoami": "qui suis-je",

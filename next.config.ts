@@ -16,6 +16,9 @@ function getGitCommit(): string {
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  experimental: {
+    globalNotFound: true,
+  },
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
