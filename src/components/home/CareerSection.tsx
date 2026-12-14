@@ -111,10 +111,7 @@ export default function CareerSection() {
                       {t('career.readMore')}
                     </Button>
                   </DialogTrigger>
-                  {/* The reading width is wider than the library default
-                    (sm:max-w-lg); the trailing "!" wins over the baked-in
-                    class deterministically. */}
-                  <DialogContent className="sm:max-w-(--lsd-content-width)!">
+                  <DialogContent>
                     {/* Plain overflow container: an lsd ScrollArea here would
                       expose data-radix-scroll-area-viewport and TopNav's
                       document-level scroll listener would treat the dialog's
@@ -128,7 +125,7 @@ export default function CareerSection() {
                       </DialogDescription>
                       <table className="w-full">
                         <tbody className="divide-y divide-(--lsd-border)">
-                          {project.facts.map((fact) => (
+                          {[project.period, ...project.facts].map((fact) => (
                             <tr key={fact}>
                               <td className="py-(--lsd-spacing-smaller)">
                                 <Typography
