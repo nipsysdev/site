@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ubuntu, ubuntuMono } from '@/app/fonts';
 import LoadSequence from '@/components/LoadSequence';
+import { THEME_NAME } from '@/constants/theme';
 import 'tailwindcss/index.css';
 import '@nipsys/lsd/css';
 import '@/app/globals.css';
@@ -23,7 +24,7 @@ export default function HtmlShell({
   return (
     <html
       lang={lang}
-      data-theme="paper-blue"
+      data-theme={THEME_NAME}
       className={`light ${ubuntuMono.variable} ${ubuntu.variable}`}
     >
       <head>

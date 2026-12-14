@@ -25,7 +25,7 @@ type IconDef = {
   children: ReactNode;
 };
 
-// Icon paths come from Simple Icons, licensed CC0 1.0 Universal. Fourteen are
+// Icon paths come from Simple Icons, licensed CC0 1.0 Universal. Thirteen are
 // copied verbatim from tag 9.0.0 of simple-icons/simple-icons
 // (https://raw.githubusercontent.com/simple-icons/simple-icons/9.0.0/icons/<slug>.svg);
 // Pinia is not published at that tag: its path comes from the same library's

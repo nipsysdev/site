@@ -23,7 +23,7 @@ terminal.
 - **Contact** — availability and how to reach me
 
 The same content is also rendered invisibly in the page (`StaticOutput`) for
-search engines and screen readers.
+search engines.
 
 ## Commands
 

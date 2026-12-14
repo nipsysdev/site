@@ -13,6 +13,7 @@ const resolve = (path: string): unknown =>
 
 /**
  * Shared next-intl mock: an identity translator over the English messages.
+ * A missing key path throws, naming the key — a mistyped key must fail loudly.
  * Wire it with `vi.mock('next-intl', async () => await import(here))`.
  */
 export const useTranslations = (namespace?: string) => {
@@ -20,8 +21,21 @@ export const useTranslations = (namespace?: string) => {
     resolve(namespace ? `${namespace}.${key}` : key);
   const t = (key: string) => {
     const value = lookup(key);
-    return typeof value === 'string' ? value : key;
+    if (typeof value !== 'string') {
+      throw new Error(
+        `Missing message key: ${namespace ? `${namespace}.${key}` : key}`,
+      );
+    }
+    return value;
   };
-  t.raw = (key: string) => lookup(key);
+  t.raw = (key: string) => {
+    const value = lookup(key);
+    if (value === undefined) {
+      throw new Error(
+        `Missing message key: ${namespace ? `${namespace}.${key}` : key}`,
+      );
+    }
+    return value;
+  };
   return t;
 };

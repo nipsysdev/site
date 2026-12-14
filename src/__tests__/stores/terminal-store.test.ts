@@ -9,7 +9,6 @@ import {
   $lastDisplayedCommand,
   $terminalHistory,
   $terminalHistoryIdx,
-  $terminalHistoryVisibleIdx,
   $terminalInput,
   $terminalInputReadOnly,
   $terminalKeyEvent,
@@ -65,7 +64,6 @@ function resetAllStores() {
   $lastDisplayedCommand.set('');
   $terminalHistory.set([]);
   $terminalHistoryIdx.set(-1);
-  $terminalHistoryVisibleIdx.set(0);
   $terminalSuggestions.set(null);
   $terminalKeyEvent.set(null);
   $terminalPromptRef.set(null);
@@ -102,7 +100,6 @@ describe('terminal-store', () => {
       expect($terminalInput.get()).toBe('');
       expect($terminalHistory.get()).toEqual([]);
       expect($terminalHistoryIdx.get()).toBe(-1);
-      expect($terminalHistoryVisibleIdx.get()).toBe(0);
       expect($terminalSuggestions.get()).toBeNull();
       expect($terminalInputReadOnly.get()).toBe(false);
     });

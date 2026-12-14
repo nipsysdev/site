@@ -7,6 +7,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import TerminalPrompt, {
   type TerminalPromptRef,
 } from '@/components/terminal/TerminalPrompt';
+import { FOCUS_RING } from '@/constants/focus-ring';
 import { LangLabels } from '@/constants/lang';
 import { Routes } from '@/constants/routes';
 import { Link, usePathname, useRouter } from '@/i18n/intl';
@@ -30,10 +31,6 @@ const CHROME_EDGE_IDLE = 'border-b border-transparent';
 const CHROME_EDGE_SOLID = `border-b border-(--lsd-border) ${CHROME_BG}`;
 const ACTIVE_TEXT = 'text-(--lsd-primary)';
 const INACTIVE_TEXT = 'text-(--lsd-text-secondary)';
-/** Focus treatment shared by nav links and language toggles — same fragment
- *  the tech-stack tablist uses. */
-const FOCUS_RING =
-  'outline-none focus-visible:ring-2 focus-visible:ring-(--lsd-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--lsd-primary-content)';
 
 export default function TopNav() {
   const pathname = usePathname();

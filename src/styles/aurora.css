@@ -70,16 +70,9 @@
     aurora-pulse 9s ease-in-out 300ms infinite alternate;
 }
 
-/* Ready-state glow position. Desktop (>=768px) re-asserts 70%/55% — the same
-   values the theme ([data-theme="paper-blue"]) and the @property initial
-   carry — so the glow sits on the right side of the viewport at every
-   breakpoint. */
-@media (min-width: 768px) {
-  .aurora-root.is-ready {
-    --light-x: 70%;
-    --light-y: 55%;
-  }
-}
+/* Ready-state glow position: no declaration here — the position inherited
+   from the theme ([data-theme="paper-blue"], 70%/55%) applies at every
+   breakpoint, so the glow sits on the right side of the viewport. */
 
 .aurora-canvas-wrap svg {
   display: block;

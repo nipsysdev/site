@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import FadeIn from '@/components/home/FadeIn';
 import { TECH_ICON_NAMES, TechIcon } from '@/components/home/tech-icons';
 import { useIsStatic } from '@/components/StaticOutput';
+import { FOCUS_RING } from '@/constants/focus-ring';
 import { useInView } from '@/hooks/useInView';
 
 const AUTO_ADVANCE_MS = 4000;
@@ -192,7 +193,7 @@ function InteractiveTechStack() {
                 onClick={() => userSelect(i)}
                 onMouseEnter={() => select(i)}
                 onFocus={() => select(i)}
-                className="group flex cursor-pointer flex-col items-center gap-(--lsd-spacing-smallest) p-(--lsd-spacing-smallest) outline-none focus-visible:ring-2 focus-visible:ring-(--lsd-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--lsd-primary-content)"
+                className={`group flex cursor-pointer flex-col items-center gap-(--lsd-spacing-smallest) p-(--lsd-spacing-smallest) ${FOCUS_RING}`}
               >
                 <TechIcon
                   name={name}

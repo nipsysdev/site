@@ -71,7 +71,7 @@ describe('TerminalEmulator', () => {
   });
 
   describe('rendering', () => {
-    // The prompt was moved to TopNav; TerminalEmulator is now output-only.
+    // TerminalEmulator is output-only; TopNav renders the prompt.
     it('does not render the prompt (owned by TopNav)', () => {
       render(<TerminalEmulator />);
       expect(screen.queryByTestId('terminal-prompt')).not.toBeInTheDocument();

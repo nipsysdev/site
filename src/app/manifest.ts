@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import en from '@/i18n/messages/en.json';
 
 export const dynamic = 'force-static';
 
@@ -6,8 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'xav.dev',
     short_name: 'xav.dev',
-    description:
-      'Xavier Saliniere, senior front-end developer with ten years of experience — TypeScript, Vue, Angular, React. Previously at Bell Canada, Renault Digital and Yanport.',
+    description: en.Metadata.description,
     start_url: '/',
     display: 'standalone',
     background_color: '#f6f2ea',

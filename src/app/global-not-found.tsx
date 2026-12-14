@@ -1,6 +1,7 @@
 import { Typography } from '@nipsys/lsd';
 import type { Metadata } from 'next';
 import { ubuntu, ubuntuMono } from '@/app/fonts';
+import { THEME_NAME } from '@/constants/theme';
 import { routing } from '@/i18n/intl';
 import en from '@/i18n/messages/en.json';
 import fr from '@/i18n/messages/fr.json';
@@ -23,7 +24,7 @@ export default function GlobalNotFound() {
   return (
     <html
       lang={routing.defaultLocale}
-      data-theme="paper-blue"
+      data-theme={THEME_NAME}
       className={`light ${ubuntuMono.variable} ${ubuntu.variable}`}
     >
       <head>

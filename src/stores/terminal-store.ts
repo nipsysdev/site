@@ -13,7 +13,6 @@ export const $terminalInputReadOnly = atom(false);
 export const $lastDisplayedCommand = atom<string>('');
 export const $terminalHistory = atom<CommandEntry[]>([]);
 export const $terminalHistoryIdx = atom(-1);
-export const $terminalHistoryVisibleIdx = atom(0);
 export const $terminalSuggestions = atom<string[] | null>(null);
 export const $terminalKeyEvent = atom<KeyboardEvent | null>(null);
 export const $terminalPromptRef =
@@ -115,7 +114,6 @@ export function simulateInput(input: string) {
 export function initializeTerminal(command: string) {
   $terminalHistory.set([]);
   $terminalHistoryIdx.set(-1);
-  $terminalHistoryVisibleIdx.set(0);
   $cwd.set('/');
   simulateInput(command);
 }
