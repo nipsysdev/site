@@ -13,8 +13,6 @@ CLI commands instead of traditional UI.
 
 - **Terminal interface** — Type commands like `whoami`, `resume`,
   `contact`
-- **Peer-to-peer data retrieval** — Real-time service health and recent Pixelfed
-  posts fetch via Logos Delivery (A censorship resistant P2P messaging network)
 - **IPFS hosted** — Deployed on IPFS with IPNS
 
 ## Commands
@@ -37,7 +35,6 @@ CLI commands instead of traditional UI.
 | Styling   | Tailwind CSS 4, @nipsys/lsd          |
 | State     | Nanostores                           |
 | i18n      | next-intl (EN/FR)                    |
-| P2P       | @waku/sdk (Logos Delivery)           |
 | Testing   | Vitest                               |
 
 ## Getting Started
@@ -71,12 +68,8 @@ src/
 ├── components/
 │   ├── terminal/      # Terminal emulator
 │   └── cmd-outputs/   # Command output components
-├── lib/dpulse/        # Logos Delivery integration
 └── stores/            # Nanostores state
 ```
-
-**dpulse** connects to [dpulse](https://github.com/nipsysdev/dpulse) via Waku
-for real-time service status with Ed25519 signature verification.
 
 ## Deployment
 
