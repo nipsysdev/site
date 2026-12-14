@@ -18,6 +18,7 @@
   --lsd-spacing-section: 6rem; /* between major homepage sections */
   --lsd-content-width: 700px; /* reading-measure sections on the homepage */
   --lsd-shell-width: 1200px; /* full-width shell columns: TopNav, terminal content, Footer */
+  --lsd-touch-target-min: 2.75rem; /* 44px minimum touch target on phones, for controls smaller than a button */
 }
 
 html {
