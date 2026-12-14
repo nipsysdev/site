@@ -110,9 +110,18 @@ export default function TechStackSection() {
       className="text-left ml-auto w-full max-w-(--lsd-content-width)"
     >
       <FadeIn className="flex flex-col gap-(--lsd-spacing-largest)">
-        <Typography as="h2" variant="h1">
-          {t('techStack.heading')}
-        </Typography>
+        <div className="flex flex-col gap-(--lsd-spacing-base)">
+          <Typography as="h2" variant="h1">
+            {t('techStack.heading')}
+          </Typography>
+          <Typography
+            as="p"
+            variant="body1"
+            className="font-proportional text-muted"
+          >
+            {t('techStack.lede')}
+          </Typography>
+        </div>
 
         {/* Selector row (navigation + progress) */}
         <div

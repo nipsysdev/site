@@ -51,6 +51,9 @@ next-env.d.ts
 skills-lock.json
 AGENTS.md
 
+# AI image generation attempts (scratch, cleared periodically)
+/ai-images
+
 # Resume (copied from submodule at build time)
 /public/resume
 

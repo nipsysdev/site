@@ -109,7 +109,7 @@
     "hero": {
       "greeting": "Hello, I'm",
       "name": "Xavier",
-      "subtitle": "I build software that gives people control over their digital lives."
+      "subtitle": "I architect software that returns digital sovereignty to the people who use it."
     },
     "projects": {
       "heading": "See what I'm building",
@@ -124,7 +124,7 @@
         "name": "AnyMaps",
         "status": "Early development",
         "tagline": "The map platform that nobody owns — so everyone can.",
-        "pitch": "An offline-first map shaped by the people who use it. Anyone can contribute or build on it — but the platform ensures every addition is upfront about what it asks of you, and you choose whether to add it.",
+        "pitch": "A decentralized alternative to proprietary mapping. An offline-first map shaped by the people who use it. Anyone can contribute or build on it — but the platform ensures every addition is upfront about what it asks of you, and you choose whether to add it.",
         "cta": "Track development on GitHub"
       }
     },
@@ -146,6 +146,23 @@
         }
       ]
     },
+    "why": {
+      "heading": "Why it matters",
+      "items": [
+        {
+          "title": "Software that stays up when the cloud goes down",
+          "body": "Most apps are just thin windows into a remote server: if your internet drops or their data center fails, you're locked out. I build tools that run directly on your hardware, so you can keep working even when you're offline or the cloud is down."
+        },
+        {
+          "title": "The key to your data stays yours and private",
+          "body": "When your files live on someone else's server, \"your data is safe\" is a podium promise — and when the ransom note arrives, you're the one paying to read your own documents. I keep data on your machine: no central vault to breach, no one to pay for what's already yours."
+        },
+        {
+          "title": "Code that only does what you allow — and anyone can check",
+          "body": "Every part of the software asks before it acts — network, files, permissions — and the code that decides what is allowed is open for anyone to inspect. You don't have to take my word for what it does; you can check."
+        }
+      ]
+    },
     "workWithMe": {
       "heading": "Words from colleagues",
       "linkedinLabel": "LinkedIn profile",
@@ -164,6 +181,7 @@
     },
     "techStack": {
       "heading": "Tech Stack",
+      "lede": "I specialize in tools designed for safety, performance, and decentralization.",
       "items": {
         "rust": {
           "label": "Rust",

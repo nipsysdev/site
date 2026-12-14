@@ -34,10 +34,10 @@
     "bio": {
       "intro1": "Je m'appelle Xavier Saliniere — cypherpunk dans l'âme, je développe et j'expérimente pour un internet plus libre.",
       "intro2": "Une simple question me motive : et si l'internet et le code qui y tourne pouvaient réellement être au service de leurs utilisateurs ?",
-      "intro3": "À l'instar de Bitcoin et Ethereum, je crois que des systèmes décentralisés, sans tiers de confiance, respectueux de la vie privée et résistants à la censure sont la clef pour un meilleur internet.",
+      "intro3": "À l'instar de Bitcoin et Ethereum, je crois que des systèmes décentralisés, sans tiers de confiance, respectueux de la vie privée et résistants à la censure sont la clé d'un meilleur internet.",
       "para1": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Ce qui a commencé comme une curiosité d'adolescent s'est transformé en un voyage d'une décennie à travers le monde du développement web — depuis mes débuts dans une startup immobilière à 21 ans, jusqu'à développer des plateformes de sécurité d'entreprise au Centre des Opérations de Bell Canada.",
       "para2": "Mais la vraie histoire n'est pas dans les postes que j'ai occupé. Elle est dans les nuits blanches à expérimenter et à découvrir des systèmes et technologies alternatifs.",
-      "para3": "Je me suis plongé dans Linux, la philosophie FLOSS, l'auto-hébergement de divers services, et progressivement je me suis extrait des \"walled gardens\" de la Big Tech. Plus j'apprenais sur les systèmes centralisés et les organisations qui les contrôlent, plus je suis devenu passionné par leurs alternatives.",
+      "para3": "Je me suis plongé dans Linux, la philosophie FLOSS, l'auto-hébergement de divers services, et progressivement je me suis extrait des \"walled gardens\" de la Big Tech. Plus j'apprenais sur les systèmes centralisés et les organisations qui les contrôlent, plus je me suis passionné pour les alternatives.",
       "para4": "Après 4 ans au Canada, la Suisse est ma prochaine étape — emportant avec moi ma passion pour les technologies décentralisées, \"permissionless\" et respectueuses de la vie privée.",
       "current": "Actuellement : Je continue de développer des logiciels pour des entreprises, tout en construisant AnyMaps, une application de cartographie open-source et offline-first qui s'appuie sur des technologies décentralisées."
     },
@@ -46,7 +46,7 @@
   },
   "Contact": {
     "title": "Me contacter",
-    "subtitle": "N'hésitez pas à me contacter pour collaborer, poser des questions, ou juste pour dire salut !",
+    "subtitle": "N'hésitez pas à me contacter pour collaborer, poser des questions, ou simplement pour dire bonjour !",
     "socialSection": "Réseaux sociaux",
     "directSection": "Contact direct",
     "links": {
@@ -109,14 +109,14 @@
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Xavier",
-      "subtitle": "Je conçois des logiciels qui redonnent aux gens le contrôle sur leur vie numérique."
+      "subtitle": "Je conçois des logiciels qui rendent la souveraineté numérique à ceux qui les utilisent."
     },
     "projects": {
-      "heading": "Ce que je construis",
+      "heading": "Ce que je développe",
       "anymatter": {
         "name": "AnyMatter",
         "status": "En développement",
-        "tagline": "L'assistant de boîte de réception qui ne passe jamais par le cloud.",
+        "tagline": "L'assistant de messagerie qui ne passe jamais par le cloud.",
         "pitch": "Tri intelligent, résumés matinaux, relances que vous auriez autrement manquées — le tout traité entièrement sur votre Mac. Rien n'est envoyé nulle part.",
         "cta": "Explorer AnyMatter.ai"
       },
@@ -124,7 +124,7 @@
         "name": "AnyMaps",
         "status": "Phase initiale",
         "tagline": "La plateforme cartographique qui n'appartient à personne — donc à tout le monde.",
-        "pitch": "Une carte pensée d'abord hors ligne, façonnée par ceux qui l'utilisent. N'importe qui peut y contribuer ou construire dessus — mais la plateforme garantit que chaque ajout dit clairement ce qu'il demande de vous, et c'est vous qui décidez de l'ajouter ou non.",
+        "pitch": "Une alternative décentralisée à la cartographie propriétaire. Une carte conçue pour fonctionner hors ligne avant tout, façonnée par ceux qui l'utilisent. N'importe qui peut y contribuer ou construire dessus — mais la plateforme garantit que chaque ajout dit clairement ce qu'il demande de vous, et c'est vous qui décidez de l'ajouter ou non.",
         "cta": "Voir sur GitHub"
       }
     },
@@ -134,15 +134,32 @@
       "items": [
         {
           "title": "Un logiciel qui ne dépend d'aucun serveur tiers — ni même d'internet.",
-          "description": "Vos outils continuent de fonctionner, avec ou sans connexion. Pas de panne de cloud, pas de maintenance de serveur, pas de permission à demander."
+          "description": "Vos outils continuent de fonctionner, avec ou sans connexion. Pas de panne de cloud, pas de maintenance de serveur, pas d'autorisation à demander."
         },
         {
           "title": "Partager ses données ne devrait pas vouloir dire les abandonner.",
-          "description": "Quand vous choisissez de partager, vos données peuvent transiter par n'importe quel réseau et vivre sur n'importe quelle machine — mais vous seul décidez qui peut réellement les lire. Le chiffrement de bout en bout garantit qu'elles restent les vôtres, même hors de votre machine."
+          "description": "Quand vous choisissez de partager, vos données peuvent transiter par n'importe quel réseau et être stockées sur n'importe quelle machine — mais vous seul décidez qui peut réellement les lire. Le chiffrement de bout en bout garantit qu'elles restent les vôtres, même hors de votre machine."
         },
         {
-          "title": "Un logiciel que vous pouvez vérifier, pas seulement croire.",
+          "title": "Un logiciel à vérifier plutôt qu'à croire.",
           "description": "Du code source que vous pouvez inspecter, auditer et comprendre — par vous, par un auditeur, par n'importe qui. Non pas espérer que le logiciel fait ce qu'il faut — savoir qu'il le fait."
+        }
+      ]
+    },
+    "why": {
+      "heading": "Pourquoi c'est important",
+      "items": [
+        {
+          "title": "Des logiciels qui tiennent quand le cloud tombe",
+          "body": "La plupart des applications ne sont que des fenêtres sur un serveur distant : si votre connexion coupe ou si leur centre de données tombe en panne, tout s'arrête. Je conçois des outils qui s'exécutent directement sur votre matériel, pour que vous puissiez continuer à travailler — même hors ligne, même si le cloud tombe."
+        },
+        {
+          "title": "La clé pour vos données reste à vous — et privée",
+          "body": "Quand vos fichiers vivent sur le serveur de quelqu'un d'autre, « vos données sont en sécurité » est une promesse de tribune — et quand la demande de rançon arrive, c'est vous qui payez pour relire vos propres documents. Je garde les données sur votre machine : pas de coffre central à percer, personne à payer pour ce qui est déjà à vous."
+        },
+        {
+          "title": "Du code qui ne fait que ce que vous permettez — vérifiable par tous",
+          "body": "Chaque partie du logiciel demande avant d'agir — réseau, fichiers, permissions — et le code qui décide de ce qui est permis est ouvert, consultable par tous. Pas besoin de me croire sur parole : vous pouvez vérifier."
         }
       ]
     },
@@ -164,10 +181,11 @@
     },
     "techStack": {
       "heading": "Stack technique",
+      "lede": "Je suis spécialisé dans les outils conçus pour la sécurité, la performance et la décentralisation.",
       "items": {
         "rust": {
           "label": "Rust",
-          "what": "Un langage de programmation aussi rapide que le C++, sans les plantages ni les fuites de mémoire."
+          "what": "Un langage de programmation aussi rapide que le C++, sans plantages ni fuites de mémoire."
         },
         "tauri": {
           "label": "Tauri",
@@ -183,7 +201,7 @@
         },
         "node": {
           "label": "Node.js",
-          "what": "Un runtime qui gère des milliers de tâches en même temps, rendant possibles les fonctionnalités en temps réel."
+          "what": "Un runtime qui gère des milliers de tâches en même temps et rend possibles les fonctionnalités en temps réel."
         },
         "mlx": {
           "label": "MLX",
@@ -191,7 +209,7 @@
         },
         "ipfs": {
           "label": "IPFS",
-          "what": "Un protocole où les fichiers vivent dans un réseau décentralisé plutôt que sur un seul serveur — retrouvés par ce qu'ils contiennent, pas par l'endroit où ils sont stockés."
+          "what": "Un protocole où les fichiers sont répartis sur un réseau décentralisé plutôt que stockés sur un seul serveur — on les retrouve par leur contenu, pas par leur emplacement."
         },
         "logos": {
           "label": "Logos Stack",
