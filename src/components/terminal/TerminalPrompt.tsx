@@ -65,6 +65,13 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
       return () => observer.disconnect();
     }, []);
 
+    useEffect(
+      () => () => {
+        clearTimeout(typingTimer.current);
+      },
+      [],
+    );
+
     const focus = () => {
       inputRef.current?.focus();
     };
