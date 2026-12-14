@@ -1,16 +1,21 @@
 import { Typography } from '@nipsys/lsd';
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import { ubuntu, ubuntuMono } from '@/app/fonts';
+import HeadTags from '@/app/head-tags';
 import { THEME_NAME } from '@/constants/theme';
 import { routing } from '@/i18n/intl';
-import en from '@/i18n/messages/en.json';
-import fr from '@/i18n/messages/fr.json';
+import { messagesByLocale } from '@/i18n/messages-map';
 import 'tailwindcss/index.css';
 import '@nipsys/lsd/css';
 import '@/app/globals.css';
 
+export { viewport } from '@/app/head-tags';
+
 export const metadata: Metadata = {
-  title: `${en.NotFound.heading} — ${en.Metadata.title}`,
+  title: `${messagesByLocale[routing.defaultLocale].NotFound.heading} — ${
+    messagesByLocale[routing.defaultLocale].Metadata.title
+  }`,
 };
 
 /**
@@ -18,7 +23,9 @@ export const metadata: Metadata = {
  * single layout to compose a 404 from, so this file (enabled by the
  * experimental globalNotFound flag) renders the full document itself: it
  * bypasses every layout and must import its own styles and fonts. The document
- * language is the default locale, so both locale variants are shown.
+ * language is the default locale, so both locale variants are shown; the
+ * locale list is routing.locales, mirrored by messagesByLocale (enforced by a
+ * test).
  */
 export default function GlobalNotFound() {
   return (
@@ -28,33 +35,37 @@ export default function GlobalNotFound() {
       className={`light ${ubuntuMono.variable} ${ubuntu.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#f6f2ea" />
-        <meta name="application-name" content="xav.dev" />
-        <meta name="apple-mobile-web-app-title" content="xav.dev" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
-        />
+        <HeadTags />
       </head>
-      <body className="h-dvh w-screen monospace">
+      <body className="h-dvh w-screen">
         <main className="flex h-full flex-col items-center justify-center gap-(--lsd-spacing-base) p-(--lsd-spacing-base) text-center">
-          <Typography variant="h1">{en.NotFound.heading}</Typography>
+          <Typography variant="h1">
+            {messagesByLocale[routing.defaultLocale].NotFound.heading}
+          </Typography>
           <Typography variant="body1" className="text-muted">
-            {en.NotFound.message}
+            {messagesByLocale[routing.defaultLocale].NotFound.message}
           </Typography>
-          <Typography variant="h2" as="p" lang="fr">
-            {fr.NotFound.heading}
-          </Typography>
-          <Typography variant="body1" className="text-muted" lang="fr">
-            {fr.NotFound.message}
-          </Typography>
+          {routing.locales.map((locale) => (
+            <Fragment key={locale}>
+              <Typography variant="h2" as="p" lang={locale}>
+                {messagesByLocale[locale].NotFound.heading}
+              </Typography>
+              <Typography variant="body1" className="text-muted" lang={locale}>
+                {messagesByLocale[locale].NotFound.message}
+              </Typography>
+            </Fragment>
+          ))}
           <nav className="flex items-center gap-(--lsd-spacing-small) pt-(--lsd-spacing-small)">
-            <a href="/en/" className="text-link">
-              {en.NotFound.backToHome}
-            </a>
-            <a href="/fr/" className="text-link" lang="fr">
-              {fr.NotFound.backToHome}
-            </a>
+            {routing.locales.map((locale) => (
+              <a
+                key={locale}
+                href={`/${locale}/`}
+                className="text-link"
+                lang={locale}
+              >
+                {messagesByLocale[locale].NotFound.backToHome}
+              </a>
+            ))}
           </nav>
         </main>
       </body>

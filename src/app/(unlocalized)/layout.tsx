@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import HtmlShell from '@/app/html-shell';
 import { routing } from '@/i18n/intl';
 
+export { viewport } from '@/app/head-tags';
+
 export async function generateMetadata() {
   const tMeta = await getTranslations({
     locale: routing.defaultLocale,

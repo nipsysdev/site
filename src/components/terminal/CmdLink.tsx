@@ -57,7 +57,7 @@ export default function CmdLink(props: Props) {
       variant={props.primary ? 'filled' : 'outlined'}
       size="sm"
       onClick={submitCmd}
-      className="text-xs w-fit-content min-h-(--lsd-touch-target-min) sm:min-h-(--lsd-spacing-largest)"
+      className="text-xs w-fit-content min-h-(--lsd-touch-target-min) sm:min-h-0"
     >
       <span>{props.cmdName ?? props.cmdInfo?.name}</span>
       {cmdArgOptionRender()}

@@ -7,6 +7,8 @@ import { routing } from '@/i18n/intl';
 import type { RouteData } from '@/types/routing';
 import { setPageMeta } from '@/utils/metadata-utils';
 
+export { viewport } from '@/app/head-tags';
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }

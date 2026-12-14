@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ubuntu, ubuntuMono } from '@/app/fonts';
+import HeadTags from '@/app/head-tags';
 import LoadSequence from '@/components/LoadSequence';
 import { THEME_NAME } from '@/constants/theme';
 import 'tailwindcss/index.css';
@@ -28,15 +29,9 @@ export default function HtmlShell({
       className={`light ${ubuntuMono.variable} ${ubuntu.variable}`}
     >
       <head>
-        <meta name="theme-color" content="#f6f2ea" />
-        <meta name="application-name" content="xav.dev" />
-        <meta name="apple-mobile-web-app-title" content="xav.dev" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
-        />
+        <HeadTags />
       </head>
-      <body className="h-dvh w-screen monospace">
+      <body className="h-dvh w-screen">
         <LoadSequence>{children}</LoadSequence>
       </body>
     </html>

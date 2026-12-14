@@ -42,7 +42,7 @@ export default function WhoamiOutput() {
           widest badge's min-content no longer fits beside it (narrow phones),
           so the badge row keeps the full content width and stays in view. */}
       <div className="flex flex-wrap gap-(--lsd-spacing-large) items-center">
-        <Avatar className="size-32!">
+        <Avatar className="whoami-avatar">
           <AvatarImage src={profileImage.src} alt="Xav" />
           <AvatarFallback>X</AvatarFallback>
         </Avatar>

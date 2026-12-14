@@ -67,6 +67,15 @@ html {
   width: fit-content;
 }
 
+/* Whoami profile avatar at its 8rem display size, beyond the Avatar sizes
+   the component offers (default 2rem, sm 1.5rem, lg 2.5rem). Unlayered so it
+   beats LSD's layered size utility (Avatar emits lsd:size-8; consumer
+   utilities load before @nipsys/lsd/css). */
+.whoami-avatar {
+  width: 8rem;
+  height: 8rem;
+}
+
 /* Prompt input width. styled-jsx sets `all: unset` + `width: inherit` on this
    input via an inline <style jsx> (which lands after this stylesheet, so it
    wins ties), leaving the input at its intrinsic width; the ID is the only

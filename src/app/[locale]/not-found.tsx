@@ -1,10 +1,13 @@
 import { Typography } from '@nipsys/lsd';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Routes } from '@/constants/routes';
 import { Link } from '@/i18n/intl';
 
 export default async function NotFoundPage() {
-  const t = await getTranslations('NotFound');
+  // not-found receives no route params, so the segment locale is read from
+  // the request locale (set by the [locale] layout) and pinned explicitly.
+  const locale = await getLocale();
+  const t = await getTranslations({ locale, namespace: 'NotFound' });
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-(--lsd-spacing-base) p-(--lsd-spacing-base) text-center">

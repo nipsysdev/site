@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { routing } from '@/i18n/intl';
 import en from '@/i18n/messages/en.json';
 import fr from '@/i18n/messages/fr.json';
+import { messagesByLocale } from '@/i18n/messages-map';
 
 /** Collects the path of every leaf (string/number) in a message tree,
  *  indexing arrays by position so shape differences surface as paths. */
@@ -28,5 +30,13 @@ describe('i18n message parity', () => {
 
     expect(onlyInEn).toEqual([]);
     expect(onlyInFr).toEqual([]);
+  });
+});
+
+describe('messagesByLocale', () => {
+  it('carries exactly the locales in routing.locales', () => {
+    expect(Object.keys(messagesByLocale).sort()).toEqual(
+      [...routing.locales].sort(),
+    );
   });
 });

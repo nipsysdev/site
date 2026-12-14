@@ -1,19 +1,31 @@
 import LocaleRedirect from '@/components/LocaleRedirect';
 import { routing } from '@/i18n/intl';
-import en from '@/i18n/messages/en.json';
+import { messagesByLocale } from '@/i18n/messages-map';
 
 export default function RootPage() {
   return (
     <>
-      {/* Script-less fallback: React hoists the meta refresh into the head,
-          and the noscript link stays in the body for visitors without JS.
-          http-equiv tags are not supported by the metadata API. */}
-      <meta httpEquiv="refresh" content={`0; url=/${routing.defaultLocale}`} />
+      {/* Script-less fallback: React renders metadata inside noscript inline
+          instead of hoisting it into the head, so this refresh only fires
+          without JavaScript and never beats the client redirect. The noscript
+          content model in body is transparent (HTML standard 4.12.2), and the
+          link list covers every locale. */}
       <noscript>
-        <p className="flex h-full items-center justify-center p-(--lsd-spacing-base)">
-          <a href={`/${routing.defaultLocale}/`} className="text-link">
-            {en.NotFound.backToHome}
-          </a>
+        <meta
+          httpEquiv="refresh"
+          content={`0; url=/${routing.defaultLocale}/`}
+        />
+        <p className="flex h-full items-center justify-center gap-(--lsd-spacing-small) p-(--lsd-spacing-base)">
+          {routing.locales.map((locale) => (
+            <a
+              key={locale}
+              href={`/${locale}/`}
+              className="text-link"
+              lang={locale}
+            >
+              {messagesByLocale[locale].NotFound.backToHome}
+            </a>
+          ))}
         </p>
       </noscript>
       <LocaleRedirect />
