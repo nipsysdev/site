@@ -138,23 +138,6 @@
         }
       ]
     },
-    "why": {
-      "heading": "Pourquoi c'est important",
-      "items": [
-        {
-          "title": "Des logiciels qui tiennent quand le cloud tombe",
-          "body": "La plupart des applications ne sont que des fenêtres sur un serveur distant : si votre connexion coupe ou si leur centre de données tombe en panne, tout s'arrête. Je conçois des outils qui s'exécutent directement sur votre matériel, pour que vous puissiez continuer à travailler — même hors ligne, même si le cloud tombe."
-        },
-        {
-          "title": "La clé pour vos données reste à vous — et privée",
-          "body": "Quand vos fichiers vivent sur le serveur de quelqu'un d'autre, « vos données sont en sécurité » est une promesse de tribune — et quand la demande de rançon arrive, c'est vous qui payez pour relire vos propres documents. Je garde les données sur votre machine : pas de coffre central à percer, personne à payer pour ce qui est déjà à vous."
-        },
-        {
-          "title": "Du code qui ne fait que ce que vous permettez — vérifiable par tous",
-          "body": "Chaque partie du logiciel demande avant d'agir — réseau, fichiers, permissions — et le code qui décide de ce qui est permis est ouvert, consultable par tous. Pas besoin de me croire sur parole : vous pouvez vérifier."
-        }
-      ]
-    },
     "workWithMe": {
       "heading": "Retours de collègues",
       "linkedinLabel": "Profil LinkedIn",
