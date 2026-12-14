@@ -1,23 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type TechIconName =
-  | 'typescript'
-  | 'vue'
-  | 'angular'
-  | 'react'
-  | 'nextjs'
-  | 'vite'
-  | 'tailwindcss'
-  | 'pinia'
-  | 'cypress'
-  | 'playwright'
-  | 'node'
-  | 'rust'
-  | 'tauri'
-  | 'mlx'
-  | 'ipfs';
-
-export const TECH_ICON_NAMES: TechIconName[] = [
+export const TECH_ICON_NAMES = [
   'typescript',
   'vue',
   'angular',
@@ -33,16 +16,18 @@ export const TECH_ICON_NAMES: TechIconName[] = [
   'tauri',
   'mlx',
   'ipfs',
-];
+] as const;
+
+export type TechIconName = (typeof TECH_ICON_NAMES)[number];
 
 type IconDef = {
   viewBox: string;
   children: ReactNode;
 };
 
-// Simple Icons entries are copied verbatim from the official
-// simple-icons/simple-icons library, tag 9.0.0
-// (https://raw.githubusercontent.com/simple-icons/simple-icons/9.0.0/icons/<slug>.svg).
+// Icon paths come from Simple Icons, licensed CC0 1.0 Universal. Fourteen are
+// copied verbatim from tag 9.0.0 of simple-icons/simple-icons
+// (https://raw.githubusercontent.com/simple-icons/simple-icons/9.0.0/icons/<slug>.svg);
 // Pinia is not published at that tag: its path comes from the same library's
 // develop branch. Non-Simple-Icons marks keep their own source comments.
 const ICON_PATHS: Record<TechIconName, IconDef> = {
@@ -125,7 +110,8 @@ const ICON_PATHS: Record<TechIconName, IconDef> = {
     ),
   },
   mlx: {
-    // MLX wordmark derived from the ml-explore GitHub org avatar.
+    // MLX wordmark derived from the ml-explore GitHub org avatar; no licence
+    // statement was found for it.
     // Source 200x200 canvas normalized to 24x24 via a group translate+scale;
     // M/L/X letter paths flattened to a single currentColor silhouette so it
     // inherits the active/muted color states like the rest of the icons.

@@ -143,7 +143,7 @@
     },
     "techStack": {
       "heading": "Stack technique",
-      "lede": "Les technologies avec lesquelles je travaille, en mission comme dans mes projets perso.",
+      "lede": "Les technologies avec lesquelles je travaille, en mission comme dans mes projets personnels.",
       "items": {
         "typescript": {
           "label": "TypeScript",

@@ -70,11 +70,10 @@
     aurora-pulse 9s ease-in-out 300ms infinite alternate;
 }
 
-/* Ready-state glow position. The @property initial (70%/55%) places the glow on
-   the right side — which is where it stays on mobile. On desktop the homepage
-   is a hero | gap | projects split, so the glow centers in the gap. Matches the
-   @nipsys/lsd useIsMobile breakpoint (< 768px = mobile). Mobile keeps the
-   inherited 70%/55% side position. */
+/* Ready-state glow position. Desktop (>=768px) re-asserts 70%/55% — the same
+   values the theme ([data-theme="paper-blue"]) and the @property initial
+   carry — so the glow sits on the right side of the viewport at every
+   breakpoint. */
 @media (min-width: 768px) {
   .aurora-root.is-ready {
     --light-x: 70%;
@@ -90,8 +89,8 @@
 
 /* Relight: the glow glides when --light-x/--light-y change on this element.
    Percentages resolve against the SVG viewport via transform-box: view-box.
-   The offset equals half the ellipse radius (rx=14% → offset=7%) so
-     the ellipse CENTER lands on the var, not its top-left corner. */
+   The ellipse is drawn centered on the viewBox origin, so this translate
+   places its center at (var - 7%) on each axis. */
 .aurora-light {
   transform-box: view-box;
   transform: translate(calc(var(--light-x) - 7%), calc(var(--light-y) - 7%));

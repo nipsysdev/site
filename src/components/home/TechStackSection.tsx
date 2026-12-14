@@ -5,14 +5,56 @@ import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import FadeIn from '@/components/home/FadeIn';
 import { TECH_ICON_NAMES, TechIcon } from '@/components/home/tech-icons';
+import { useIsStatic } from '@/components/StaticOutput';
 import { useInView } from '@/hooks/useInView';
 
-// Full rotation stays around one minute: 15 tabs × 4 s = 60 s.
 const AUTO_ADVANCE_MS = 4000;
 const TECH_COUNT = TECH_ICON_NAMES.length;
 const PANEL_ID = 'techstack-panel';
 
 export default function TechStackSection() {
+  const isStatic = useIsStatic();
+  // The crawler copy gets a plain list instead of tabs: no timer, no
+  // IntersectionObserver, nothing interactive.
+  if (isStatic) return <StaticTechStack />;
+  return <InteractiveTechStack />;
+}
+
+/** Plain list of every entry, for the crawler copy inside StaticOutput. */
+function StaticTechStack() {
+  const t = useTranslations('HomePage');
+
+  return (
+    <section className="ml-auto w-full max-w-(--lsd-content-width) text-left">
+      <div className="flex flex-col gap-(--lsd-spacing-base)">
+        <Typography as="h2" variant="h1">
+          {t('techStack.heading')}
+        </Typography>
+        <Typography
+          as="p"
+          variant="body1"
+          className="font-proportional text-muted"
+        >
+          {t('techStack.lede')}
+        </Typography>
+      </div>
+      <ul className="m-0 mt-(--lsd-spacing-largest) flex list-none flex-col gap-(--lsd-spacing-base) p-0">
+        {TECH_ICON_NAMES.map((name) => (
+          <li key={name} className="flex flex-col gap-(--lsd-spacing-smallest)">
+            <Typography as="span" variant="label2" className="text-muted">
+              {t(`techStack.items.${name}.label`)}
+            </Typography>
+            <Typography as="p" variant="body1" className="font-proportional">
+              {t(`techStack.items.${name}.what`)}
+            </Typography>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function InteractiveTechStack() {
   const t = useTranslations('HomePage');
 
   const [activeIndex, setActiveIndex] = useState(0);

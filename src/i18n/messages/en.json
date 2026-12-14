@@ -223,7 +223,7 @@
           "years": "2022 – 2026",
           "projects": {
             "insights": {
-              "name": "Customer-service analytics platform \"Insights\"",
+              "name": "Customer-service analytics platform “Insights”",
               "period": "2025 – 2026",
               "teaser": "AI agent built in three weeks; front-end used by 1,100 people.",
               "description": "Built Insights' conversational AI agent in three weeks: first contributor, ready for production, with its tests. Second contributor on the platform's front-end, used by more than 1,100 people: built its 136-file Playwright end-to-end test suite and delivered the Trending Themes feature end to end.",

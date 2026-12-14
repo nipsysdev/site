@@ -10,6 +10,7 @@ import {
   Typography,
 } from '@nipsys/lsd';
 import { useTranslations } from 'next-intl';
+import { useIsStatic } from '@/components/StaticOutput';
 import FadeIn from './FadeIn';
 
 export type CareerProject = {
@@ -30,7 +31,11 @@ export type CareerCompany = {
 
 export default function CareerSection() {
   const t = useTranslations('HomePage');
+  const isStatic = useIsStatic();
   const companies = t.raw('career.companies') as Record<string, CareerCompany>;
+
+  // The crawler copy gets its career texts from CareerFullText instead.
+  if (isStatic) return null;
 
   return (
     <FadeIn
@@ -44,7 +49,6 @@ export default function CareerSection() {
       <Typography
         as="p"
         variant="body1"
-        color="secondary"
         className="font-proportional text-muted"
       >
         {t('career.lede')}
@@ -93,7 +97,6 @@ export default function CareerSection() {
                   <Typography
                     as="p"
                     variant="body2"
-                    color="secondary"
                     className="font-proportional text-muted"
                   >
                     {project.teaser}
@@ -125,19 +128,22 @@ export default function CareerSection() {
                       </DialogDescription>
                       <table className="w-full">
                         <tbody className="divide-y divide-(--lsd-border)">
-                          {[project.period, ...project.facts].map((fact) => (
-                            <tr key={fact}>
-                              <td className="py-(--lsd-spacing-smaller)">
-                                <Typography
-                                  as="p"
-                                  variant="body2"
-                                  className="font-proportional"
-                                >
-                                  {fact}
-                                </Typography>
-                              </td>
-                            </tr>
-                          ))}
+                          {[project.period, ...project.facts].map(
+                            (fact, factIndex) => (
+                              // biome-ignore lint/suspicious/noArrayIndexKey: equal strings in the list would collide as text keys
+                              <tr key={factIndex}>
+                                <td className="py-(--lsd-spacing-smaller)">
+                                  <Typography
+                                    as="p"
+                                    variant="body2"
+                                    className="font-proportional"
+                                  >
+                                    {fact}
+                                  </Typography>
+                                </td>
+                              </tr>
+                            ),
+                          )}
                         </tbody>
                       </table>
                       <Typography
@@ -151,7 +157,6 @@ export default function CareerSection() {
                       <Typography
                         as="p"
                         variant="body2"
-                        color="secondary"
                         className="font-proportional text-muted"
                       >
                         {project.tech}
