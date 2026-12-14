@@ -5,11 +5,13 @@ import { messagesByLocale } from '@/i18n/messages-map';
 export default function RootPage() {
   return (
     <>
-      {/* Script-less fallback: React renders metadata inside noscript inline
-          instead of hoisting it into the head, so this refresh only fires
-          without JavaScript and never beats the client redirect. The noscript
-          content model in body is transparent (HTML standard 4.12.2), and the
-          link list covers every locale. */}
+      {/* Script-less redirect: the HTML parser honours a meta refresh placed
+          in the body when scripting is disabled, so this fires only without
+          JavaScript and never beats the client redirect. React leaves a
+          noscript element's children as text, so no meta element enters the
+          live DOM when scripts are on. The noscript content model in body is
+          transparent (HTML standard 4.12.2), and the link list covers every
+          locale. */}
       <noscript>
         <meta
           httpEquiv="refresh"

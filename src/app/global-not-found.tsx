@@ -12,10 +12,10 @@ import '@/app/globals.css';
 
 export { viewport } from '@/app/head-tags';
 
+const defaultMessages = messagesByLocale[routing.defaultLocale];
+
 export const metadata: Metadata = {
-  title: `${messagesByLocale[routing.defaultLocale].NotFound.heading} — ${
-    messagesByLocale[routing.defaultLocale].Metadata.title
-  }`,
+  title: `${defaultMessages.NotFound.heading} — ${defaultMessages.Metadata.title}`,
 };
 
 /**
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
  * single layout to compose a 404 from, so this file (enabled by the
  * experimental globalNotFound flag) renders the full document itself: it
  * bypasses every layout and must import its own styles and fonts. The document
- * language is the default locale, so both locale variants are shown; the
- * locale list is routing.locales, mirrored by messagesByLocale (enforced by a
- * test).
+ * language is the default locale, and every locale variant is shown once: the
+ * default in the heading, the rest in the loop below. The locale list is
+ * routing.locales, mirrored by messagesByLocale (enforced by a test).
  */
 export default function GlobalNotFound() {
   return (
@@ -45,16 +45,22 @@ export default function GlobalNotFound() {
           <Typography variant="body1" className="text-muted">
             {messagesByLocale[routing.defaultLocale].NotFound.message}
           </Typography>
-          {routing.locales.map((locale) => (
-            <Fragment key={locale}>
-              <Typography variant="h2" as="p" lang={locale}>
-                {messagesByLocale[locale].NotFound.heading}
-              </Typography>
-              <Typography variant="body1" className="text-muted" lang={locale}>
-                {messagesByLocale[locale].NotFound.message}
-              </Typography>
-            </Fragment>
-          ))}
+          {routing.locales
+            .filter((locale) => locale !== routing.defaultLocale)
+            .map((locale) => (
+              <Fragment key={locale}>
+                <Typography variant="h2" as="p" lang={locale}>
+                  {messagesByLocale[locale].NotFound.heading}
+                </Typography>
+                <Typography
+                  variant="body1"
+                  className="text-muted"
+                  lang={locale}
+                >
+                  {messagesByLocale[locale].NotFound.message}
+                </Typography>
+              </Fragment>
+            ))}
           <nav className="flex items-center gap-(--lsd-spacing-small) pt-(--lsd-spacing-small)">
             {routing.locales.map((locale) => (
               <a

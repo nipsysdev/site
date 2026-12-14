@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { BACKGROUND_COLOR } from '@/constants/theme';
-import en from '@/i18n/messages/en.json';
+import { routing } from '@/i18n/intl';
+import { messagesByLocale } from '@/i18n/messages-map';
 
 export const dynamic = 'force-static';
 
@@ -8,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'xav.dev',
     short_name: 'xav.dev',
-    description: en.Metadata.description,
+    description: messagesByLocale[routing.defaultLocale].Metadata.description,
     start_url: '/',
     display: 'standalone',
     background_color: BACKGROUND_COLOR,

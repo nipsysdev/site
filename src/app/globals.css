@@ -72,8 +72,8 @@ html {
    beats LSD's layered size utility (Avatar emits lsd:size-8; consumer
    utilities load before @nipsys/lsd/css). */
 .whoami-avatar {
-  width: 8rem;
-  height: 8rem;
+  width: calc(8 * var(--lsd-spacing-base));
+  height: calc(8 * var(--lsd-spacing-base));
 }
 
 /* Prompt input width. styled-jsx sets `all: unset` + `width: inherit` on this
