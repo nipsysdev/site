@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "xav.dev",
-    "description": "My personal and decentralized website"
+    "description": "Xavier Saliniere, senior front-end developer with ten years of experience — TypeScript, Vue, Angular, React. Previously at Bell Canada, Renault Digital and Yanport."
   },
   "Pages": {
     "welcome": "Welcome",
@@ -22,29 +22,29 @@
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "cypherpunk / builder / digital freedom",
+    "tagline": "front-end developer / TypeScript / open source",
     "badges": {
-      "location": "France → Canada → Switzerland",
+      "location": "France → Canada → France",
       "experience": "10+ yrs building for the web",
-      "focus": "Privacy, Decentralization, FLOSS",
-      "goal": "Building alternative infrastructure"
+      "focus": "TypeScript · Vue · Angular · React",
+      "goal": "Open to front-end roles in France"
     },
     "bio": {
-      "intro1": "My name is Xavier Saliniere — a cypherpunk at heart, building and experimenting for a freer internet.",
-      "intro2": "I'm driven by a simple question: what if the internet and the code running on it actually worked for its users?",
-      "intro3": "Like Bitcoin and Ethereum, I believe decentralized, privacy-respecting, censorship-resistant systems without intermediaries are key to a better internet.",
+      "intro1": "My name is Xavier Saliniere — a developer who cares about the software he ships and the people who use it.",
+      "intro2": "What if the software we use every day actually worked for its users?",
+      "intro3": "I believe good software is open where it can be, understandable, and built to last.",
       "para1": "I started coding at 14, hacking together PSP homebrews in my bedroom. What began as teenage curiosity evolved into a decade-long journey through the web development world — from joining a real estate startup at 21, to building enterprise security platforms at Bell Canada's Operations Center.",
-      "para2": "But the real story isn't in the job titles. It's in the late nights experimenting and learning about alternative systems and technologies.",
-      "para3": "Diving into Linux, the FLOSS philosophy, self-hosting various services, and gradually extricating myself from the walled gardens of Big Tech. The more I learned about centralized systems and the organizations behind them, the more I developed a passion for their alternatives.",
-      "para4": "After 4 years in Canada, I'm now heading to Switzerland — bringing my passion for decentralized, permissionless, and privacy-preserving technologies with me.",
-      "current": "Currently: Building software for companies while developing AnyMaps, an open-source and offline-first mapping app that leverages decentralized technologies."
+      "para2": "The real story is the late nights building and experimenting with new technology.",
+      "para3": "Linux, open source, and tools I can understand and control.",
+      "para4": "After four years in Canada, I'm heading back to France, ready for my next front-end role.",
+      "current": "Currently: preparing my return to France and looking for my next front-end role. On the side, I maintain a few open-source projects — a React component library and an offline-first mapping app."
     },
     "gpgLabel": "GPG Fingerprint",
     "copyToast": "GPG fingerprint copied to clipboard"
   },
   "Contact": {
     "title": "Get in Touch",
-    "subtitle": "Feel free to reach out for collaboration, questions, or just to say hi!",
+    "subtitle": "A role to fill, or a question about my work — I answer everything.",
     "socialSection": "Social",
     "directSection": "Direct Contact",
     "links": {
@@ -101,23 +101,27 @@
     "hero": {
       "greeting": "Hello, I'm",
       "name": "Xavier",
-      "subtitle": "I architect software that returns digital sovereignty to the people who use it."
+      "subtitle": "Senior front-end developer — ten years of production interfaces with TypeScript, Vue, Angular and React, from a real estate startup to Bell Canada's Operations Center."
     },
     "principles": {
       "heading": "How I build",
       "cta": "Learn more",
       "items": [
         {
-          "title": "Software that doesn't depend on someone else's server — or the internet at all.",
-          "description": "Your tools keep working whether the connection does or not. No cloud outages, no server maintenance, no permission to ask."
+          "title": "Modernising without breaking what works.",
+          "description": "Two production front-ends migrated — React to Vue 3 at Bell Canada, AngularJS to Angular 5 at Yanport."
         },
         {
-          "title": "Sharing data shouldn't mean surrendering it.",
-          "description": "When you choose to share, your data can pass through any network and live on any machine — but only you decide who can actually read it. End-to-end encryption keeps it yours, even off your machine."
+          "title": "Standards a whole team can build on.",
+          "description": "Standards, architecture decisions and practices set for the front-end team at Renault Digital, with API contracts co-designed with the back-end teams."
         },
         {
-          "title": "Software you can verify, not just trust.",
-          "description": "Source code you can inspect, audit, and understand — by you, by an auditor, by anyone. Not hoping the software does the right thing — so you can know it does."
+          "title": "Automated tests by default.",
+          "description": "Unit and end-to-end tests at Renault Digital and Bell Canada, up to a 136-file Playwright suite."
+        },
+        {
+          "title": "AI features shipped like any other feature.",
+          "description": "Insights' conversational AI agent built in three weeks — production-ready, with its tests."
         }
       ]
     },
@@ -139,7 +143,7 @@
     },
     "techStack": {
       "heading": "Tech Stack",
-      "lede": "I specialize in tools designed for safety, performance, and decentralization.",
+      "lede": "The technologies I work with, in my jobs and in my own projects.",
       "items": {
         "typescript": {
           "label": "TypeScript",
@@ -205,7 +209,7 @@
     },
     "closing": {
       "line": "Let's talk.",
-      "body": "Whether it's a project, a collaboration, or something you think I should hear about — I'm open.",
+      "body": "I'm returning to France and looking for a permanent front-end role from 20 January 2027 — remote, hybrid or on-site, Bordeaux or most of France. Tell me what you're building.",
       "cta": "Start the conversation"
     },
     "career": {

@@ -6,7 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'xav.dev',
     short_name: 'xav.dev',
-    description: 'My personal and decentralized website',
+    description:
+      'Xavier Saliniere, senior front-end developer with ten years of experience — TypeScript, Vue, Angular, React. Previously at Bell Canada, Renault Digital and Yanport.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f6f2ea',

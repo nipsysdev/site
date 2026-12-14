@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Xavier Saliniere",
-    "description": "Mon site personnel et décentralisé"
+    "description": "Xavier Saliniere, développeur front-end senior avec dix ans d'expérience — TypeScript, Vue, Angular, React. Auparavant chez Bell Canada, Renault Digital et Yanport."
   },
   "Pages": {
     "welcome": "bienvenue",
@@ -22,29 +22,29 @@
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "cypherpunk / développeur / liberté numérique",
+    "tagline": "développeur front-end / TypeScript / open source",
     "badges": {
-      "location": "France → Canada → Suisse",
+      "location": "France → Canada → France",
       "experience": "10+ ans à construire sur le web",
-      "focus": "Confidentialité, Décentralisation, FLOSS",
-      "goal": "Construire des infrastructures alternatives"
+      "focus": "TypeScript · Vue · Angular · React",
+      "goal": "Ouvert aux postes de front-end en France"
     },
     "bio": {
-      "intro1": "Je m'appelle Xavier Saliniere — cypherpunk dans l'âme, je développe et j'expérimente pour un internet plus libre.",
-      "intro2": "Une simple question me motive : et si l'internet et le code qui y tourne pouvaient réellement être au service de leurs utilisateurs ?",
-      "intro3": "À l'instar de Bitcoin et Ethereum, je crois que des systèmes décentralisés, sans tiers de confiance, respectueux de la vie privée et résistants à la censure sont la clé d'un meilleur internet.",
+      "intro1": "Je m'appelle Xavier Saliniere — un développeur soucieux des logiciels qu'il livre et des personnes qui les utilisent.",
+      "intro2": "Et si les logiciels que nous utilisons chaque jour fonctionnaient réellement pour leurs utilisateurs ?",
+      "intro3": "Je crois qu'un bon logiciel est ouvert là où c'est possible, compréhensible et conçu pour durer.",
       "para1": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Ce qui a commencé comme une curiosité d'adolescent s'est transformé en un voyage d'une décennie à travers le monde du développement web — depuis mes débuts dans une startup immobilière à 21 ans, jusqu'à développer des plateformes de sécurité d'entreprise au Centre des Opérations de Bell Canada.",
-      "para2": "Mais la vraie histoire n'est pas dans les postes que j'ai occupé. Elle est dans les nuits blanches à expérimenter et à découvrir des systèmes et technologies alternatifs.",
-      "para3": "Je me suis plongé dans Linux, la philosophie FLOSS, l'auto-hébergement de divers services, et progressivement je me suis extrait des \"walled gardens\" de la Big Tech. Plus j'apprenais sur les systèmes centralisés et les organisations qui les contrôlent, plus je me suis passionné pour les alternatives.",
-      "para4": "Après 4 ans au Canada, la Suisse est ma prochaine étape — emportant avec moi ma passion pour les technologies décentralisées, \"permissionless\" et respectueuses de la vie privée.",
-      "current": "Actuellement : Je continue de développer des logiciels pour des entreprises, tout en construisant AnyMaps, une application de cartographie open-source et offline-first qui s'appuie sur des technologies décentralisées."
+      "para2": "La vraie histoire, ce sont les soirées tardives passées à construire et à expérimenter de nouvelles technologies.",
+      "para3": "Linux, l'open source, et des outils que je peux comprendre et maîtriser.",
+      "para4": "Après quatre ans au Canada, je repars en France, prêt pour mon prochain poste de front-end.",
+      "current": "Actuellement : je prépare mon retour en France et je cherche mon prochain poste de front-end. À côté, je maintiens quelques projets open-source — une bibliothèque de composants React et une application de cartographie offline-first."
     },
     "gpgLabel": "Empreinte GPG",
     "copyToast": "Empreinte GPG copiée dans le presse-papier"
   },
   "Contact": {
     "title": "Me contacter",
-    "subtitle": "N'hésitez pas à me contacter pour collaborer, poser des questions, ou simplement pour dire bonjour !",
+    "subtitle": "Un poste à pourvoir, ou une question sur mon travail — je réponds à tout.",
     "socialSection": "Réseaux sociaux",
     "directSection": "Contact direct",
     "links": {
@@ -101,23 +101,27 @@
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Xavier",
-      "subtitle": "Je conçois des logiciels qui rendent la souveraineté numérique à ceux qui les utilisent."
+      "subtitle": "Développeur front-end senior — dix ans d'interfaces en production avec TypeScript, Vue, Angular et React, d'une startup immobilière au Centre des Opérations de Bell Canada."
     },
     "principles": {
       "heading": "Comment je construis",
       "cta": "En savoir plus",
       "items": [
         {
-          "title": "Un logiciel qui ne dépend d'aucun serveur tiers — ni même d'internet.",
-          "description": "Vos outils continuent de fonctionner, avec ou sans connexion. Pas de panne de cloud, pas de maintenance de serveur, pas d'autorisation à demander."
+          "title": "Moderniser sans casser ce qui fonctionne.",
+          "description": "Deux migrations de front-ends en production — React vers Vue 3 chez Bell Canada, AngularJS vers Angular 5 chez Yanport."
         },
         {
-          "title": "Partager ses données ne devrait pas vouloir dire les abandonner.",
-          "description": "Quand vous choisissez de partager, vos données peuvent transiter par n'importe quel réseau et être stockées sur n'importe quelle machine — mais vous seul décidez qui peut réellement les lire. Le chiffrement de bout en bout garantit qu'elles restent les vôtres, même hors de votre machine."
+          "title": "Des standards sur lesquels toute une équipe peut construire.",
+          "description": "Standards, décisions d'architecture et pratiques définis pour l'équipe front-end de Renault Digital ; contrats d'API co-conçus avec les équipes back-end."
         },
         {
-          "title": "Un logiciel à vérifier plutôt qu'à croire.",
-          "description": "Du code source que vous pouvez inspecter, auditer et comprendre — par vous, par un auditeur, par n'importe qui. Non pas espérer que le logiciel fait ce qu'il faut — savoir qu'il le fait."
+          "title": "Des tests automatisés par défaut.",
+          "description": "Tests unitaires et end-to-end chez Renault Digital et Bell Canada, jusqu'à une suite Playwright de 136 fichiers."
+        },
+        {
+          "title": "Une fonctionnalité IA se livre comme n'importe quelle autre.",
+          "description": "L'agent IA conversationnel d'Insights construit en trois semaines — prêt pour la production, avec ses tests."
         }
       ]
     },
@@ -139,7 +143,7 @@
     },
     "techStack": {
       "heading": "Stack technique",
-      "lede": "Je suis spécialisé dans les outils conçus pour la sécurité, la performance et la décentralisation.",
+      "lede": "Les technologies avec lesquelles je travaille, en mission comme dans mes projets perso.",
       "items": {
         "typescript": {
           "label": "TypeScript",
@@ -205,7 +209,7 @@
     },
     "closing": {
       "line": "Parlons-en.",
-      "body": "Un projet, une collaboration, ou quelque chose dont vous pensez que je devrais être au courant — je suis ouvert.",
+      "body": "Je reviens en France et je cherche un CDI de développeur front-end à partir du 20 janvier 2027 — en remote, hybride ou sur site, à Bordeaux ou dans la plupart des villes de France. Dites-moi ce que vous construisez.",
       "cta": "Lancez la conversation"
     },
     "career": {
