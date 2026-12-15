@@ -224,13 +224,35 @@ function InteractiveTechStack() {
               size={64}
               className="text-(--lsd-text-neutral)"
             />
-            <div className="flex min-w-0 flex-1 flex-col gap-(--lsd-spacing-smallest)">
-              <Typography as="span" variant="label2" className="text-muted">
-                {t(`techStack.items.${activeName}.label`)}
-              </Typography>
-              <Typography as="p" variant="body1" className="font-proportional">
-                {t(`techStack.items.${activeName}.what`)}
-              </Typography>
+            {/* Every entry shares one grid cell, so the panel keeps the height
+                of the longest text and nothing below it moves on a change. */}
+            <div className="grid min-w-0 flex-1">
+              {TECH_ICON_NAMES.map((name, i) => {
+                const isActive = i === activeIndex;
+                return (
+                  <div
+                    key={name}
+                    id={`techstack-entry-${name}`}
+                    aria-hidden={!isActive}
+                    className={`col-start-1 row-start-1 flex flex-col gap-(--lsd-spacing-smallest) ${isActive ? '' : 'invisible'}`}
+                  >
+                    <Typography
+                      as="span"
+                      variant="label2"
+                      className="text-muted"
+                    >
+                      {t(`techStack.items.${name}.label`)}
+                    </Typography>
+                    <Typography
+                      as="p"
+                      variant="body1"
+                      className="font-proportional"
+                    >
+                      {t(`techStack.items.${name}.what`)}
+                    </Typography>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

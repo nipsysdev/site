@@ -70,7 +70,45 @@ describe('TechStackSection', () => {
     );
     expect(panel).toHaveTextContent(first.label);
     expect(panel).toHaveTextContent(first.what);
-    expect(panel).not.toHaveTextContent(items.ipfs.what);
+
+    const selected = panel.querySelector('#techstack-entry-typescript');
+    expect(selected).not.toHaveAttribute('aria-hidden', 'true');
+    expect(selected).not.toHaveClass('invisible');
+
+    const hidden = panel.querySelector('#techstack-entry-ipfs');
+    expect(hidden).toHaveAttribute('aria-hidden', 'true');
+    expect(hidden).toHaveClass('invisible');
+  });
+
+  it('stacks every entry in one grid cell and exposes only the selected one', () => {
+    vi.stubGlobal('IntersectionObserver', IntersectingObserver);
+    render(<TechStackSection />);
+
+    const panel = screen.getByRole('tabpanel');
+    const visibleEntries = () =>
+      TECH_ICON_NAMES.filter(
+        (name) =>
+          !panel
+            .querySelector(`#techstack-entry-${name}`)
+            ?.classList.contains('invisible'),
+      );
+
+    for (const name of TECH_ICON_NAMES) {
+      const entry = panel.querySelector(`#techstack-entry-${name}`);
+      expect(entry).not.toBeNull();
+      expect(entry).toHaveClass('col-start-1');
+      expect(entry).toHaveClass('row-start-1');
+    }
+
+    expect(visibleEntries()).toEqual(['typescript']);
+
+    fireEvent.keyDown(screen.getByRole('tablist'), { key: 'ArrowRight' });
+
+    expect(visibleEntries()).toEqual(['vue']);
+    expect(panel.querySelector('#techstack-entry-typescript')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 
   it('moves the selection and focus to the next tab on ArrowRight', () => {
