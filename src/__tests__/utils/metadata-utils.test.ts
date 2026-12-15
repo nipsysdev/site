@@ -68,7 +68,9 @@ describe('metadata-utils', () => {
         if (namespace === 'Metadata') {
           return ((key: string) => {
             const translations: Record<string, string> = {
-              title: 'My Site',
+              title:
+                'Xavier Saliniere — Senior Front-End Developer, Applied AI',
+              name: 'Xavier Saliniere',
               description: 'My personal website',
             };
             return translations[key] ?? key;
@@ -89,9 +91,10 @@ describe('metadata-utils', () => {
       const result = await setPageMeta(routeData, 'about');
 
       expect(result).toEqual({
-        title: 'About Me @ My Site',
+        title: 'About Me @ Xavier Saliniere',
         description: 'My personal website',
       });
+      expect(result.title).not.toContain('Senior Front-End Developer');
     });
 
     it('uses correct locale from routeData', async () => {
@@ -121,6 +124,7 @@ describe('metadata-utils', () => {
           return ((key: string) => {
             const translations: Record<string, string> = {
               title: 'Test Title',
+              name: 'Test Name',
               description: 'Test Description',
             };
             return translations[key] ?? key;
@@ -167,6 +171,7 @@ describe('metadata-utils', () => {
           return ((key: string) => {
             const translations: Record<string, string> = {
               title: 'Site',
+              name: 'Name',
               description: 'Description',
             };
             return translations[key] ?? key;
@@ -187,10 +192,10 @@ describe('metadata-utils', () => {
       const routeData = createMockRouteData('en');
 
       const resultWhoami = await setPageMeta(routeData, 'whoami');
-      expect(resultWhoami.title).toBe('Whoami @ Site');
+      expect(resultWhoami.title).toBe('Whoami @ Name');
 
       const resultContact = await setPageMeta(routeData, 'contact');
-      expect(resultContact.title).toBe('Contact @ Site');
+      expect(resultContact.title).toBe('Contact @ Name');
     });
 
     it('handles empty string page', async () => {

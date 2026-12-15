@@ -14,6 +14,7 @@ export async function setPageMeta(
     description: tMeta('description'),
   };
 
+  // The home page carries the full title; every other page is "<page> @ <name>".
   if (!page) return baseMeta;
 
   const pageTitle = (await getTranslations({ locale, namespace: 'Pages' }))(
@@ -22,6 +23,6 @@ export async function setPageMeta(
 
   return {
     ...baseMeta,
-    title: `${pageTitle} @ ${baseMeta.title}`,
+    title: `${pageTitle} @ ${tMeta('name')}`,
   };
 }

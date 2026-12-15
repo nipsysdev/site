@@ -15,7 +15,7 @@ export { viewport } from '@/app/head-tags';
 const defaultMessages = messagesByLocale[routing.defaultLocale];
 
 export const metadata: Metadata = {
-  title: `${defaultMessages.NotFound.heading} — ${defaultMessages.Metadata.title}`,
+  title: `${defaultMessages.NotFound.heading} — ${defaultMessages.Metadata.name}`,
 };
 
 /**
