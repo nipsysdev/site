@@ -232,8 +232,7 @@ function InteractiveTechStack() {
                 return (
                   <div
                     key={name}
-                    id={`techstack-entry-${name}`}
-                    aria-hidden={!isActive}
+                    aria-hidden={isActive ? undefined : true}
                     className={`col-start-1 row-start-1 flex flex-col gap-(--lsd-spacing-smallest) ${isActive ? '' : 'invisible'}`}
                   >
                     <Typography

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import TechStackSection from '@/components/home/TechStackSection';
 import { TECH_ICON_NAMES } from '@/components/home/tech-icons';
@@ -71,13 +71,14 @@ describe('TechStackSection', () => {
     expect(panel).toHaveTextContent(first.label);
     expect(panel).toHaveTextContent(first.what);
 
-    const selected = panel.querySelector('#techstack-entry-typescript');
+    // The other entries stay in the panel to reserve its height, hidden from
+    // assistive technology.
+    const selected = within(panel).getByText(first.label).parentElement;
     expect(selected).not.toHaveAttribute('aria-hidden', 'true');
     expect(selected).not.toHaveClass('invisible');
 
-    const hidden = panel.querySelector('#techstack-entry-ipfs');
+    const hidden = within(panel).getByText(items.ipfs.label).parentElement;
     expect(hidden).toHaveAttribute('aria-hidden', 'true');
-    expect(hidden).toHaveClass('invisible');
   });
 
   it('stacks every entry in one grid cell and exposes only the selected one', () => {
@@ -85,19 +86,22 @@ describe('TechStackSection', () => {
     render(<TechStackSection />);
 
     const panel = screen.getByRole('tabpanel');
+    const entryBlock = (label: string) => {
+      const block = within(panel).getByText(label).parentElement;
+      if (!block) {
+        throw new Error(`entry block not found for ${label}`);
+      }
+      return block;
+    };
     const visibleEntries = () =>
       TECH_ICON_NAMES.filter(
         (name) =>
-          !panel
-            .querySelector(`#techstack-entry-${name}`)
-            ?.classList.contains('invisible'),
+          !entryBlock(items[name].label).classList.contains('invisible'),
       );
 
     for (const name of TECH_ICON_NAMES) {
-      const entry = panel.querySelector(`#techstack-entry-${name}`);
-      expect(entry).not.toBeNull();
-      expect(entry).toHaveClass('col-start-1');
-      expect(entry).toHaveClass('row-start-1');
+      expect(entryBlock(items[name].label)).toHaveClass('col-start-1');
+      expect(entryBlock(items[name].label)).toHaveClass('row-start-1');
     }
 
     expect(visibleEntries()).toEqual(['typescript']);
@@ -105,7 +109,7 @@ describe('TechStackSection', () => {
     fireEvent.keyDown(screen.getByRole('tablist'), { key: 'ArrowRight' });
 
     expect(visibleEntries()).toEqual(['vue']);
-    expect(panel.querySelector('#techstack-entry-typescript')).toHaveAttribute(
+    expect(entryBlock(items.typescript.label)).toHaveAttribute(
       'aria-hidden',
       'true',
     );
