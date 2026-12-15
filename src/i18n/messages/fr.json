@@ -65,7 +65,6 @@
       "telegram": "Telegram",
       "matrix": "Matrix",
       "email": "Courriel",
-      "pixelfed": "Pixelfed",
       "signal": "Signal"
     },
     "copyToast": "Copié dans le presse-papier",
