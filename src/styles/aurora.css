@@ -30,6 +30,16 @@
   --glow-alpha: 0.6;
 }
 
+/* Mouse-influence drift layer: translated by --drift-x/--drift-y (px,
+   written from AuroraBackground.tsx). Kept on its own wrapper so the drift
+   never fights the pulse/expand animations that own .aurora-canvas-wrap's
+   transform. Transform only — no layout-triggering properties. */
+.aurora-drift-wrap {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--drift-x, 0px), var(--drift-y, 0px));
+}
+
 /* The blurred glow layer — oversized so the soft fade happens before the clip edge. */
 .aurora-canvas-wrap {
   position: absolute;
@@ -232,6 +242,11 @@
 
   .aurora-light {
     transition: none;
+  }
+
+  /* Mouse drift is gated in JS too; this pins the drift layer at rest. */
+  .aurora-drift-wrap {
+    transform: none;
   }
 
   .aurora-loading-text {
