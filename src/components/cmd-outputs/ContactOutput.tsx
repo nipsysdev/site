@@ -16,7 +16,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 
-const ENCODED_EMAIL = 'Ym9uam91ckB4YXZpZXJzLnNo';
+const ENCODED_EMAIL = 'Ym9uam91ckB4YXYuZGV2';
 
 interface ContactLink {
   icon: React.ComponentType<{ weight?: IconWeight; size?: number }>;

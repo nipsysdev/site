@@ -9,7 +9,7 @@
     "url": "git+https://github.com/nipsysdev/site"
   },
   "homepage": "https://xav.dev",
-  "author": "Xavier Saliniere <bonjour@xaviers.sh>",
+  "author": "Xavier Saliniere <bonjour@xav.dev>",
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=10"
