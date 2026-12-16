@@ -2,7 +2,7 @@
   "Metadata": {
     "title": "Xavier Saliniere — Développeur front-end senior, IA appliquée",
     "name": "Xavier Saliniere",
-    "description": "Xavier Saliniere, développeur front-end senior avec dix ans d'expérience — TypeScript, Vue, Angular, React. Auparavant chez Bell Canada, Renault Digital et Yanport."
+    "description": "Développeur front-end senior qui conçoit des agents et automatisations IA — TypeScript, Vue, Angular, React, avec un intérêt prononcé pour l'auto-hébergement et le web décentralisé."
   },
   "NotFound": {
     "heading": "Page introuvable",
@@ -97,7 +97,7 @@
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Xavier",
-      "subtitle": "Un développeur front-end senior qui conçoit et orchestre des agents IA"
+      "subtitle": "Un développeur front-end senior qui conçoit des agents et automatisations IA"
     },
     "principles": {
       "heading": "Comment je développe",
