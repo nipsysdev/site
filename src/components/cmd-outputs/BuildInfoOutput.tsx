@@ -14,12 +14,6 @@ interface NamedGateway {
   url: string;
 }
 
-interface PublicGateway {
-  label: string;
-  ipnsUrl: string;
-  cidUrlPattern: (cid: string) => string;
-}
-
 export default function BuildInfoOutput() {
   const t = useTranslations('BuildInfo');
   const buildTimestamp = process.env.BUILD_TIMESTAMP;
@@ -32,21 +26,12 @@ export default function BuildInfoOutput() {
       url: 'https://xav.gwei.site',
     },
     {
+      label: 'gwei.domains',
+      url: 'https://xav.gwei.domains',
+    },
+    {
       label: 'eth.limo',
       url: 'https://nipsys.eth.limo',
-    },
-  ];
-
-  const publicGateways: PublicGateway[] = [
-    {
-      label: 'dweb.link',
-      ipnsUrl: IPNS_HASH ? `https://${IPNS_HASH}.ipns.dweb.link` : '#',
-      cidUrlPattern: (resolvedCid) => `https://${resolvedCid}.ipfs.dweb.link`,
-    },
-    {
-      label: 'ipfs.io',
-      ipnsUrl: IPNS_HASH ? `https://ipfs.io/ipns/${IPNS_HASH}` : '#',
-      cidUrlPattern: (resolvedCid) => `https://ipfs.io/ipfs/${resolvedCid}`,
     },
   ];
 
@@ -111,34 +96,6 @@ export default function BuildInfoOutput() {
                 {g.url.replace('https://', '')}
               </Link>
             </Button>
-          </Fragment>
-        ))}
-
-        {publicGateways.map((g) => (
-          <Fragment key={g.label}>
-            {cell(g.label)}
-            <div className="flex items-center gap-(--lsd-spacing-small)">
-              {cid && (
-                <Button
-                  variant="link"
-                  className="font-bold p-0! h-fit! text-sm!"
-                  asChild
-                >
-                  <Link href={g.cidUrlPattern(cid)} target="_blank">
-                    IPFS CID
-                  </Link>
-                </Button>
-              )}
-              <Button
-                variant="link"
-                className="font-bold p-0! h-fit! text-sm!"
-                asChild
-              >
-                <Link href={g.ipnsUrl} target="_blank">
-                  IPNS Name
-                </Link>
-              </Button>
-            </div>
           </Fragment>
         ))}
       </div>
