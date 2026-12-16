@@ -39,14 +39,14 @@
       "goal": "Self-hosting"
     },
     "bio": {
-      "intro1": "My name is Xavier Saliniere — a developer who cares about the software he ships and the people who use it.",
-      "intro2": "What if the software we use every day actually worked for its users?",
-      "intro3": "I believe good software is open where it can be, understandable, and built to last.",
-      "para1": "I started coding at 14, hacking together PSP homebrews in my bedroom. What began as teenage curiosity evolved into a decade-long journey through the web development world — from joining a real estate startup at 21, to building enterprise security platforms at Bell Canada's Operations Center.",
-      "para2": "The real story is the late nights building and experimenting with new technology.",
-      "para3": "Linux, open source, and tools I can understand and control.",
-      "para4": "After four years in Canada, I'm heading back to France.",
-      "current": "Currently: preparing my return to France and looking for my next front-end role. On the side, I maintain a few open-source projects — a React component library and an offline-first mapping app."
+      "intro1": "Who am I, in a few words? A developer who loves building applications and automated systems that genuinely make life easier for the people using them.",
+      "intro2": "I wrote my first lines of code at fourteen, tinkering with PSP homebrews in my bedroom. From there I've made my way through web development end to end — starting out at a real-estate startup in Levallois-Perret, and later working on enterprise security platforms at Bell Canada's operations centre.",
+      "intro3": "In my free time, time with my wife comes first; experimenting with my agents comes a close second. Whether I'm on Linux or macOS, I'm always writing code. Open source, decentralization, blockchain, smart contracts, self-hosting and AI workflows — those are my playgrounds.",
+      "para1": "",
+      "para2": "",
+      "para3": "",
+      "para4": "",
+      "current": ""
     },
     "gpgLabel": "GPG Fingerprint",
     "copyToast": "GPG fingerprint copied to clipboard"

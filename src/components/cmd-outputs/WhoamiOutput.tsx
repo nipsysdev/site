@@ -26,6 +26,35 @@ export default function WhoamiOutput() {
   const tAbout = useTranslations('AboutMe');
   const { copyWithToast, isCopied } = useCopyToClipboard();
 
+  type BioParagraph = {
+    key:
+      | 'bio.intro1'
+      | 'bio.intro2'
+      | 'bio.intro3'
+      | 'bio.para1'
+      | 'bio.para2'
+      | 'bio.para3'
+      | 'bio.para4'
+      | 'bio.current';
+    variant: 'body1' | 'body2';
+    color?: 'secondary';
+  };
+
+  const bioSlots: BioParagraph[] = [
+    { key: 'bio.intro1', variant: 'body1' },
+    { key: 'bio.intro2', variant: 'body1' },
+    { key: 'bio.intro3', variant: 'body1' },
+    { key: 'bio.para1', variant: 'body2', color: 'secondary' },
+    { key: 'bio.para2', variant: 'body2', color: 'secondary' },
+    { key: 'bio.para3', variant: 'body2', color: 'secondary' },
+    { key: 'bio.para4', variant: 'body2', color: 'secondary' },
+    { key: 'bio.current', variant: 'body2' },
+  ];
+
+  const bioParagraphs = bioSlots.filter(
+    ({ key }) => tAbout(key).trim().length > 0
+  );
+
   const quickInfo = [
     { icon: MapPinIcon, textKey: 'badges.location' },
     { icon: BriefcaseIcon, textKey: 'badges.experience' },
@@ -72,27 +101,11 @@ export default function WhoamiOutput() {
       </div>
 
       <div className="flex flex-col gap-(--lsd-spacing-base)">
-        <Typography variant="body1">{tAbout('bio.intro1')}</Typography>
-        <Typography variant="body1">{tAbout('bio.intro2')}</Typography>
-        <Typography variant="body1">{tAbout('bio.intro3')}</Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para1')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para2')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para3')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para4')}
-        </Typography>
-
-        <Typography variant="body2">{tAbout('bio.current')}</Typography>
+        {bioParagraphs.map(({ key, variant, color }) => (
+          <Typography key={key} variant={variant} color={color}>
+            {tAbout(key)}
+          </Typography>
+        ))}
       </div>
 
       <div className="flex flex-col gap-(--lsd-spacing-smallest)">

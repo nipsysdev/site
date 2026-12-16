@@ -39,14 +39,14 @@
       "goal": "Auto-hébergement"
     },
     "bio": {
-      "intro1": "Je m'appelle Xavier Saliniere — un développeur soucieux des logiciels qu'il livre et des personnes qui les utilisent.",
-      "intro2": "Et si les logiciels que nous utilisons chaque jour fonctionnaient réellement pour leurs utilisateurs ?",
-      "intro3": "Je crois qu'un bon logiciel est ouvert là où c'est possible, compréhensible et conçu pour durer.",
-      "para1": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Ce qui a commencé comme une curiosité d'adolescent s'est transformé en un voyage d'une décennie à travers le monde du développement web — depuis mes débuts dans une startup immobilière à 21 ans, jusqu'à développer des plateformes de sécurité d'entreprise au Centre des Opérations de Bell Canada.",
-      "para2": "La vraie histoire, ce sont les soirées tardives passées à construire et à expérimenter de nouvelles technologies.",
-      "para3": "Linux, l'open source, et des outils que je peux comprendre et maîtriser.",
-      "para4": "Après quatre ans au Canada, je repars en France.",
-      "current": "Actuellement : je prépare mon retour en France et je cherche mon prochain poste de front-end. À côté, je maintiens quelques projets open-source — une bibliothèque de composants React et une application de cartographie offline-first."
+      "intro1": "Qui suis-je en quelques mots ? Un développeur qui aime construire des applications et des systèmes automatisés qui rendent vraiment service à ceux qui les utilisent.",
+      "intro2": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Depuis, j'ai traversé le développement web de bout en bout — des débuts dans une startup immobilière à Levallois-Perret jusqu'aux plateformes de sécurité d'entreprise du Centre des opérations de Bell Canada.",
+      "intro3": "Sur mon temps libre, j'aime d'abord passer du temps avec ma femme, puis en deuxième position : expérimenter avec mes agents. Que je sois sous Linux ou macOS, j'écris du code en permanence. L'open source, la décentralisation, la blockchain, les contrats intelligents, le self-hosting et les workflows IA sont mes terrains de jeu.",
+      "para1": "",
+      "para2": "",
+      "para3": "",
+      "para4": "",
+      "current": ""
     },
     "gpgLabel": "Empreinte GPG",
     "copyToast": "Empreinte GPG copiée dans le presse-papier"
