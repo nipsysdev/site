@@ -5,6 +5,7 @@ import { SidebarProvider } from '@nipsys/lsd';
 import { useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { $isAppMounted, $isAppReady } from '@/stores/app-store';
+import { installScrollMemory } from '@/utils/scroll-memory';
 import AppSidebar from './AppSidebar';
 import AuroraBackground from './AuroraBackground';
 import TopNav from './TopNav';
@@ -19,6 +20,8 @@ export default function MainWrapper({
   useEffect(() => {
     $isAppMounted.set(true);
   }, []);
+
+  useEffect(() => installScrollMemory(), []);
 
   return (
     <>

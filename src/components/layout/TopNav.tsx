@@ -48,10 +48,10 @@ export default function TopNav() {
 
   /**
    * The app never scrolls the window (h-dvh + overflow-hidden shell) — the
-   * content scrolls inside the terminal's ScrollArea viewport. Scroll events
-   * don't bubble, so listen in the capture phase. Only the main content
-   * viewport is honored: the prompt input also scrolls (its caret), and any
-   * other nested scroller would desync the chrome from the page.
+   * content scrolls inside the ScrollArea viewport. Scroll events don't
+   * bubble, so listen in the capture phase. Only the main content viewport
+   * is honored: the prompt input also scrolls (its caret), and any other
+   * nested scroller would desync the chrome from the page.
    */
   useEffect(() => {
     const handleScroll = (event: Event) => {

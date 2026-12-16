@@ -15,6 +15,8 @@ type AuroraPhase = 'loading' | 'transitioning' | 'ready';
 const DRIFT_FACTOR = 0.6; // share of the cursor's offset from the viewport center the orb seeks
 const DRIFT_EASING = 0.05; // lerp approach per frame; lower = softer settle over the longer travel
 const VIEWPORT_MARGIN_RATIO = 0.1; // glow center kept this far inside each viewport edge
+const SCROLL_RESUME_DELAY_MS = 200; // idle time after the last scroll event before the aurora unfreezes
+const REDUCED_MOTION_SEEK_S = 6; // static frame the video parks on for reduced-motion users (mid-loop)
 
 type Point = { x: number; y: number };
 type ViewportSize = { width: number; height: number };
@@ -26,7 +28,9 @@ export default function AuroraBackground() {
   const isAppReady = useStore($isAppReady);
   const tLoading = useTranslations('Loading');
   const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<AuroraPhase>('loading');
+  const [scrolling, setScrolling] = useState(false);
 
   useEffect(() => {
     if (!isAppReady) return;
@@ -121,101 +125,229 @@ export default function AuroraBackground() {
     return stop;
   }, [phase]);
 
+  // Freeze the aurora while the page scrolls. The pre-rendered video owns
+  // all aurora motion now, so freezing it is a single video.pause() (plus
+  // pausing the phase CSS animations that still run on the canvas wrapper).
+  // The JS scroll detector toggles is-scrolling on the root for the duration
+  // of the gesture (+200 ms of settle); the video effect below reacts to it.
+  useEffect(() => {
+    let timer = 0;
+    let frozen = false;
+
+    const freeze = () => {
+      if (frozen) return;
+      frozen = true;
+      setScrolling(true);
+    };
+
+    const unfreeze = () => {
+      if (!frozen) return;
+      frozen = false;
+      setScrolling(false);
+    };
+
+    // Wheel and touchmove start the freeze before the first scroll event
+    // arrives (any gesture means page motion is coming).
+    const extendFreeze = () => {
+      freeze();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(unfreeze, SCROLL_RESUME_DELAY_MS);
+    };
+
+    // Scroll events from the content viewport freeze the aurora (the radix
+    // ScrollArea viewport's scroll events don't bubble — a capture-phase
+    // listener on document catches them anyway). Other scrollers are
+    // ignored: the prompt input also scrolls (its caret), and freezing on
+    // every keystroke would stutter the video.
+    const onDocumentScroll = (event: Event) => {
+      const target = event.target;
+      const isContentViewport =
+        target instanceof HTMLElement &&
+        target.hasAttribute('data-radix-scroll-area-viewport');
+      if (!isContentViewport && target !== document) return;
+      extendFreeze();
+    };
+
+    const onVisibilityChange = () => {
+      window.clearTimeout(timer);
+      if (document.visibilityState === 'hidden') freeze();
+      else unfreeze();
+    };
+
+    document.addEventListener('scroll', onDocumentScroll, {
+      capture: true,
+      passive: true,
+    });
+    window.addEventListener('wheel', extendFreeze, { passive: true });
+    document.addEventListener('touchmove', extendFreeze, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('scroll', onDocumentScroll, {
+        capture: true,
+      });
+      window.removeEventListener('wheel', extendFreeze);
+      document.removeEventListener('touchmove', extendFreeze);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
+
+  // Video playback gate: the pre-rendered loop plays only in the ready
+  // phase, only with motion allowed, and pauses while the page scrolls or
+  // is hidden (the scroll freeze above toggles `scrolling`, which covers
+  // the hidden case through its visibilitychange handler). Reduced-motion
+  // users get the same frame parked mid-loop instead of a playing video.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    if (reducedMotion) {
+      // Park on a mid-loop frame: identical still to the poster, but honest
+      // even if the poster was never fetched.
+      const park = () => {
+        try {
+          video.currentTime = REDUCED_MOTION_SEEK_S;
+        } catch {
+          /* not seekable yet — the poster still covers the visual */
+        }
+      };
+      video.pause();
+      if (video.readyState >= 1) park();
+      else video.addEventListener('loadedmetadata', park, { once: true });
+      return;
+    }
+
+    if (phase !== 'ready' || scrolling) {
+      video.pause();
+      return;
+    }
+    // jsdom and some browsers return undefined from play(); only chain .catch
+    // on a real promise (autoplay policy rejections are non-fatal).
+    const request = video.play();
+    if (request && typeof request.catch === 'function') {
+      request.catch(() => undefined);
+    }
+  }, [phase, scrolling]);
+
+  // If the browser cannot play the pre-rendered loop (old codec support),
+  // fall back to the static frame so the glow never disappears entirely.
+  const onVideoError = () => {
+    rootRef.current?.classList.add('is-video-unavailable');
+  };
+
   return (
-    <div aria-hidden="true" ref={rootRef} className={`aurora-root is-${phase}`}>
+    <div
+      aria-hidden="true"
+      ref={rootRef}
+      className={`aurora-root is-${phase}${scrolling ? ' is-scrolling' : ''}`}
+    >
       {/* Mouse-influence drift layer: see .aurora-drift-wrap in aurora.css */}
       <div className="aurora-drift-wrap">
-        {/* Layer 1: blurred glow (CSS blur on oversized wrapper) */}
         <div className="aurora-canvas-wrap">
-          <svg
-            role="presentation"
-            viewBox="0 0 1600 900"
-            width="100%"
-            height="100%"
-            preserveAspectRatio="xMidYMid slice"
-          >
-            <defs>
-              <radialGradient id="aurora-glow-grad">
-                <stop
-                  offset="0%"
-                  style={{
-                    stopColor: 'var(--aurora-glow)',
-                    stopOpacity: 'var(--glow-alpha)',
-                  }}
-                />
-                <stop
-                  offset="100%"
-                  style={{
-                    stopColor: 'var(--aurora-glow)',
-                    stopOpacity: 0,
-                  }}
-                />
-              </radialGradient>
-              {/* Distortion filter — NO feGaussianBlur here (CSS handles blur) */}
-              <filter
-                id="aurora-distort"
-                filterUnits="userSpaceOnUse"
-                x="-25%"
-                y="-25%"
-                width="150%"
-                height="150%"
-                colorInterpolationFilters="sRGB"
+          {/* Loading/transitioning blob: the original feTurbulence look with
+              the shape FROZEN — the filter is byte-identical to the old live
+              morph minus its two <animate> children (the shape-changing part;
+              nothing else ever mutates it, so the browser rasterizes the
+              displaced blob exactly once). The tilt sweep, breathe drift and
+              the heavy pulse still animate exactly as in the original
+              loading screen; the video below owns the ready-state motion and
+              the blob unmounts at ready. */}
+          {(phase === 'loading' || phase === 'transitioning') && (
+            <div className="aurora-loader-blob">
+              <svg
+                role="presentation"
+                viewBox="0 0 1600 900"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="xMidYMid slice"
               >
-                <feTurbulence
-                  type="turbulence"
-                  baseFrequency="0.010 0.024"
-                  numOctaves={4}
-                  seed={7}
-                  result="noise"
-                >
-                  {/* Animate the noise scale so the displacement morphs the blob
-                    organically over time (lava-lamp / metaball behaviour).
-                    x and y frequencies swing WIDE + asymmetric for a pronounced,
-                    non-uniform morph. */}
-                  <animate
-                    attributeName="baseFrequency"
-                    dur="14s"
-                    values="0.009 0.022; 0.028 0.011; 0.013 0.030; 0.009 0.022"
-                    keyTimes="0; 0.33; 0.66; 1"
-                    calcMode="spline"
-                    keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"
-                    repeatCount="indefinite"
-                  />
-                </feTurbulence>
-                <feDisplacementMap
-                  in="SourceGraphic"
-                  in2="noise"
-                  scale={190}
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                >
-                  {/* Breathe the displacement depth on a different cycle than the
-                    turbulence so the blob varies in both shape AND wobble. */}
-                  <animate
-                    attributeName="scale"
-                    dur="11s"
-                    values="170; 260; 130; 170"
-                    keyTimes="0; 0.33; 0.66; 1"
-                    calcMode="spline"
-                    keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"
-                    repeatCount="indefinite"
-                  />
-                </feDisplacementMap>
-              </filter>
-            </defs>
-            <g className="aurora-light">
-              <g className="aurora-rotate">
-                <g className="aurora-breathe">
-                  <ellipse
-                    rx="20%"
-                    ry="28%"
-                    fill="url(#aurora-glow-grad)"
-                    filter="url(#aurora-distort)"
-                  />
+                <defs>
+                  <radialGradient id="aurora-loader-grad">
+                    <stop
+                      offset="0%"
+                      style={{
+                        stopColor: 'var(--aurora-glow)',
+                        stopOpacity: 'var(--glow-alpha)',
+                      }}
+                    />
+                    <stop
+                      offset="100%"
+                      style={{
+                        stopColor: 'var(--aurora-glow)',
+                        stopOpacity: 0,
+                      }}
+                    />
+                  </radialGradient>
+                  <filter
+                    id="aurora-loader-distort"
+                    filterUnits="userSpaceOnUse"
+                    x="-25%"
+                    y="-25%"
+                    width="150%"
+                    height="150%"
+                    colorInterpolationFilters="sRGB"
+                  >
+                    <feTurbulence
+                      type="turbulence"
+                      baseFrequency="0.010 0.024"
+                      numOctaves={4}
+                      seed={7}
+                      result="noise"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="noise"
+                      scale={190}
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
+                  </filter>
+                </defs>
+                <g className="aurora-light">
+                  <g className="aurora-rotate">
+                    <g className="aurora-breathe">
+                      <ellipse
+                        rx="20%"
+                        ry="28%"
+                        fill="url(#aurora-loader-grad)"
+                        filter="url(#aurora-loader-distort)"
+                      />
+                    </g>
+                  </g>
                 </g>
-              </g>
-            </g>
-          </svg>
+              </svg>
+            </div>
+          )}
+          {/* Pre-rendered aurora. The live SVG feTurbulence + CSS blur cost
+              Firefox ~6 FPS at idle (full-screen blur re-evaluated ~14x/s);
+              the shimmer is now baked offline into a looping WebM (VP9) and
+              the browser only decodes/scales it. The static WebP is the
+              codec-fallback frame; the video owns the ready-state
+              morph/pulse/tilt/breathe timeline. Scroll-following (this drift
+              layer) stays real code. */}
+          {/* biome-ignore lint/performance/noImgElement: decorative background
+              frame behind all content; next/image adds markup and lazy logic
+              this fixed, cover-scaled decorative layer must not have */}
+          <img
+            className="aurora-static"
+            src="/aurora/aurora-static.webp"
+            alt=""
+          />
+          <video
+            className="aurora-video"
+            src="/aurora/aurora-ready.webm"
+            poster="/aurora/aurora-static.webp"
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onError={onVideoError}
+            ref={videoRef}
+          />
         </div>
       </div>
 

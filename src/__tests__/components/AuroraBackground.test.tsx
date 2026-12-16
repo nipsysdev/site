@@ -1,4 +1,5 @@
 import { act, render } from '@testing-library/react';
+import type { MockInstance } from 'vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import AuroraBackground from '@/components/layout/AuroraBackground';
@@ -7,9 +8,12 @@ import { $isAppReady } from '@/stores/app-store';
 vi.mock('next-intl', async () => await import('@/__tests__/helpers/next-intl'));
 
 const READY_TRANSITION_MS = 300;
+const SCROLL_RESUME_DELAY_MS = 200;
+const REDUCED_MOTION_SEEK_S = 6;
 
 describe('AuroraBackground orb roam', () => {
   let rafCallbacks: FrameRequestCallback[];
+  let mediaSpies: MockInstance[] = [];
 
   const runFrame = () => {
     const callbacks = rafCallbacks;
@@ -67,9 +71,21 @@ describe('AuroraBackground orb roam', () => {
       return rafCallbacks.length;
     });
     vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    // jsdom has no media backend; keep the pre-rendered loop's play()/pause()
+    // gate observable and silent. Restored individually in afterEach — a
+    // blanket restoreAllMocks() would also wipe the setup.ts matchMedia mock.
+    mediaSpies = [
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'play')
+        .mockImplementation(() => undefined as unknown as Promise<void>),
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'pause')
+        .mockImplementation(() => undefined),
+    ];
   });
 
   afterEach(() => {
+    for (const spy of mediaSpies) spy.mockRestore();
     vi.unstubAllGlobals();
     vi.useRealTimers();
     act(() => {
@@ -144,6 +160,24 @@ describe('AuroraBackground orb roam', () => {
     expect(Math.abs(drift.y - settled.y)).toBeLessThan(0.1);
   });
 
+  it('renders the pulsing turbulence blob on the loading screen', () => {
+    const { container } = render(<AuroraBackground />);
+    const root = container.querySelector('.aurora-root') as HTMLElement;
+
+    expect(root.className).toContain('is-loading');
+    const blob = container.querySelector(
+      '.aurora-canvas-wrap > .aurora-loader-blob',
+    );
+    expect(blob).not.toBeNull();
+    // The blob carries the turbulence look...
+    expect(blob?.querySelector('feTurbulence')).not.toBeNull();
+    // ...but its shape is FROZEN: no <animate> anywhere in the SVG, so the
+    // filter rasterizes once and only the CSS pulse (on the wrapper) moves.
+    expect(blob?.querySelector('animate')).toBeNull();
+    // The pulse must live on the wrapper, never on the SVG itself.
+    expect(blob?.querySelector('svg[style]')).toBeNull();
+  });
+
   it('moves nothing on the loading screen', () => {
     const { container } = render(<AuroraBackground />);
     const root = container.querySelector('.aurora-root') as HTMLElement;
@@ -156,17 +190,22 @@ describe('AuroraBackground orb roam', () => {
   });
 
   it('moves nothing for reduced-motion users', () => {
-    const reducedMotionQuery = vi.fn().mockImplementation((query: string) => ({
-      matches: true,
-      media: query,
-      onchange: null,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    }));
-    window.matchMedia = reducedMotionQuery;
+    // stubGlobal so unstubAllGlobals() in afterEach restores jsdom's
+    // matchMedia for the following tests (a plain vi.fn would be wiped by
+    // restoreAllMocks and return undefined afterwards).
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: true,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
     const root = renderReady();
 
     movePointerTo(window.innerWidth, window.innerHeight);
@@ -174,5 +213,123 @@ describe('AuroraBackground orb roam', () => {
 
     expect(root.style.getPropertyValue('--drift-x')).toBe('');
     expect(root.style.getPropertyValue('--drift-y')).toBe('');
+  });
+});
+
+describe('AuroraBackground pre-rendered loop gate', () => {
+  let rafCallbacks: FrameRequestCallback[];
+  let mediaSpies: MockInstance[] = [];
+
+  const runFrames = (count: number) => {
+    for (let frame = 0; frame < count; frame += 1) {
+      const callbacks = rafCallbacks;
+      rafCallbacks = [];
+      for (const callback of callbacks) callback(performance.now());
+    }
+  };
+
+  const renderReady = () => {
+    const { container } = render(<AuroraBackground />);
+    const video = container.querySelector('.aurora-video') as HTMLVideoElement;
+    const playSpy = vi.spyOn(video, 'play');
+    const pauseSpy = vi.spyOn(video, 'pause');
+    act(() => {
+      $isAppReady.set(true);
+    });
+    act(() => {
+      vi.advanceTimersByTime(READY_TRANSITION_MS);
+    });
+    return { container, video, playSpy, pauseSpy };
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    rafCallbacks = [];
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      rafCallbacks.push(callback);
+      return rafCallbacks.length;
+    });
+    vi.stubGlobal('cancelAnimationFrame', vi.fn());
+    mediaSpies = [
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'play')
+        .mockImplementation(() => undefined as unknown as Promise<void>),
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'pause')
+        .mockImplementation(() => undefined),
+    ];
+    // jsdom reports no media data; pretend metadata is loaded so the
+    // reduced-motion park can seek immediately.
+    Object.defineProperty(HTMLVideoElement.prototype, 'readyState', {
+      get: () => 1,
+      configurable: true,
+    });
+  });
+
+  afterEach(() => {
+    for (const spy of mediaSpies) spy.mockRestore();
+    delete (HTMLVideoElement.prototype as unknown as Record<string, unknown>)
+      .readyState;
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+    act(() => {
+      $isAppReady.set(false);
+    });
+  });
+
+  it('plays the loop once the app is ready', () => {
+    const { video, playSpy } = renderReady();
+    runFrames(3);
+
+    expect(video.className).toContain('aurora-video');
+    expect(playSpy).toHaveBeenCalled();
+  });
+
+  it('pauses the loop while the page scrolls, resumes after settling', () => {
+    const { playSpy, pauseSpy } = renderReady();
+    runFrames(3);
+    playSpy.mockClear();
+    pauseSpy.mockClear();
+
+    act(() => {
+      document.dispatchEvent(new Event('scroll'));
+    });
+    // The freeze listener toggles `scrolling` through React state.
+    act(() => {
+      runFrames(3);
+    });
+    expect(pauseSpy).toHaveBeenCalled();
+
+    playSpy.mockClear();
+    pauseSpy.mockClear();
+    act(() => {
+      vi.advanceTimersByTime(SCROLL_RESUME_DELAY_MS + 10);
+    });
+    act(() => {
+      runFrames(3);
+    });
+    expect(playSpy).toHaveBeenCalled();
+  });
+
+  it('parks on a mid-loop frame instead of playing for reduced-motion users', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: true,
+        media: query,
+        onchange: null,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    );
+    const { video, playSpy, pauseSpy } = renderReady();
+    runFrames(3);
+
+    expect(pauseSpy).toHaveBeenCalled();
+    expect(playSpy).not.toHaveBeenCalled();
+    expect(video.currentTime).toBe(REDUCED_MOTION_SEEK_S);
   });
 });

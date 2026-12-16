@@ -18,6 +18,7 @@ import {
   $terminalSuggestions,
 } from '@/stores/terminal-store';
 import type { CommandEntry } from '@/types/terminal';
+import { isScrollRestoreActive } from '@/utils/scroll-memory';
 import { getTerminalEntryInput } from '@/utils/terminal-utils';
 
 export interface TerminalPromptRef {
@@ -73,7 +74,11 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
     );
 
     const focus = () => {
-      inputRef.current?.focus();
+      // A back/forward restore is settling the remembered scroll offset;
+      // focusing must not scroll the prompt into view over it.
+      inputRef.current?.focus({
+        preventScroll: isScrollRestoreActive(),
+      });
     };
 
     const blur = () => {
@@ -81,7 +86,14 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
     };
 
     const scrollIntoView = () => {
-      inputRef.current?.scrollIntoView({ behavior: 'smooth' });
+      // Skip while a back/forward scroll restore is settling (see
+      // scroll-memory): the boot sequence must not pull the page back here.
+      if (isScrollRestoreActive()) return;
+      const input = inputRef.current;
+      if (!input) return;
+      const rect = input.getBoundingClientRect();
+      const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      if (!fullyVisible) input.scrollIntoView({ behavior: 'smooth' });
     };
 
     const setCursorToIdx = (index: number) => {

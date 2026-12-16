@@ -1,11 +1,23 @@
 /* Aurora background — decorative cyan glow over the themed base.
-   Hybrid architecture (Pattern 5):
-   - Glow lives in SVG with feTurbulence+feDisplacementMap (organic shape)
-   - Blur is CSS filter on an OVERSIZED wrapper (defeats SVG viewport clipping)
-   - .aurora-root { overflow: hidden } is the single clip boundary
-*/
+   Pre-rendered architecture:
+   - The shimmer (feTurbulence morph + tilt/breathe/pulse + blur) is rendered
+     OFFLINE into a looping WebM (VP9) at the oversized-canvas geometry; at
+     runtime the browser only decodes, scales (object-fit: cover) and drifts
+     it. A live full-screen blur re-evaluated ~14x/s cost Firefox ~6 FPS at
+     idle; a video decode stays at the compositor floor.
+   - The video is opaque with the theme background baked in (the aurora root
+     paints that same solid color, and the video always covers it — pulse
+     scale >= 1 in ready state, and any edge exposed by drift/pulse shows
+     identical color), which cuts the file ~70x vs an alpha encode.
+   - Loading/transitioning state: the feTurbulence blob with a FROZEN shape —
+     the distortion filter has no animated inputs, so it rasterizes once; the
+     original tilt sweep, breathe drift and heavy pulse animate on top of the
+     frozen texture, exactly as in the pre-render era. The static WebP stays
+     only as the codec-fallback frame.
+   - .aurora-root { overflow: hidden } is the single clip boundary. */
 
-/* Register the light position so it can be transitioned (relight on section change). */
+/* Register the light position so the drift anchor can read it (the glow
+   resting position comes from the theme, [data-theme="paper-blue"]). */
 @property --light-x {
   syntax: "<percentage>";
   initial-value: 70%;
@@ -40,17 +52,57 @@
   transform: translate(var(--drift-x, 0px), var(--drift-y, 0px));
 }
 
-/* The blurred glow layer — oversized so the soft fade happens before the clip edge. */
+/* The glow layer — oversized (1.5x the viewport on each axis), matching the
+   geometry the asset was rendered at. The video fills it with object-fit:
+   cover, which reproduces the old SVG slice fit (uniform scale, centered
+   crop) at every aspect ratio. */
 .aurora-canvas-wrap {
   position: absolute;
   inset: -25%; /* 50% larger than parent on each side */
-  filter: blur(32px); /* the blur, moved OUT of SVG into CSS */
 }
 
-/* ===== Loading state: centered heavy pulse =====
-   The aurora IS the loading screen. While loading, the glow sits dead-center
-   and pulses hard (fast cycle, dramatic opacity + scale). App content is
-   hidden via opacity on the MainWrapper content wrapper. */
+/* The pre-rendered layers. The static loading frame is retired from the
+   live flow — it only returns when the video codec is unavailable in the
+   ready state. The video only displays once ready; the poster WebP bridges
+   the first paint. */
+.aurora-static,
+.aurora-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aurora-static {
+  display: none;
+}
+
+.aurora-video {
+  display: none;
+}
+
+.aurora-root.is-ready .aurora-video {
+  display: block;
+}
+
+/* Codec fallback: if the video errors (old VP9 support), keep the static
+   frame visible instead of losing the glow. */
+.aurora-root.is-video-unavailable .aurora-video {
+  display: none;
+}
+
+.aurora-root.is-video-unavailable.is-ready .aurora-static {
+  display: block;
+}
+
+/* ===== Loading state: centered heavy pulse over a frozen blob =====
+   The aurora IS the loading screen. While loading, the feTurbulence blob
+   sits dead-center and pulses hard (the original loading pulse: opacity +
+   scale on the WRAPPER — the SVG/filter inside never re-rasterizes because
+   nothing mutates the filter input). The 32px CSS blur that softened the
+   original glow lives on the blob wrapper (never on the video). App
+   content is hidden via opacity on the MainWrapper content wrapper. */
 
 /* Position glow at center during loading + transitioning (shrink phase). */
 .aurora-root.is-loading,
@@ -59,66 +111,99 @@
   --light-y: 55%;
 }
 
-/* Loading: heavy pulse at center. */
-.aurora-root.is-loading .aurora-canvas-wrap {
-  animation: aurora-loading-pulse 1.5s ease-in-out infinite;
+/* The blob wrapper: fills the oversized canvas (so the 1600x900 SVG
+   geometry matches the original live aurora), carries the blur the
+   original put on the canvas wrap, and owns the pulse animation.
+   opacity/scale live here so the transitioning shrink (which animates this
+   same element) starts seamlessly from the pulse's range. */
+.aurora-loader-blob {
+  position: absolute;
+  inset: 0;
+  display: none;
+  /* The original softening blur, moved onto the loader only */
+  filter: blur(32px);
 }
 
-/* Transitioning: shrink to 0 — glow disappears at loading position. */
-.aurora-root.is-transitioning .aurora-canvas-wrap {
-  animation: aurora-shrink-out 300ms ease-in forwards;
-}
-
-/* ===== Ready state: expand at page position =====
-   After shrinking to 0 (is-transitioning), the position swaps from center
-   to page values (70%/55%), then the glow expands back to full size.
-   aurora-expand-in runs once (forwards), then aurora-pulse takes over
-   (delayed 300ms so it starts exactly when expand-in finishes). */
-.aurora-root.is-ready .aurora-canvas-wrap {
-  animation:
-    aurora-expand-in 300ms ease-out forwards,
-    aurora-pulse 9s ease-in-out 300ms infinite alternate;
-}
-
-/* Ready-state glow position: no declaration here — the position inherited
-   from the theme ([data-theme="paper-blue"], 70%/55%) applies at every
-   breakpoint, so the glow sits on the right side of the viewport. */
-
-.aurora-canvas-wrap svg {
+.aurora-loader-blob svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* Relight: the glow glides when --light-x/--light-y change on this element.
-   Percentages resolve against the SVG viewport via transform-box: view-box.
-   The ellipse is drawn centered on the viewBox origin, so this translate
-   places its center at (var - 7%) on each axis. */
+/* Relight anchor, tilt sweep and breathe drift — the exact transform chain
+   the original live aurora used (the loader SVG reuses those class names). */
 .aurora-light {
   transform-box: view-box;
   transform: translate(calc(var(--light-x) - 7%), calc(var(--light-y) - 7%));
-  /* No transition — position changes are instant (teleport while invisible during shrink→expand flow).
-     For future per-page "relight" glide, re-add: transition: --light-x 300ms ease-in-out, --light-y 300ms ease-in-out; */
 }
 
-/* Tilt: the long axis goes diagonal instead of horizontal and now slowly
-   sweeps the arc (aurora-tilt). transform-box: fill-box + transform-origin:
-   center ensures the rotation pivots around the ellipse's own center. */
 .aurora-rotate {
   transform-box: fill-box;
   transform-origin: center;
   animation: aurora-tilt 17s ease-in-out infinite alternate;
 }
 
-/* Ambient breathing: slow scale + tiny drift so the scene breathes when idle. */
 .aurora-breathe {
   transform-box: fill-box;
   transform-origin: center;
   animation: drift 12s ease-in-out infinite alternate;
 }
 
-/* Loading text: centered, pulses in sync with the aurora's 1.5s heavy pulse.
-   The string itself comes from the Loading namespace (locale-driven). */
+@keyframes drift {
+  0% {
+    transform: scale(1) translate(0%, 0%);
+  }
+  100% {
+    transform: scale(1.15) translate(4%, -3.5%);
+  }
+}
+
+@keyframes aurora-tilt {
+  0% {
+    transform: rotate(-12deg);
+  }
+  100% {
+    transform: rotate(-42deg);
+  }
+}
+
+.aurora-root.is-loading .aurora-loader-blob,
+.aurora-root.is-transitioning .aurora-loader-blob {
+  display: block;
+}
+
+/* Loading: heavy pulse at center (1.5s, in sync with the loading text). */
+.aurora-root.is-loading .aurora-loader-blob {
+  animation: aurora-loading-pulse 1.5s ease-in-out infinite;
+}
+
+/* Transitioning: shrink to 0 — glow disappears at loading position. */
+.aurora-root.is-transitioning .aurora-loader-blob {
+  animation: aurora-shrink-out 300ms ease-in forwards;
+}
+
+/* ===== Ready state: expand at page position =====
+   After shrinking to 0 (is-transitioning), the video appears and expands
+   back to full size. The slow pulse/tilt/breathe shimmer is baked into the
+   video timeline, so only the one-shot expand-in stays as live CSS. */
+.aurora-root.is-ready .aurora-canvas-wrap {
+  animation: aurora-expand-in 300ms ease-out forwards;
+}
+
+/* Freeze while scrolling: the JS scroll detector toggles is-scrolling on the
+   root for the duration of the gesture (+200 ms of settle). The phase
+   animation on the canvas wrapper holds its current time
+   (animation-play-state: paused preserves it) and the video is paused from
+   AuroraBackground.tsx, so nothing re-paints while the finger moves.
+   Declared AFTER every phase animation rule above so the paused play-state
+   wins their animation shorthands (equal-or-later order, same specificity). */
+.aurora-root.is-scrolling .aurora-canvas-wrap {
+  animation-play-state: paused;
+}
+
+/* Loading text: centered, pulses on the same 1.5s cycle as the aurora's
+   gentle pulse. The string itself comes from the Loading namespace
+   (locale-driven). */
 .aurora-loading-text {
   position: absolute;
   display: grid;
@@ -144,30 +229,10 @@
   }
 }
 
-@keyframes drift {
-  0% {
-    transform: scale(1) translate(0%, 0%);
-  }
-  100% {
-    transform: scale(1.15) translate(4%, -3.5%);
-  }
-}
-
-/* Orientation sweep: the diagonal tilt oscillates so the long axis of the
-   glow breathes across a wider arc. fill-box + center origin keeps it
-   pivoting around its own center (positioning via .aurora-light is untouched). */
-@keyframes aurora-tilt {
-  0% {
-    transform: rotate(-12deg);
-  }
-  100% {
-    transform: rotate(-42deg);
-  }
-}
-
-/* Heavy loading pulse (1.5s): dramatic opacity + scale oscillation,
-   drives the loading state. Ends at the same opacity:1 the ready pulse
-   starts on, so the animation swap doesn't drop the glow to black. */
+/* Heavy loading pulse (1.5s): the original dramatic opacity + scale
+   oscillation that drove the loading state. Ends at the same opacity:1 the
+   ready expand-in starts from, so the animation swap doesn't drop the glow
+   to black. */
 @keyframes aurora-loading-pulse {
   0%,
   100% {
@@ -180,7 +245,8 @@
   }
 }
 
-/* Shrink to 0: glow disappears at loading position before teleporting. */
+/* Shrink to 0: the glow disappears at the loading position, starting inside
+   the loading pulse's range. */
 @keyframes aurora-shrink-out {
   from {
     opacity: 0.7;
@@ -204,21 +270,6 @@
   }
 }
 
-/* Glow breathing (9s): opacity + size pulse so the glow visibly inhales and
-   exhales. opacity floor (0.58) keeps it from vanishing (multiplied with
-   --glow-alpha 0.6 → ~0.35 at dimmest). 0%/100% match for seamless loop. */
-@keyframes aurora-pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.58;
-    transform: scale(1.05);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .aurora-canvas-wrap {
     opacity: 1;
@@ -226,9 +277,9 @@
     animation: none !important;
   }
 
-  /* Halt the SMIL turbulence morph (display:none stops <animate>). */
-  .aurora-canvas-wrap animate {
-    display: none;
+  .aurora-loader-blob {
+    /* biome-ignore lint/complexity/noImportantStyles: forced motion halt for reduced-motion users; the higher-specificity phase rules win otherwise */
+    animation: none !important;
   }
 
   .aurora-breathe {
@@ -240,9 +291,8 @@
     transform: rotate(-25deg);
   }
 
-  .aurora-light {
-    transition: none;
-  }
+  /* The video is paused and parked on a mid-loop frame from
+     AuroraBackground.tsx; nothing to halt in CSS here. */
 
   /* Mouse drift is gated in JS too; this pins the drift layer at rest. */
   .aurora-drift-wrap {

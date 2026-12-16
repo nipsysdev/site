@@ -4,6 +4,7 @@ import type { TerminalPromptRef } from '@/components/terminal/TerminalPrompt';
 import { Commands } from '@/constants/commands';
 import { Key } from '@/types/keyboard';
 import type { CommandEntry } from '@/types/terminal';
+import { isScrollRestoreActive } from '@/utils/scroll-memory';
 import { getPastInputStr, parseTerminalEntry } from '@/utils/terminal-utils';
 
 export const $terminalInput = atom('');
@@ -15,7 +16,6 @@ export const $terminalSuggestions = atom<string[] | null>(null);
 export const $terminalKeyEvent = atom<KeyboardEvent | null>(null);
 export const $terminalPromptRef =
   atom<RefObject<TerminalPromptRef | null> | null>(null);
-export const $scrollY = atom(0);
 
 effect($terminalKeyEvent, (event) => {
   const isReadOnly = $terminalInputReadOnly.get();
@@ -68,7 +68,11 @@ export function submitTerminalInput() {
   $lastDisplayedCommand.set(displayedValue);
   $terminalPromptRef.get()?.current?.blur();
   setTimeout(() => {
-    terminalPromptRef?.current?.scrollIntoView();
+    // A back/forward restore is settling the remembered scroll offset; the
+    // boot sequence must not pull the page back to the prompt.
+    if (!isScrollRestoreActive()) {
+      terminalPromptRef?.current?.scrollIntoView();
+    }
   }, 100);
 }
 
@@ -147,8 +151,11 @@ export function autocomplete() {
   );
   if (matchedCmds.length === 1) {
     $terminalInput.set(matchedCmds[0]);
-  } else {
-    $terminalSuggestions.set(matchedCmds);
+    return;
+  }
+  $terminalSuggestions.set(matchedCmds);
+  // Skip while a back/forward scroll restore is settling (see scroll-memory).
+  if (!isScrollRestoreActive()) {
     $terminalPromptRef.get()?.current?.scrollIntoView();
   }
 }

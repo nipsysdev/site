@@ -36,7 +36,7 @@
       "location": "France → Canada → France",
       "experience": "10+ ans à construire sur le web",
       "focus": "TypeScript · Vue · Angular · React",
-      "goal": "Auto-hébergement"
+      "goal": "Self-hosting"
     },
     "bio": {
       "intro1": "Qui suis-je en quelques mots ? Un développeur qui aime construire des applications et des systèmes automatisés qui rendent vraiment service à ceux qui les utilisent.",
@@ -53,7 +53,6 @@
   },
   "Contact": {
     "title": "Me contacter",
-    "subtitle": "Un poste à pourvoir, ou une question sur mon travail — je réponds à tout.",
     "socialSection": "Réseaux sociaux",
     "directSection": "Contact direct",
     "links": {
@@ -98,27 +97,26 @@
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Xavier",
-      "subtitle": "Développeur front-end senior — dix ans d'interfaces en production avec TypeScript, Vue, Angular et React, d'une startup immobilière au Centre des Opérations de Bell Canada."
+      "subtitle": "Un développeur front-end senior qui conçoit et orchestre des agents IA"
     },
     "principles": {
-      "heading": "Comment je construis",
-      "cta": "En savoir plus",
+      "heading": "Comment je développe",
       "items": [
         {
-          "title": "Moderniser sans casser ce qui fonctionne.",
-          "description": "Deux migrations de front-ends en production — React vers Vue 3 chez Bell Canada, AngularJS vers Angular 5 chez Yanport."
+          "title": "Une fonctionnalité IA se livre comme les autres.",
+          "description": "Conçue, testée, vérifiée — pas de raccourci parce qu'il y a « IA » sur l'étiquette. Je mets la même discipline partout, agents compris."
         },
         {
-          "title": "Des standards sur lesquels toute une équipe peut construire.",
-          "description": "Standards, décisions d'architecture et pratiques définis pour l'équipe front-end de Renault Digital ; contrats d'API co-conçus avec les équipes back-end."
+          "title": "La sécurité se conçoit avec la fonctionnalité, pas après.",
+          "description": "Avant d'écrire une fonctionnalité, je me demande comment on pourrait l'attaquer. La sécurité n'est pas une couche qu'on ajoute à la fin : c'est une décision de conception."
         },
         {
-          "title": "Des tests automatisés par défaut.",
-          "description": "Tests unitaires et end-to-end chez Renault Digital et Bell Canada, jusqu'à une suite Playwright de 136 fichiers."
+          "title": "J'écris les standards avant d'écrire le code.",
+          "description": "Des règles claires et partagées, sur lesquelles une équipe peut construire sans peur. Le code que j'écris sera lu et modifié par d'autres : il doit être prévisible."
         },
         {
-          "title": "Une fonctionnalité IA se livre comme n'importe quelle autre.",
-          "description": "L'agent IA conversationnel d'Insights construit en trois semaines — prêt pour la production, avec ses tests."
+          "title": "Moderniser sans rien casser.",
+          "description": "Migrer un front-end en production, c'est changer le moteur en plein vol. Je l'ai fait, et tout a continué à tourner."
         }
       ]
     },
@@ -182,9 +180,17 @@
           "label": "Playwright",
           "what": "Un outil de test pour les tests end-to-end dans de vrais navigateurs, avec prise en charge de Chromium, Firefox et WebKit."
         },
+        "vitest": {
+          "label": "Vitest",
+          "what": "Un outil de test unitaire rapide, conçu pour l'écosystème Vite et les projets modernes."
+        },
         "node": {
           "label": "Node.js",
           "what": "Un runtime qui gère des milliers de tâches en même temps et rend possibles les fonctionnalités en temps réel."
+        },
+        "docker": {
+          "label": "Docker",
+          "what": "Une plateforme qui isole les applications dans des conteneurs, pour un comportement identique du développement à la production."
         },
         "rust": {
           "label": "Rust",
@@ -194,9 +200,21 @@
           "label": "Tauri",
           "what": "Un framework pour construire des applications de bureau et mobiles minuscules, économes en mémoire et instantanées au démarrage."
         },
+        "python": {
+          "label": "Python",
+          "what": "Un langage de programmation lisible, au cœur de l'écosystème de l'IA et de l'automatisation."
+        },
+        "fastapi": {
+          "label": "FastAPI",
+          "what": "Un framework web Python moderne pour construire des APIs, avec une documentation interactive générée automatiquement."
+        },
         "mlx": {
           "label": "MLX",
           "what": "Un framework pour faire tourner l'IA sur Apple Silicon. Pas de cloud, pas de clé d'API, vos données ne quittent jamais votre machine."
+        },
+        "mcp": {
+          "label": "MCP",
+          "what": "Un protocole ouvert qui connecte les assistants IA à des outils et des sources de données externes."
         },
         "ipfs": {
           "label": "IPFS",
@@ -206,7 +224,7 @@
     },
     "closing": {
       "line": "Parlons-en.",
-      "body": "Je reviens en France et je cherche un CDI de développeur front-end à partir du 5 janvier 2027 — en remote, hybride ou sur site, à Bordeaux ou dans la plupart des villes de France. Dites-moi ce que vous construisez.",
+      "body": "Front-end, agents IA, self-hosting ou décentralisation — si l'un de ces sujets vous parle, on a probablement des choses à se dire.",
       "cta": "Lancez la conversation"
     }
   },

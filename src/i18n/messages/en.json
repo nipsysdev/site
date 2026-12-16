@@ -53,7 +53,6 @@
   },
   "Contact": {
     "title": "Get in touch",
-    "subtitle": "A role to fill, or a question about my work — I answer everything.",
     "socialSection": "Social",
     "directSection": "Direct contact",
     "links": {
@@ -98,27 +97,26 @@
     "hero": {
       "greeting": "Hello, I'm",
       "name": "Xavier",
-      "subtitle": "Senior front-end developer — ten years of production interfaces with TypeScript, Vue, Angular and React, from a real estate startup to Bell Canada's Operations Center."
+      "subtitle": "A senior front-end developer who designs and orchestrates AI agents"
     },
     "principles": {
       "heading": "How I build",
-      "cta": "Learn more",
       "items": [
         {
-          "title": "Modernising without breaking what works.",
-          "description": "Two production front-ends migrated — React to Vue 3 at Bell Canada, AngularJS to Angular 5 at Yanport."
+          "title": "AI features ship like everything else.",
+          "description": "AI features get designed, tested and verified like everything else — a label that says 'AI' earns no shortcut from me. Agents live under the same discipline as any code I write."
         },
         {
-          "title": "Standards a whole team can build on.",
-          "description": "Standards, architecture decisions and practices set for the front-end team at Renault Digital, with API contracts co-designed with the back-end teams."
+          "title": "Security is part of the design, not a step after it.",
+          "description": "Before I write a feature, I think about how it could be attacked. Security is not a layer bolted on at the end — it is a decision I make at the design stage."
         },
         {
-          "title": "Automated tests by default.",
-          "description": "Unit and end-to-end tests at Renault Digital and Bell Canada, up to a 136-file Playwright suite."
+          "title": "Standards first, then the code.",
+          "description": "I lay down clear, shared rules a team can build on without fear. Someone else will read and change my code one day, so it needs to be predictable."
         },
         {
-          "title": "AI features shipped like any other feature.",
-          "description": "Insights' conversational AI agent built in three weeks — production-ready, with its tests."
+          "title": "Modernize without breaking a thing.",
+          "description": "Migrating a live front-end is swapping the engine while the plane keeps flying. I have done it, and everything kept running."
         }
       ]
     },
@@ -182,9 +180,17 @@
           "label": "Playwright",
           "what": "A test runner for end-to-end tests in real browsers, with support for Chromium, Firefox and WebKit."
         },
+        "vitest": {
+          "label": "Vitest",
+          "what": "A fast unit test runner built for the Vite ecosystem and modern projects."
+        },
         "node": {
           "label": "Node.js",
           "what": "A runtime that handles thousands of tasks at the same time, making real-time features possible."
+        },
+        "docker": {
+          "label": "Docker",
+          "what": "A platform that runs applications in isolated containers, so they behave the same from development to production."
         },
         "rust": {
           "label": "Rust",
@@ -194,9 +200,21 @@
           "label": "Tauri",
           "what": "A framework for building apps across desktop and mobile that are tiny, light on memory, and start instantly."
         },
+        "python": {
+          "label": "Python",
+          "what": "A readable programming language at the heart of the AI and automation ecosystems."
+        },
+        "fastapi": {
+          "label": "FastAPI",
+          "what": "A modern Python web framework for building APIs, with automatic interactive documentation."
+        },
         "mlx": {
           "label": "MLX",
           "what": "A framework for running AI on Apple Silicon. No cloud, no API keys, your data never leaves your machine."
+        },
+        "mcp": {
+          "label": "MCP",
+          "what": "An open protocol that connects AI assistants to external tools and data sources."
         },
         "ipfs": {
           "label": "IPFS",

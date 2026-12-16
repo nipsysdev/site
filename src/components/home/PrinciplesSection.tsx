@@ -1,8 +1,7 @@
 'use client';
 
-import { Button, Typography } from '@nipsys/lsd';
+import { Typography } from '@nipsys/lsd';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/intl';
 
 type Principle = { title: string; description: string };
 
@@ -43,12 +42,6 @@ export default function PrinciplesSection() {
             </li>
           ))}
         </ol>
-      </div>
-
-      <div className="mt-(--lsd-spacing-largest) text-right">
-        <Button variant="outlined" asChild>
-          <Link href="/whoami">{t('principles.cta')}</Link>
-        </Button>
       </div>
     </section>
   );

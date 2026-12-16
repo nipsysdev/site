@@ -349,13 +349,38 @@ describe('TerminalPrompt', () => {
       expect(blurSpy).toHaveBeenCalled();
     });
 
-    it('exposes scrollIntoView method', async () => {
+    it('exposes scrollIntoView method — scrolls only when offscreen', async () => {
       const ref = createRef<TerminalPromptRef>();
       render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
 
       const input = screen.getByRole('textbox');
       const scrollSpy = vi.spyOn(input, 'scrollIntoView');
 
+      vi.spyOn(input, 'getBoundingClientRect').mockReturnValue({
+        top: 0,
+        bottom: 40,
+        left: 0,
+        right: 300,
+        width: 300,
+        height: 40,
+        x: 0,
+        y: 0,
+        toJSON: () => ({}),
+      } as DOMRect);
+      ref.current?.scrollIntoView();
+      expect(scrollSpy).not.toHaveBeenCalled();
+
+      vi.mocked(input.getBoundingClientRect).mockReturnValue({
+        top: window.innerHeight + 10,
+        bottom: window.innerHeight + 50,
+        left: 0,
+        right: 300,
+        width: 300,
+        height: 40,
+        x: 0,
+        y: window.innerHeight + 10,
+        toJSON: () => ({}),
+      } as DOMRect);
       ref.current?.scrollIntoView();
       expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth' });
     });

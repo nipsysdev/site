@@ -26,11 +26,6 @@ export const ubuntu = localFont({
       style: 'normal',
     },
     {
-      path: '../../public/fonts/Ubuntu-Medium.woff2',
-      weight: '500',
-      style: 'normal',
-    },
-    {
       path: '../../public/fonts/Ubuntu-Bold.woff2',
       weight: '700',
       style: 'normal',

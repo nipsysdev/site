@@ -37,10 +37,10 @@ export default function ContactOutput() {
 
   const socialLinks: ContactLink[] = [
     {
-      icon: GithubLogoIcon,
-      labelKey: 'github',
-      href: 'https://github.com/nipsysdev',
-      displayText: 'nipsysdev',
+      icon: LinkedinLogoIcon,
+      labelKey: 'linkedin',
+      href: 'https://linkedin.com/in/xaviersaliniere',
+      displayText: 'xaviersaliniere',
     },
     {
       icon: TwitterLogoIcon,
@@ -55,10 +55,10 @@ export default function ContactOutput() {
       displayText: '@nipsys.bsky.social',
     },
     {
-      icon: LinkedinLogoIcon,
-      labelKey: 'linkedin',
-      href: 'https://linkedin.com/in/xaviersaliniere',
-      displayText: 'xaviersaliniere',
+      icon: GithubLogoIcon,
+      labelKey: 'github',
+      href: 'https://github.com/nipsysdev',
+      displayText: 'nipsysdev',
     },
   ];
 
@@ -160,9 +160,6 @@ export default function ContactOutput() {
     <div className="flex flex-col gap-(--lsd-spacing-large) py-(--lsd-spacing-small)">
       <div className="flex flex-col gap-(--lsd-spacing-smallest)">
         <Typography variant="body1">{t('title')}</Typography>
-        <Typography variant="body2" color="secondary">
-          {t('subtitle')}
-        </Typography>
       </div>
 
       <div className="grid grid-cols-[auto_auto_auto] w-fit items-center gap-x-(--lsd-spacing-base) gap-y-(--lsd-spacing-smallest)">
