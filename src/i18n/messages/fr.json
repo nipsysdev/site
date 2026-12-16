@@ -31,12 +31,12 @@
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "développeur front-end / TypeScript / open source",
+    "tagline": "développeur front-end / agents IA / web3",
     "badges": {
       "location": "France → Canada → France",
       "experience": "10+ ans à construire sur le web",
       "focus": "TypeScript · Vue · Angular · React",
-      "goal": "Ouvert aux postes de front-end en France"
+      "goal": "Auto-hébergement"
     },
     "bio": {
       "intro1": "Je m'appelle Xavier Saliniere — un développeur soucieux des logiciels qu'il livre et des personnes qui les utilisent.",
