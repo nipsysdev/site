@@ -53,7 +53,7 @@
   },
   "Contact": {
     "title": "Get in touch",
-    "socialSection": "Social",
+    "socialSection": "Social platforms",
     "directSection": "Direct contact",
     "links": {
       "github": "GitHub",
@@ -223,7 +223,7 @@
       }
     },
     "closing": {
-      "line": "Let's talk.",
+      "line": "I'm available",
       "body": "Front-end, AI agents, self-hosting, decentralization — if one of these is your thing too, we'll probably find plenty to talk about.",
       "cta": "Start the conversation"
     }
