@@ -60,6 +60,7 @@ describe('TerminalPrompt', () => {
   const mockI18n = ((key: string) => {
     const translations: Record<string, string> = {
       noMatch: 'No match found',
+      placeholder: 'type help to get started',
     };
     return translations[key] ?? key;
   }) as Translator;
@@ -90,6 +91,24 @@ describe('TerminalPrompt', () => {
     it('renders an input field', () => {
       render(<TerminalPrompt i18n={mockI18n} />);
       expect(screen.getByRole('textbox')).toBeInTheDocument();
+    });
+
+    it('renders the English placeholder from i18n', () => {
+      render(<TerminalPrompt i18n={mockI18n} />);
+      expect(
+        screen.getByPlaceholderText('type help to get started'),
+      ).toBeInTheDocument();
+    });
+
+    it('renders the French placeholder from i18n', () => {
+      const mockI18nFr = ((key: string) =>
+        key === 'placeholder'
+          ? 'tapez help pour commencer'
+          : key) as Translator;
+      render(<TerminalPrompt i18n={mockI18nFr} />);
+      expect(
+        screen.getByPlaceholderText('tapez help pour commencer'),
+      ).toBeInTheDocument();
     });
 
     it('displays current input value from store', () => {

@@ -122,6 +122,7 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
               id="prompt"
               type="text"
               spellCheck="false"
+              placeholder={i18n('placeholder')}
               readOnly={isReadOnly || !!entry}
               style={{ caretColor: 'transparent' }}
               onChange={(e) => {

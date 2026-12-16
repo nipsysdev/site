@@ -72,6 +72,7 @@
   "Terminal": {
     "unknownCmdErr": "commande non reconnue",
     "noMatch": "aucune correspondance",
+    "placeholder": "tapez help pour commencer",
     "cmds": {
       "build-info": {
         "description": "Afficher la date du build et les informations de déploiement"

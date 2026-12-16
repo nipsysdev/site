@@ -72,6 +72,7 @@
   "Terminal": {
     "unknownCmdErr": "command not recognized",
     "noMatch": "no match",
+    "placeholder": "type help to get started",
     "cmds": {
       "build-info": {
         "description": "Show build timestamp and deployment info"
