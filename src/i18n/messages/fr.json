@@ -10,10 +10,10 @@
     "backToHome": "Aller à la page d'accueil"
   },
   "Pages": {
-    "welcome": "bienvenue",
-    "whoami": "qui suis-je",
-    "contact": "contact",
-    "resume": "cv"
+    "welcome": "Bienvenue",
+    "whoami": "Qui suis-je",
+    "contact": "Contact",
+    "resume": "CV"
   },
   "Header": {
     "languageSelector": "Sélecteur de langue",

@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Xavier Saliniere — Senior Front-End Developer, Applied AI",
+    "title": "Xavier Saliniere — Senior front-end developer, Applied AI",
     "name": "Xavier Saliniere",
     "description": "Xavier Saliniere, senior front-end developer with ten years of experience — TypeScript, Vue, Angular, React. Previously at Bell Canada, Renault Digital and Yanport."
   },
@@ -48,14 +48,14 @@
       "para4": "",
       "current": ""
     },
-    "gpgLabel": "GPG Fingerprint",
+    "gpgLabel": "GPG fingerprint",
     "copyToast": "GPG fingerprint copied to clipboard"
   },
   "Contact": {
-    "title": "Get in Touch",
+    "title": "Get in touch",
     "subtitle": "A role to fill, or a question about my work — I answer everything.",
     "socialSection": "Social",
-    "directSection": "Direct Contact",
+    "directSection": "Direct contact",
     "links": {
       "github": "GitHub",
       "twitter": "Twitter/X",
@@ -139,7 +139,7 @@
       }
     },
     "techStack": {
-      "heading": "Tech Stack",
+      "heading": "Tech stack",
       "lede": "The technologies I work with, in my jobs and in my own projects.",
       "items": {
         "typescript": {
@@ -211,10 +211,10 @@
     }
   },
   "BuildInfo": {
-    "buildTimeLabel": "Build Time",
+    "buildTimeLabel": "Build time",
     "commitLabel": "Commit",
     "ipfsCid": "IPFS CID",
-    "ipnsName": "IPNS Name",
+    "ipnsName": "IPNS name",
     "gateways": "Gateways",
     "cidResolving": "Resolving…",
     "cidUnavailable": "CID unavailable",

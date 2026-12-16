@@ -52,7 +52,7 @@ export default function WhoamiOutput() {
   ];
 
   const bioParagraphs = bioSlots.filter(
-    ({ key }) => tAbout(key).trim().length > 0
+    ({ key }) => tAbout(key).trim().length > 0,
   );
 
   const quickInfo = [
