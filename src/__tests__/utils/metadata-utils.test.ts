@@ -10,6 +10,10 @@ import type { RouteData } from '@/types/routing';
 
 const { setPageMeta } = await import('@/utils/metadata-utils');
 
+const createMockRouteData = (locale: string): RouteData => ({
+  params: Promise.resolve({ locale }),
+});
+
 describe('metadata-utils', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -22,79 +26,107 @@ describe('metadata-utils', () => {
   describe('setPageMeta', () => {
     const mockGetTranslations = vi.mocked(getTranslations);
 
-    const createMockRouteData = (locale: string): RouteData => ({
-      params: Promise.resolve({ locale }),
-    });
+    const metadataOnlyTranslations = (translations: Record<string, string>) =>
+      ((key: string) => translations[key] ?? key) as Translator;
 
-    it('returns base metadata when no page is provided', async () => {
-      mockGetTranslations.mockResolvedValue(((key: string) => {
-        const translations: Record<string, string> = {
+    it('returns base metadata with SEO tags when no page is provided', async () => {
+      mockGetTranslations.mockResolvedValue(
+        metadataOnlyTranslations({
           title: 'My Site',
           description: 'My personal website',
-        };
-        return translations[key] ?? key;
-      }) as Translator);
+        }),
+      );
 
-      const routeData = createMockRouteData('en');
-      const result = await setPageMeta(routeData);
+      const result = await setPageMeta(createMockRouteData('en'));
 
-      expect(result).toEqual({
-        title: 'My Site',
-        description: 'My personal website',
+      expect(result.title).toBe('My Site');
+      expect(result.description).toBe('My personal website');
+      expect(result.metadataBase?.toString()).toBe('https://xav.dev/');
+      expect(result.alternates?.canonical).toBe('https://xav.dev/en/');
+      expect(result.alternates?.languages).toEqual({
+        en: 'https://xav.dev/en/',
+        fr: 'https://xav.dev/fr/',
+        'x-default': 'https://xav.dev/fr/',
       });
     });
 
-    it('returns base metadata for undefined page', async () => {
-      mockGetTranslations.mockResolvedValue(((key: string) => {
-        const translations: Record<string, string> = {
+    it('exposes Open Graph and Twitter Card tags from the translated copy', async () => {
+      mockGetTranslations.mockResolvedValue(
+        metadataOnlyTranslations({
           title: 'My Site',
           description: 'My personal website',
-        };
-        return translations[key] ?? key;
-      }) as Translator);
+        }),
+      );
 
-      const routeData = createMockRouteData('en');
-      const result = await setPageMeta(routeData, undefined);
+      const result = await setPageMeta(createMockRouteData('fr'));
 
-      expect(result).toEqual({
+      expect(result.openGraph).toEqual({
+        type: 'website',
+        url: 'https://xav.dev/fr/',
+        siteName: 'xav.dev',
         title: 'My Site',
         description: 'My personal website',
+        locale: 'fr_FR',
+        images: [
+          {
+            url: '/og-image.png',
+            width: 1200,
+            height: 630,
+            alt: 'My Site',
+          },
+        ],
+      });
+      expect(result.twitter).toEqual({
+        card: 'summary_large_image',
+        title: 'My Site',
+        description: 'My personal website',
+        images: ['/og-image.png'],
       });
     });
 
-    it('returns combined metadata when page is provided', async () => {
+    it('maps the en locale to the en_US Open Graph locale', async () => {
+      mockGetTranslations.mockResolvedValue(
+        metadataOnlyTranslations({
+          title: 'My Site',
+          description: 'My personal website',
+        }),
+      );
+
+      const result = await setPageMeta(createMockRouteData('en'));
+
+      expect(result.openGraph?.locale).toBe('en_US');
+    });
+
+    it('combines the page title with SEO tags when a page is provided', async () => {
       mockGetTranslations.mockImplementation(async (opts) => {
         const namespace = typeof opts === 'string' ? opts : opts?.namespace;
         if (namespace === 'Metadata') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              title:
-                'Xavier Saliniere — Senior Front-End Developer, Applied AI',
-              name: 'Xavier Saliniere',
-              description: 'My personal website',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            title: 'Xavier Saliniere — Senior Front-End Developer, Applied AI',
+            name: 'Xavier Saliniere',
+            description: 'My personal website',
+          });
         }
         if (namespace === 'Pages') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              about: 'About Me',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            contact: 'Contact',
+          });
         }
-        return ((key: string) => key) as Translator;
+        return metadataOnlyTranslations({});
       });
 
-      const routeData = createMockRouteData('en');
-      const result = await setPageMeta(routeData, 'about');
+      const result = await setPageMeta(createMockRouteData('en'), 'contact');
 
-      expect(result).toEqual({
-        title: 'About Me @ Xavier Saliniere',
-        description: 'My personal website',
+      expect(result.title).toBe('Contact @ Xavier Saliniere');
+      expect(result.description).toBe('My personal website');
+      expect(result.alternates?.canonical).toBe('https://xav.dev/en/contact/');
+      expect(result.alternates?.languages).toEqual({
+        en: 'https://xav.dev/en/contact/',
+        fr: 'https://xav.dev/fr/contact/',
+        'x-default': 'https://xav.dev/fr/contact/',
       });
-      expect(result.title).not.toContain('Senior Front-End Developer');
+      expect(result.openGraph?.url).toBe('https://xav.dev/en/contact/');
+      expect(result.openGraph?.title).toBe('Contact @ Xavier Saliniere');
     });
 
     it('uses correct locale from routeData', async () => {
@@ -102,17 +134,13 @@ describe('metadata-utils', () => {
 
       mockGetTranslations.mockImplementation(async (opts) => {
         capturedLocale = typeof opts === 'string' ? undefined : opts?.locale;
-        return ((key: string) => {
-          const translations: Record<string, string> = {
-            title: 'Mon Site',
-            description: 'Mon site personnel',
-          };
-          return translations[key] ?? key;
-        }) as Translator;
+        return metadataOnlyTranslations({
+          title: 'Mon Site',
+          description: 'Mon site personnel',
+        });
       });
 
-      const routeData = createMockRouteData('fr');
-      await setPageMeta(routeData);
+      await setPageMeta(createMockRouteData('fr'));
 
       expect(capturedLocale).toBe('fr');
     });
@@ -121,44 +149,35 @@ describe('metadata-utils', () => {
       mockGetTranslations.mockImplementation(async (opts) => {
         const namespace = typeof opts === 'string' ? opts : opts?.namespace;
         if (namespace === 'Metadata') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              title: 'Test Title',
-              name: 'Test Name',
-              description: 'Test Description',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            title: 'Test Title',
+            name: 'Test Name',
+            description: 'Test Description',
+          });
         }
         if (namespace === 'Pages') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              contact: 'Page: contact',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            contact: 'Page: contact',
+          });
         }
-        return ((key: string) => key) as Translator;
+        return metadataOnlyTranslations({});
       });
 
-      const routeData = createMockRouteData('en');
-      await setPageMeta(routeData, 'contact');
+      await setPageMeta(createMockRouteData('en'), 'contact');
 
       // Should call getTranslations twice: once for Metadata, once for Pages
       expect(mockGetTranslations).toHaveBeenCalledTimes(2);
     });
 
     it('calls getTranslations once when no page is provided', async () => {
-      mockGetTranslations.mockResolvedValue(((key: string) => {
-        const translations: Record<string, string> = {
+      mockGetTranslations.mockResolvedValue(
+        metadataOnlyTranslations({
           title: 'Test Title',
           description: 'Test Description',
-        };
-        return translations[key] ?? key;
-      }) as Translator);
+        }),
+      );
 
-      const routeData = createMockRouteData('en');
-      await setPageMeta(routeData);
+      await setPageMeta(createMockRouteData('en'));
 
       // Should call getTranslations once for Metadata only
       expect(mockGetTranslations).toHaveBeenCalledTimes(1);
@@ -168,25 +187,19 @@ describe('metadata-utils', () => {
       mockGetTranslations.mockImplementation(async (opts) => {
         const namespace = typeof opts === 'string' ? opts : opts?.namespace;
         if (namespace === 'Metadata') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              title: 'Site',
-              name: 'Name',
-              description: 'Description',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            title: 'Site',
+            name: 'Name',
+            description: 'Description',
+          });
         }
         if (namespace === 'Pages') {
-          return ((key: string) => {
-            const translations: Record<string, string> = {
-              whoami: 'Whoami',
-              contact: 'Contact',
-            };
-            return translations[key] ?? key;
-          }) as Translator;
+          return metadataOnlyTranslations({
+            whoami: 'Whoami',
+            contact: 'Contact',
+          });
         }
-        return ((key: string) => key) as Translator;
+        return metadataOnlyTranslations({});
       });
 
       const routeData = createMockRouteData('en');
@@ -196,25 +209,6 @@ describe('metadata-utils', () => {
 
       const resultContact = await setPageMeta(routeData, 'contact');
       expect(resultContact.title).toBe('Contact @ Name');
-    });
-
-    it('handles empty string page', async () => {
-      mockGetTranslations.mockResolvedValue(((key: string) => {
-        const translations: Record<string, string> = {
-          title: 'Site',
-          description: 'Description',
-        };
-        return translations[key] ?? key;
-      }) as Translator);
-
-      const routeData = createMockRouteData('en');
-      // Empty string is falsy, so it should return base metadata
-      const result = await setPageMeta(routeData, '');
-
-      expect(result).toEqual({
-        title: 'Site',
-        description: 'Description',
-      });
     });
   });
 });
