@@ -33,6 +33,14 @@ describe('i18n message parity', () => {
   });
 });
 
+describe('loading screen text', () => {
+  it('greets with the same string in every locale', () => {
+    for (const locale of routing.locales) {
+      expect(messagesByLocale[locale].Loading.pleaseWait).toBe('Bienvenue');
+    }
+  });
+});
+
 describe('messagesByLocale', () => {
   it('carries exactly the locales in routing.locales', () => {
     expect(Object.keys(messagesByLocale).sort()).toEqual(
