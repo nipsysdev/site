@@ -53,7 +53,7 @@
   },
   "Contact": {
     "title": "Me contacter",
-    "socialSection": "Réseaux sociaux",
+    "socialSection": "Plateformes sociales",
     "directSection": "Contact direct",
     "links": {
       "github": "GitHub",
@@ -223,7 +223,7 @@
       }
     },
     "closing": {
-      "line": "Parlons-en.",
+      "line": "Je suis joignable",
       "body": "Front-end, agents IA, self-hosting ou décentralisation — si l'un de ces sujets vous parle, on a probablement des choses à se dire.",
       "cta": "Lancez la conversation"
     }
