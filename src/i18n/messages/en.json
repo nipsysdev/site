@@ -2,7 +2,7 @@
   "Metadata": {
     "title": "Xavier Saliniere — Senior front-end developer, Applied AI",
     "name": "Xavier Saliniere",
-    "description": "Xavier Saliniere, senior front-end developer with ten years of experience — TypeScript, Vue, Angular, React. Previously at Bell Canada, Renault Digital and Yanport."
+    "description": "Senior front-end developer who designs AI agents and workflows — TypeScript, Vue, Angular, React, with a deep interest in self-hosting and the decentralized web."
   },
   "NotFound": {
     "heading": "Page not found",
@@ -97,7 +97,7 @@
     "hero": {
       "greeting": "Hello, I'm",
       "name": "Xavier",
-      "subtitle": "A senior front-end developer who designs and orchestrates AI agents"
+      "subtitle": "Senior front-end developer who designs AI agents and workflows"
     },
     "principles": {
       "heading": "How I build",
