@@ -1,6 +1,5 @@
 'use client';
 
-import CareerSection from '@/components/home/CareerSection';
 import ClosingCTA from '@/components/home/ClosingCTA';
 import HeroSection from '@/components/home/HeroSection';
 import PrinciplesSection from '@/components/home/PrinciplesSection';
@@ -14,7 +13,6 @@ export default function WelcomeOutput() {
       className="flex w-full flex-col gap-(--lsd-spacing-section)"
     >
       <HeroSection />
-      <CareerSection />
       <PrinciplesSection />
       <TechStackSection />
       <ProofSection />
