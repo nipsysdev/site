@@ -1,11 +1,10 @@
 'use client';
 
 import { useStore } from '@nanostores/react';
-import { ScrollArea, Typography } from '@nipsys/lsd';
+import { ScrollArea } from '@nipsys/lsd';
 import { useEffect, useState } from 'react';
 import Footer from '@/components/layout/Footer';
 import { $isAppReady } from '@/stores/app-store';
-import { $repoTree } from '@/stores/repo-store';
 import {
   $terminalHistory,
   $terminalPromptRef,
@@ -37,11 +36,6 @@ export default function TerminalEmulator({
     }
   }, [hasWindow, isAppReady, initialCommand]);
 
-  useEffect(() => {
-    const unsubscribe = $repoTree.listen(() => {});
-    return unsubscribe;
-  }, []);
-
   const currentEntry = history.length > 0 ? history[history.length - 1] : null;
 
   return (
@@ -52,10 +46,6 @@ export default function TerminalEmulator({
             {currentEntry &&
               (currentEntry.output ? (
                 <currentEntry.output entry={currentEntry} />
-              ) : currentEntry.error ? (
-                <Typography variant="body2" color="destructive">
-                  {currentEntry.error}
-                </Typography>
               ) : isRecognizedCommand(currentEntry.cmdName) ? null : (
                 currentEntry.cmdName && (
                   <UnknownCmdOutput cmdName={currentEntry.cmdName} />

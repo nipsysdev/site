@@ -2,12 +2,8 @@ import type { ComponentType } from 'react';
 
 export enum Command {
   BuildInfo = 'build-info',
-  Cat = 'cat',
-  Cd = 'cd',
   Contact = 'contact',
   Help = 'help',
-  Ls = 'ls',
-  Pwd = 'pwd',
   Resume = 'resume',
   Welcome = 'welcome',
   Whoami = 'whoami',
@@ -28,10 +24,6 @@ export interface CommandEntry {
   output?: CommandOutput;
   args: ParsedArguments;
   rawInput: string;
-  /** Working directory at submit time — used to render the per-line prompt path. */
-  cwd?: string;
-  /** Command error surfaced to the terminal (e.g. cd failures). */
-  error?: string;
 }
 
 export interface CommandOutputProps {

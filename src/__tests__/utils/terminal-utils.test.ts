@@ -332,28 +332,6 @@ describe('terminal-utils', () => {
         expect(entry.args.positional).toEqual(['src']);
       });
 
-      it('parses ls -la src into command, flags, and positional', () => {
-        const entry = parseTerminalEntry('ls -la src');
-
-        expect(entry.cmdName).toBe(Command.Ls);
-        expect(entry.args.flags).toEqual(['l', 'a']);
-        expect(entry.args.positional).toEqual(['src']);
-      });
-
-      it('parses cat with a file path positional arg', () => {
-        const entry = parseTerminalEntry('cat src/app/page.tsx');
-
-        expect(entry.cmdName).toBe(Command.Cat);
-        expect(entry.args.positional).toEqual(['src/app/page.tsx']);
-      });
-
-      it('parses cd with a relative target positional arg', () => {
-        const entry = parseTerminalEntry('cd ../lib');
-
-        expect(entry.cmdName).toBe(Command.Cd);
-        expect(entry.args.positional).toEqual(['../lib']);
-      });
-
       it('parses quoted file path as single positional arg via a registered command', () => {
         const entry = parseTerminalEntry('help "my file.txt"');
 
@@ -479,13 +457,6 @@ describe('terminal-utils', () => {
   describe('isRecognizedCommand', () => {
     it('returns true for a registered command', () => {
       expect(isRecognizedCommand(Command.Help)).toBe(true);
-    });
-
-    it('returns true for the repo-browsing commands', () => {
-      expect(isRecognizedCommand(Command.Pwd)).toBe(true);
-      expect(isRecognizedCommand(Command.Ls)).toBe(true);
-      expect(isRecognizedCommand(Command.Cd)).toBe(true);
-      expect(isRecognizedCommand(Command.Cat)).toBe(true);
     });
 
     it('returns false for an unrecognized cast string', () => {

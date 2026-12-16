@@ -2,10 +2,8 @@ import { atom, effect } from 'nanostores';
 import type { KeyboardEvent, RefObject } from 'react';
 import type { TerminalPromptRef } from '@/components/terminal/TerminalPrompt';
 import { Commands } from '@/constants/commands';
-import { completePath } from '@/lib/repo/complete';
-import { $cwd, $repoTree, changeDirectory } from '@/stores/repo-store';
 import { Key } from '@/types/keyboard';
-import { Command, type CommandEntry } from '@/types/terminal';
+import type { CommandEntry } from '@/types/terminal';
 import { getPastInputStr, parseTerminalEntry } from '@/utils/terminal-utils';
 
 export const $terminalInput = atom('');
@@ -59,18 +57,7 @@ export function submitTerminalInput() {
   const terminalPromptRef = $terminalPromptRef.get();
   const parsed = parseTerminalEntry(currentInput);
 
-  if (parsed.cmdName === Command.Cd) {
-    const cwdBefore = $cwd.get();
-    const target = parsed.args.positional[0] ?? '';
-    const result = changeDirectory(target);
-    const entry: CommandEntry = { ...parsed, cwd: cwdBefore };
-    if (!result.ok) {
-      entry.error = `cd: ${result.error}`;
-    }
-    $terminalHistory.set([...currentHistory, entry]);
-  } else {
-    $terminalHistory.set([...currentHistory, { ...parsed, cwd: $cwd.get() }]);
-  }
+  $terminalHistory.set([...currentHistory, parsed]);
   // Ensure the displayed command has a trailing space so the unfocused cursor
   // sits one character to the right of the last letter ($ welcome █ not $ welcome█)
   let displayedValue = $terminalInput.get();
@@ -114,7 +101,6 @@ export function simulateInput(input: string) {
 export function initializeTerminal(command: string) {
   $terminalHistory.set([]);
   $terminalHistoryIdx.set(-1);
-  $cwd.set('/');
   simulateInput(command);
 }
 
@@ -147,68 +133,22 @@ export function setNextHistoryEntry() {
   $terminalHistoryIdx.set(idx);
 }
 
-/** Commands whose arguments are filesystem paths (eligible for path completion). */
-const PATH_COMMANDS = new Set<Command>([Command.Cd, Command.Cat, Command.Ls]);
-
+/** Command names are completed only before the first space — nothing else autocompletes. */
 export function autocomplete() {
   const input = $terminalInput.get();
-  const lastSpace = input.lastIndexOf(' ');
 
-  // No space yet → complete command names.
-  if (lastSpace === -1) {
-    const matchedCmds = Commands.map((cmd) => cmd.name).filter((cmd) =>
-      cmd.startsWith(input),
-    );
-    if (matchedCmds.length === 1) {
-      $terminalInput.set(matchedCmds[0]);
-    } else {
-      $terminalSuggestions.set(matchedCmds);
-      $terminalPromptRef.get()?.current?.scrollIntoView();
-    }
-    return;
-  }
-
-  // A space is present → complete the last token as a path, but only for
-  // commands that take path arguments (cd / ls / cat).
-  const cmdToken = input.slice(0, input.indexOf(' '));
-  const command = Object.values(Command).find((value) => value === cmdToken) as
-    | Command
-    | undefined;
-
-  if (!command || !PATH_COMMANDS.has(command)) {
+  if (input.includes(' ')) {
     $terminalSuggestions.set(null);
     return;
   }
 
-  const token = input.slice(lastSpace + 1);
-  if (token.startsWith('-')) {
-    // Flags are not completed.
-    $terminalSuggestions.set(null);
-    return;
-  }
-
-  const { vfs } = $repoTree.get();
-  if (!vfs) {
-    $terminalSuggestions.set(null);
-    return;
-  }
-
-  const result = completePath(
-    vfs,
-    $cwd.get(),
-    token,
-    command === Command.Cd ? 'dir' : 'all',
+  const matchedCmds = Commands.map((cmd) => cmd.name).filter((cmd) =>
+    cmd.startsWith(input),
   );
-
-  if (result.completed !== undefined) {
-    $terminalInput.set(`${input.slice(0, lastSpace + 1)}${result.completed}`);
-    $terminalSuggestions.set(null);
-  } else if (result.suggestions.length > 0) {
-    $terminalSuggestions.set(result.suggestions);
-    $terminalPromptRef.get()?.current?.scrollIntoView();
+  if (matchedCmds.length === 1) {
+    $terminalInput.set(matchedCmds[0]);
   } else {
-    // No matching file/folder — surface "no match" (empty array) like the
-    // command-name path does, instead of silently rendering nothing.
-    $terminalSuggestions.set([]);
+    $terminalSuggestions.set(matchedCmds);
+    $terminalPromptRef.get()?.current?.scrollIntoView();
   }
 }

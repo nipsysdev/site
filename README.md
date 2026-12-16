@@ -36,8 +36,6 @@ search engines.
 | `build-info` | Build timestamp and deployment info       |
 | `help`       | List all commands                         |
 
-`ls`, `cd`, `cat` and `pwd` browse a snapshot of this repository's source.
-
 **Keyboard:** `Tab` for autocomplete, `↑↓` for history, `Ctrl+C` to cancel.
 
 ## Tech Stack

@@ -43,12 +43,6 @@ vi.mock('@/stores/app-store', () => ({
   },
 }));
 
-vi.mock('@/stores/repo-store', () => ({
-  $repoTree: {
-    listen: vi.fn(() => () => {}),
-  },
-}));
-
 vi.mock('@/components/cmd-outputs/UnknownCmdOutput', () => ({
   default: vi.fn(({ cmdName }) => (
     <div data-testid="unknown-cmd-output">Unknown command: {cmdName}</div>
@@ -119,28 +113,10 @@ describe('TerminalEmulator', () => {
       expect(screen.getByTestId('unknown-cmd-output')).toBeInTheDocument();
     });
 
-    it('renders the entry error text and no UnknownCmdOutput when entry has an error', () => {
+    it('renders nothing for a recognized command with no output', () => {
       const entries: CommandEntry[] = [
         buildCommandEntry({
-          cmdName: Command.Cd,
-          output: undefined,
-          error: 'boom',
-          timestamp: 1000,
-        }),
-      ];
-      mockHistoryGet.mockReturnValue(entries);
-
-      render(<TerminalEmulator />);
-      expect(screen.getByText('boom')).toBeInTheDocument();
-      expect(
-        screen.queryByTestId('unknown-cmd-output'),
-      ).not.toBeInTheDocument();
-    });
-
-    it('renders nothing for a recognized command with no output and no error', () => {
-      const entries: CommandEntry[] = [
-        buildCommandEntry({
-          cmdName: Command.Cd,
+          cmdName: Command.Help,
           output: undefined,
           timestamp: 1000,
         }),
@@ -152,7 +128,6 @@ describe('TerminalEmulator', () => {
         screen.queryByTestId('unknown-cmd-output'),
       ).not.toBeInTheDocument();
     });
-
     it('does not render output when entry has no cmdName', () => {
       const entries: CommandEntry[] = [
         {

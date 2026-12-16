@@ -58,7 +58,7 @@ describe('CmdLink', () => {
 
     it('renders flags and usage together when both are set', () => {
       const cmdInfo: CommandInfo = {
-        name: Command.Ls,
+        name: Command.Help,
         options: ['-l', '-a'],
         usage: '[path]',
       };
@@ -70,9 +70,9 @@ describe('CmdLink', () => {
     });
 
     it('renders the usage hint when cmdInfo has usage', () => {
-      const cmdInfo: CommandInfo = { name: Command.Ls, usage: '[path]' };
+      const cmdInfo: CommandInfo = { name: Command.Help, usage: '[path]' };
       render(<CmdLink cmdInfo={cmdInfo} />);
-      expect(screen.getByText('ls')).toBeInTheDocument();
+      expect(screen.getByText('help')).toBeInTheDocument();
       expect(screen.getByRole('button').textContent).toContain('[path]');
     });
 
@@ -130,10 +130,10 @@ describe('CmdLink', () => {
     });
 
     it('sets input with space when command has usage', () => {
-      const cmdInfo: CommandInfo = { name: Command.Cat, usage: '<file>' };
+      const cmdInfo: CommandInfo = { name: Command.Help, usage: '<file>' };
       render(<CmdLink cmdInfo={cmdInfo} />);
       fireEvent.click(screen.getByRole('button'));
-      expect(mockSetInput).toHaveBeenCalledWith('cat ');
+      expect(mockSetInput).toHaveBeenCalledWith('help ');
       expect(mockSimulateInput).not.toHaveBeenCalled();
     });
 

@@ -2,7 +2,6 @@
 
 import { Typography } from '@nipsys/lsd';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/intl';
 
 export default function Footer() {
   const t = useTranslations('Footer');
@@ -47,10 +46,6 @@ export default function Footer() {
           >
             {t('source')}
           </a>
-          {' · '}
-          <Link href="/mentions-legales" className="link-underline">
-            {t('legal')}
-          </Link>
           {' · '}
           <span>Copyright © 2026 Xavier Saliniere</span>
         </Typography>

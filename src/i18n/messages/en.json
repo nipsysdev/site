@@ -27,8 +27,7 @@
     "pleaseWait": "Please wait"
   },
   "Footer": {
-    "source": "Source code",
-    "legal": "Legal notice"
+    "source": "Source code"
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
@@ -77,23 +76,11 @@
       "build-info": {
         "description": "Show build timestamp and deployment info"
       },
-      "cat": {
-        "description": "Print the contents of a file"
-      },
-      "cd": {
-        "description": "Change the working directory"
-      },
       "contact": {
         "description": "Print contact info"
       },
       "help": {
         "description": "Print list of commands"
-      },
-      "ls": {
-        "description": "List directory contents"
-      },
-      "pwd": {
-        "description": "Print the current working directory"
       },
       "welcome": {
         "description": "Print welcome message"
