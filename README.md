@@ -15,10 +15,8 @@ The `welcome` command renders the homepage: a scrollable page inside the
 terminal.
 
 - **Hero** — who I am and what I do
-- **Career** — one teaser per project at Bell Canada, Renault Digital and
-  Yanport; a "read more" dialog opens the full story of each project
 - **How I build** — the principles behind my work
-- **Tech Stack** — the fifteen technologies I work with
+- **Tech Stack** — the twenty technologies I work with
 - **References** — words from colleagues
 - **Contact** — availability and how to reach me
 

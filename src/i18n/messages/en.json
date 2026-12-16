@@ -252,11 +252,5 @@
     "generationSuffix": " to generate my resume files. See the repo ",
     "repoLink": "here",
     "generationEnd": "."
-  },
-  "Cat": {
-    "loading": "Please wait. Fetching {file} from GitHub."
-  },
-  "Ls": {
-    "loading": "Please wait. Loading the repository..."
   }
 }

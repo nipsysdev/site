@@ -252,11 +252,5 @@
     "generationSuffix": " pour générer mon CV. Voir le repo ",
     "repoLink": "ici",
     "generationEnd": "."
-  },
-  "Cat": {
-    "loading": "Veuillez patienter. Récupération de {file} depuis GitHub."
-  },
-  "Ls": {
-    "loading": "Veuillez patienter. Chargement du dépôt..."
   }
 }
