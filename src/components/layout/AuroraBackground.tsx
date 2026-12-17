@@ -235,6 +235,28 @@ export default function AuroraBackground() {
     }
   }, [phase, scrolling]);
 
+  // Capture-phase right-click blocker on the video element itself. The React
+  // onContextMenu prop handles the bubble phase; this listener runs first
+  // (capture) so handlers registered on inner video sub-elements cannot see
+  // the event before it is stopped, and stopPropagation keeps it from
+  // bubbling further up the tree.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const blockContextMenu = (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    video.addEventListener('contextmenu', blockContextMenu, {
+      capture: true,
+    });
+    return () => {
+      video.removeEventListener('contextmenu', blockContextMenu, {
+        capture: true,
+      });
+    };
+  }, []);
+
   // If the browser cannot play the pre-rendered loop (old codec support),
   // fall back to the static frame so the glow never disappears entirely.
   const onVideoError = () => {
@@ -339,6 +361,13 @@ export default function AuroraBackground() {
             src="/aurora/aurora-static.webp"
             alt=""
           />
+          {/* Right-click and native-media affordances are disabled: the aurora
+              is decorative chrome, not a media player. onContextMenu covers
+              the normal bubble path; the capture-phase listener below also
+              blocks handlers attached deeper in the video's shadow content.
+              controlsList/disablePictureInPicture suppress the browser's
+              native menu entries; the `controls` attribute is intentionally
+              absent so no native UI ever mounts. */}
           <video
             className="aurora-video"
             src="/aurora/aurora-ready.webm"
@@ -347,6 +376,9 @@ export default function AuroraBackground() {
             loop
             playsInline
             preload="auto"
+            controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
+            disablePictureInPicture
+            onContextMenu={(event) => event.preventDefault()}
             onError={onVideoError}
             ref={videoRef}
           />

@@ -336,3 +336,58 @@ describe('AuroraBackground pre-rendered loop gate', () => {
     expect(video.currentTime).toBe(REDUCED_MOTION_SEEK_S);
   });
 });
+
+describe('AuroraBackground right-click and native-media suppression', () => {
+  let mediaSpies: MockInstance[] = [];
+
+  const renderVideo = () => {
+    const { container } = render(<AuroraBackground />);
+    return container.querySelector('.aurora-video') as HTMLVideoElement;
+  };
+
+  beforeEach(() => {
+    // jsdom has no media backend; silence the playback gate's pause() call
+    // the same way the describes above do.
+    mediaSpies = [
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'play')
+        .mockImplementation(() => undefined as unknown as Promise<void>),
+      vi
+        .spyOn(HTMLMediaElement.prototype, 'pause')
+        .mockImplementation(() => undefined),
+    ];
+  });
+
+  afterEach(() => {
+    for (const spy of mediaSpies) spy.mockRestore();
+    act(() => {
+      $isAppReady.set(false);
+    });
+  });
+
+  it('renders no native controls and suppresses media affordances', () => {
+    const video = renderVideo();
+
+    expect(video.hasAttribute('controls')).toBe(false);
+    // controlsList has no IDL property in the current TS lib; read the
+    // attribute the way the browser would reflect it.
+    expect(video.getAttribute('controlslist')).toBe(
+      'nodownload nofullscreen noremoteplayback noplaybackrate',
+    );
+    // jsdom has no disablePictureInPicture IDL property; the React prop
+    // renders as the bare attribute.
+    expect(video.hasAttribute('disablepictureinpicture')).toBe(true);
+  });
+
+  it('prevents the context menu on the video element', () => {
+    const video = renderVideo();
+
+    const event = new MouseEvent('contextmenu', {
+      bubbles: true,
+      cancelable: true,
+    });
+    video.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+  });
+});
