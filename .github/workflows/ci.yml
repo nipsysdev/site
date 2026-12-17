@@ -157,6 +157,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
       - name: Set up tools using mise
         uses: jdx/mise-action@v5
         with:
@@ -166,7 +171,13 @@ jobs:
       # must all use that same version
       - name: Read kubo version from mise.toml
         id: kubo-version
-        run: echo "version=v$(mise current aqua:ipfs/kubo)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(sed -nE 's/^[[:space:]]*"aqua:ipfs\/kubo"[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' mise.toml)
+          if [ -z "$version" ]; then
+            echo "::error::No aqua:ipfs/kubo pin found in mise.toml"
+            exit 1
+          fi
+          echo "version=v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Download build artifacts
         uses: actions/download-artifact@v8
