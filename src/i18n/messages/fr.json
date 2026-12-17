@@ -107,6 +107,10 @@
           "description": "Conçue, testée, vérifiée — pas de raccourci parce qu'il y a « IA » sur l'étiquette. Je mets la même discipline partout, agents compris."
         },
         {
+          "title": "Rien ne passe sans que je l’aie lu.",
+          "description": "Je lis chaque ligne produite par mes agents comme je lirais celle d’un collègue : avec le même regard exigeant. La relecture de code, c’est là que mes années d’expérience servent vraiment — l’agent propose, je décide de ce qui mérite d’exister."
+        },
+        {
           "title": "La sécurité se conçoit avec la fonctionnalité, pas après.",
           "description": "Avant d'écrire une fonctionnalité, je me demande comment on pourrait l'attaquer. La sécurité n'est pas une couche qu'on ajoute à la fin : c'est une décision de conception."
         },

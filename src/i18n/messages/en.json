@@ -107,6 +107,10 @@
           "description": "AI features get designed, tested and verified like everything else — a label that says 'AI' earns no shortcut from me. Agents live under the same discipline as any code I write."
         },
         {
+          "title": "Nothing ships unless I have read it.",
+          "description": "I read every line my agents produce the way I would read a colleague's: with the same exacting eye. Code review is where my years of experience truly serve — the agent proposes, I decide what deserves to exist."
+        },
+        {
           "title": "Security is part of the design, not a step after it.",
           "description": "Before I write a feature, I think about how it could be attacked. Security is not a layer bolted on at the end — it is a decision I make at the design stage."
         },
