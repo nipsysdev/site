@@ -13,7 +13,7 @@
     "welcome": "Bienvenue",
     "whoami": "Qui suis-je",
     "contact": "Contact",
-    "resume": "CV"
+    "resume": "Mon CV"
   },
   "Header": {
     "languageSelector": "Sélecteur de langue",
@@ -243,7 +243,7 @@
     "unknown": "Inconnu"
   },
   "Resume": {
-    "title": "CV",
+    "title": "Mon CV",
     "subtitle": "Afficher et télécharger mon CV en format PDF",
     "downloadEN": "Télécharger le PDF en anglais",
     "downloadFR": "Télécharger le PDF en français",
