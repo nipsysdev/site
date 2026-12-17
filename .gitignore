@@ -54,5 +54,8 @@ AGENTS.md
 # AI image generation attempts (scratch, cleared periodically)
 /ai-images
 
+# Python virtualenv for the asset scripts (scripts/requirements.txt)
+/.venv-scripts
+
 # Resume (copied from submodule at build time)
 /public/resume

@@ -4,6 +4,7 @@ import { useStore } from '@nanostores/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
+import auroraSelectors from '@/constants/aurora-selectors.json';
 import { $isAppReady } from '@/stores/app-store';
 
 type AuroraPhase = 'loading' | 'transitioning' | 'ready';
@@ -267,7 +268,7 @@ export default function AuroraBackground() {
     <div
       aria-hidden="true"
       ref={rootRef}
-      className={`aurora-root is-${phase}${scrolling ? ' is-scrolling' : ''}`}
+      className={`${auroraSelectors.auroraRootClass} is-${phase}${scrolling ? ' is-scrolling' : ''}`}
     >
       {/* Mouse-influence drift layer: see .aurora-drift-wrap in aurora.css */}
       <div className="aurora-drift-wrap">

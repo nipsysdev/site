@@ -1,4 +1,4 @@
-import { Button } from '@nipsys/lsd';
+import Button from '@/components/Button';
 import { simulateInput } from '@/stores/terminal-store';
 import type { CommandInfo } from '@/types/terminal';
 
