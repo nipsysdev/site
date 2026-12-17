@@ -36,6 +36,15 @@ export default function Footer() {
           >
             xav.gwei.domains
           </a>
+          {' · '}
+          <a
+            href="https://nipsys.eth.limo"
+            target="_blank"
+            rel="noreferrer"
+            className="link-underline"
+          >
+            nipsys.eth.limo
+          </a>
         </Typography>
         <Typography as="p" variant="label2" className="text-muted">
           <a
