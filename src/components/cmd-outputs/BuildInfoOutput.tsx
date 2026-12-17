@@ -1,9 +1,10 @@
 'use client';
 
-import { Button, Typography } from '@nipsys/lsd';
+import { Typography } from '@nipsys/lsd';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Fragment, type JSX } from 'react';
+import Button from '@/components/Button';
 import { useIpnsCid } from '@/hooks/useIpnsCid';
 
 const IPNS_HASH = process.env.IPNS_HASH;

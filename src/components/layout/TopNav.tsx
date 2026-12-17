@@ -1,9 +1,10 @@
 'use client';
 
 import { useStore } from '@nanostores/react';
-import { Button, SidebarTrigger, useSidebar } from '@nipsys/lsd';
+import { SidebarTrigger, useSidebar } from '@nipsys/lsd';
 import { useLocale, useTranslations } from 'next-intl';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import Button from '@/components/Button';
 import TerminalPrompt, {
   type TerminalPromptRef,
 } from '@/components/terminal/TerminalPrompt';

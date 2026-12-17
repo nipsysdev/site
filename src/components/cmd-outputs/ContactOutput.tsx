@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Button, Typography } from '@nipsys/lsd';
+import { Badge, Typography } from '@nipsys/lsd';
 import {
   ButterflyIcon,
   ChatTeardropTextIcon,
@@ -14,6 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import Button from '@/components/Button';
 import { LINKEDIN_URL } from '@/constants/site';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 

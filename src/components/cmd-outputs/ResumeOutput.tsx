@@ -1,8 +1,9 @@
 'use client';
 
-import { Badge, Button, Typography } from '@nipsys/lsd';
+import { Badge, Typography } from '@nipsys/lsd';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import Button from '@/components/Button';
 
 const RESUME_PATHS = {
   en: '/resume/Xavier-SALINIERE_resume.EN.pdf',

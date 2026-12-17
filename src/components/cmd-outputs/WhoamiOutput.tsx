@@ -5,7 +5,6 @@ import {
   AvatarFallback,
   AvatarImage,
   Badge,
-  Button,
   Typography,
 } from '@nipsys/lsd';
 import {
@@ -18,6 +17,7 @@ import {
 import { useTranslations } from 'next-intl';
 import gpgFingerprint from '@/assets/gpg-fingerprint.json';
 import profileImage from '@/assets/me.webp';
+import Button from '@/components/Button';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 
 const GPG_FINGERPRINT = gpgFingerprint.fingerprint;

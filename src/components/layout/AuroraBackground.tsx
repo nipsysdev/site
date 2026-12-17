@@ -272,14 +272,11 @@ export default function AuroraBackground() {
       {/* Mouse-influence drift layer: see .aurora-drift-wrap in aurora.css */}
       <div className="aurora-drift-wrap">
         <div className="aurora-canvas-wrap">
-          {/* Loading/transitioning blob: the original feTurbulence look with
-              the shape FROZEN — the filter is byte-identical to the old live
-              morph minus its two <animate> children (the shape-changing part;
-              nothing else ever mutates it, so the browser rasterizes the
-              displaced blob exactly once). The tilt sweep, breathe drift and
-              the heavy pulse still animate exactly as in the original
-              loading screen; the video below owns the ready-state motion and
-              the blob unmounts at ready. */}
+          {/* Loading/transitioning blob: feTurbulence with the shape FROZEN —
+              nothing mutates the filter, so the browser rasterizes the
+              displaced blob exactly once. The tilt sweep, breathe drift and
+              the heavy pulse animate on the blob; the video below owns the
+              ready-state motion and the blob unmounts at ready. */}
           {(phase === 'loading' || phase === 'transitioning') && (
             <div className="aurora-loader-blob">
               <svg

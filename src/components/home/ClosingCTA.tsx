@@ -1,7 +1,8 @@
 'use client';
 
-import { Button, Typography } from '@nipsys/lsd';
+import { Typography } from '@nipsys/lsd';
 import { useTranslations } from 'next-intl';
+import Button from '@/components/Button';
 import FadeIn from '@/components/home/FadeIn';
 import { Link } from '@/i18n/intl';
 

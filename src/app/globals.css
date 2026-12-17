@@ -18,7 +18,7 @@
   --lsd-spacing-section: 6rem; /* between major homepage sections */
   --lsd-content-width: 700px; /* reading-measure sections on the homepage */
   --lsd-shell-width: 1200px; /* full-width shell columns: TopNav, terminal content, Footer */
-  --lsd-touch-target-min: 2.75rem; /* 44px minimum touch target on phones, for controls smaller than a button */
+  --lsd-touch-target-min: 2.75rem; /* minimum touch target on phones, for controls smaller than a button */
 }
 
 html {
@@ -128,75 +128,40 @@ html {
 }
 
 /*
- * LSD Button: give the transparent-background variants a solid foreground
- * surface so non-filled chrome buttons (outlined / outlined-rounded / ghost /
- * ghost-rounded) read as solid subtles instead of borderless ghosts. Unlayered
- * so it beats LSD's @layer utilities — `lsd:bg-transparent` is layered
- * (background-color:#0000), so an unlayered rule wins without !important.
+ * LSD Button tuning, keyed on the site-owned classes the local Button
+ * wrapper stamps (src/components/Button.tsx). LSD offers no stable per-button
+ * hook — no data-slot, and its variants exist only as generated utility
+ * classes, which are build artifacts a library update can rewrite. Unlayered
+ * so the rules beat LSD's @layer utilities without !important.
  *
- * Mechanism note — LSD buttons carry NO `data-slot` and NO `data-variant`
- * attribute; variants are pure cva class strings (see @nipsys/lsd
- * button/types.js, where the cva variant strings are defined), so the suggested
- * `[data-slot="button"][data-variant=...]` shape is not expressible. We instead
- * target the shared `lsd:bg-transparent` utility that the transparent variants
- * emit, and let per-variant classes carry the intent:
+ * button-solid — gives the transparent-background variants (outlined /
+ * outlined-rounded / ghost / ghost-rounded) a solid --lsd-foreground surface
+ * so they read as solid subtles instead of borderless ghosts. LSD's layered
+ * `lsd:bg-transparent` (background-color:#0000) loses to this unlayered rule.
+ * Filled-family and destructive/success variants keep their semantic fills;
+ * link stays transparent as inline text.
  *
- *  - `filled` / `filled-rounded` keep --lsd-primary: they emit `lsd:bg-lsd-primary`,
- *    not `lsd:bg-transparent`, so this rule never matches them. `destructive` /
- *    `success` and their rounded siblings keep their semantic fills the same way
- *    — they are deliberately left intact (overwriting them to foreground would
- *    destroy their meaning).
- *  - `link` is excluded via `:not(.lsd\:underline)`: it is the only variant with
- *    the always-on `lsd:underline` class (the base uses `lsd:hover:underline`),
- *    so it stays transparent as inline text rather than gaining a chrome fill.
+ * button-borderless — drops the 1px border LSD's base cva emits on every
+ * borderful variant (lsd:border). Buttons carry no border-color utility, so
+ * the border paints currentColor — the primary-content white on filled
+ * variants — as a halo around the fill. The borderless LSD variants (link,
+ * ghost, ghost-rounded) get no such class, so ghost-rounded's hover re-add
+ * of a border (lsd:hover:border) keeps working.
  *
- * Note: cva's default variant IS `filled` (see @nipsys/lsd button/types.js),
- * so a bare <Button> is DOM-identical to <Button variant="filled"> — "default
- * foreground, filled primary" cannot be distinguished, so filled-family buttons
- * remain primary by design and the override only materializes on the
- * transparent chrome variants.
- *
- * Badge exclusion — the bare `lsd:bg-transparent` selector above ALSO matched
- * outlined/ghost LSD Badges (badge/types.js emits `lsd:bg-transparent` for the
- * outlined variant, with no `lsd:underline`), forcing their background to
- * --lsd-foreground. That is a latent footgun: today it is invisible because
- * badges sit on foreground cards, but it would break the moment a badge lands
- * on a non-foreground surface. We exclude badges via their `data-slot="badge"`
- * marker (the Badge component stamps `data-slot: "badge"` on every badge;
- * Buttons carry NO data-slot). This is more robust than scoping by element
- * type (`button`/`a`), which would mis-fire on an `asChild` Badge rendered as an
- * `<a>` (Slot forwards the merged classes). Specificity: the refined selector is
- * (0,3,0), unlayered, so it still beats LSD's layered `lsd:bg-transparent`
- * (0,1,0) for buttons while badges fall back to LSD's transparent utility.
+ * button-borderless:focus-visible — LSD buttons emit no focus styles and
+ * relied on the UA default outline. Primary ring with an offset, matching
+ * the site's FOCUS_RING convention (TechStackSection, TopNav); :focus-visible
+ * only, so mouse clicks stay ring-free.
  */
-.lsd\:bg-transparent:not(.lsd\:underline):not([data-slot="badge"]) {
+.button-solid {
   background-color: var(--lsd-foreground);
 }
 
-/*
- * LSD Button: drop the 1px border the base cva emits on every variant
- * (`lsd:border`, see @nipsys/lsd button/types.js). Buttons carry no
- * border-color utility, so the border paints currentColor — the
- * primary-content white on filled variants — as a halo around the fill.
- *
- * Targeting: `lsd:cursor-pointer` + `lsd:border` is the Button base signature;
- * the only other LSD component emitting both is the Badge, excluded via its
- * `data-slot="badge"` marker (Buttons carry NO data-slot). Unlayered so it
- * beats LSD's @layer utilities, including the ghost-rounded `lsd:hover:border`
- * re-add on hover. Link/ghost variants already emit `lsd:border-0`, so the
- * rule is a no-op for them.
- */
-.lsd\:cursor-pointer.lsd\:border:not([data-slot="badge"]) {
+.button-borderless {
   border: none;
 }
 
-/*
- * Keyboard focus affordance for LSD Buttons: they emit no focus styles and
- * relied on the UA default outline. Primary ring with an offset, matching the
- * site's FOCUS_RING convention (TechStackSection, TopNav); :focus-visible only,
- * so mouse clicks stay ring-free.
- */
-.lsd\:cursor-pointer.lsd\:border:not([data-slot="badge"]):focus-visible {
+.button-borderless:focus-visible {
   outline: 2px solid var(--lsd-primary);
   outline-offset: 2px;
 }

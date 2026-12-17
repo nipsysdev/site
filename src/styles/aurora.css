@@ -61,10 +61,9 @@
   inset: -25%; /* 50% larger than parent on each side */
 }
 
-/* The pre-rendered layers. The static loading frame is retired from the
-   live flow — it only returns when the video codec is unavailable in the
-   ready state. The video only displays once ready; the poster WebP bridges
-   the first paint. */
+/* The pre-rendered layers. The static loading frame renders only when the
+   video codec is unavailable in the ready state. The video only displays
+   once ready; the poster WebP bridges the first paint. */
 .aurora-static,
 .aurora-video {
   position: absolute;

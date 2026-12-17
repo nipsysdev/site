@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  Button,
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -14,6 +13,7 @@ import {
 } from '@nipsys/lsd';
 import { useLocale, useTranslations } from 'next-intl';
 import { Fragment } from 'react';
+import Button from '@/components/Button';
 import { LangLabels } from '@/constants/lang';
 import { Routes } from '@/constants/routes';
 import { Link, usePathname, useRouter } from '@/i18n/intl';
