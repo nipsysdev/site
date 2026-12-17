@@ -13,12 +13,15 @@ Palette, from src/styles/themes/paper-blue.css:
   --lsd-text-neutral  #131312
   --lsd-text-secondary #36332b
 
-Usage: python3 scripts/make-og-image.py
-Requires: fontTools + brotli + Pillow.
+Usage:
+  python3 scripts/make-og-image.py            generate public/og-image.png
+  python3 scripts/make-og-image.py --check    verify inputs and fonts, write nothing
+Requires: Pillow + fontTools + brotli (see scripts/requirements.txt).
 """
 
 import io
 import os
+import sys
 
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
@@ -77,7 +80,13 @@ def aurora_backdrop() -> Image.Image:
 
 
 def main() -> None:
+    check_only = "--check" in sys.argv
     image = aurora_backdrop()
+    if check_only:
+        load_ubuntu_ttf("Bold", 88)
+        load_ubuntu_ttf("Regular", 40)
+        print("check ok: aurora backdrop and Ubuntu WOFF2 fonts load")
+        return
     draw = ImageDraw.Draw(image)
 
     name_font = load_ubuntu_ttf("Bold", 88)
@@ -108,4 +117,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if "--help" in sys.argv or "-h" in sys.argv:
+        print(__doc__, end="")
+    else:
+        main()

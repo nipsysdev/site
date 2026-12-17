@@ -38,14 +38,20 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-// playwright-core ships with the local @playwright/mcp install; fall back to
-// a plain require when it is available in the project's dependencies.
-const requireMcp = createRequire(
-  '/Users/xsaliniere/.local/share/mise/installs/node/26.10.0/lib/node_modules/@playwright/mcp/node_modules/',
-);
-const { chromium } = requireMcp('playwright-core');
-
 const REPO = fileURLToPath(new URL('..', import.meta.url));
+
+let chromium;
+try {
+  ({ chromium } = createRequire(import.meta.url)('playwright-core'));
+} catch {
+  console.error(
+    'playwright-core is not resolvable from this repo.\n'
+      + 'Install it in the repo (e.g. `pnpm add -D playwright-core`), then make a\n'
+      + 'chromium build available (`npx playwright install chromium`).',
+  );
+  process.exit(1);
+}
+
 const outDir = process.argv[2] || 'frames';
 const FPS = Number(process.argv[3] || 30);
 const start = Number(process.argv[4] || 0);

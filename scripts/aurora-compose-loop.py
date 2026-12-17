@@ -7,9 +7,12 @@ opening seconds, ending exactly on frame 0. The loop restart is therefore
 continuous to within one frame; the slow, soft content makes the brief
 backward drift inside the fade invisible.
 
-Usage: aurora-compose-loop.py <framesDir> <outDir> <fps> <loopSeconds> <fadeSeconds>
+Usage:
+  python3 aurora-compose-loop.py --help
+  python3 aurora-compose-loop.py <framesDir> <outDir> <fps> <loopSeconds> <fadeSeconds>
 Produces 1920x1080 RGBA PNGs; feed them to the ffmpeg VP9 encode documented
 in scripts/aurora-render-frames.mjs.
+Requires: numpy + Pillow (see scripts/requirements.txt).
 """
 import os
 import sys
@@ -19,6 +22,12 @@ from PIL import Image
 
 
 def main():
+    if "--help" in sys.argv or "-h" in sys.argv:
+        print(__doc__, end="")
+        return
+    if len(sys.argv) != 6:
+        print(__doc__, file=sys.stderr, end="")
+        raise SystemExit(2)
     frames_dir, out_dir, fps, loop_s, fade_s = (
         sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]),
     )
