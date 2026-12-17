@@ -19,7 +19,10 @@ export default async function HomePage({
     name: tMeta('name'),
     jobTitle: tHome('hero.subtitle'),
     url: SITE_URL,
-    sameAs: [],
+    sameAs: [
+      'https://github.com/nipsysdev',
+      'https://www.linkedin.com/in/xaviersaliniere',
+    ],
   };
 
   return (
