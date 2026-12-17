@@ -24,6 +24,10 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 WIDTH, HEIGHT = 1200, 630
+# Aurora framing: enlarge the backdrop beyond the plain cover scale and shift
+# its center right of the card center (text sits on the left).
+ZOOM = 1.25  # multiplier over the cover scale
+CENTER_SHIFT = 120  # px the aurora center moves right of card center
 TEXT_NEUTRAL = (0x13, 0x13, 0x12)
 TEXT_SECONDARY = (0x36, 0x33, 0x2B)
 
@@ -43,12 +47,24 @@ def load_ubuntu_ttf(weight: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 def aurora_backdrop() -> Image.Image:
-    """Cover-crop the site's own pre-rendered aurora frame to 1200x630."""
+    """Zoomed cover-crop of the site's aurora frame, center shifted right.
+
+    The crop window is enlarged by ZOOM over the plain cover scale, then slid
+    CENTER_SHIFT px left of the scaled image's center so the aurora's center
+    lands right of the card center.
+    """
     src = Image.open(os.path.join(REPO, "public", "aurora", "aurora-static.webp")).convert("RGB")
-    scale = max(WIDTH / src.width, HEIGHT / src.height)
+    scale = max(WIDTH / src.width, HEIGHT / src.height) * ZOOM
     scaled = src.resize((round(src.width * scale), round(src.height * scale)), Image.LANCZOS)
-    left = (scaled.width - WIDTH) // 2
+    left = (scaled.width - WIDTH) // 2 - CENTER_SHIFT
     top = (scaled.height - HEIGHT) // 2
+    # Full-coverage guard: the crop window must sit entirely inside the
+    # scaled image, otherwise a flat background edge would show on the card.
+    if left < 0 or top < 0 or left + WIDTH > scaled.width or top + HEIGHT > scaled.height:
+        raise RuntimeError(
+            f"aurora crop window ({left}, {top}, {left + WIDTH}, {top + HEIGHT}) "
+            f"exceeds scaled backdrop {scaled.size}; aurora would not cover the card"
+        )
     return scaled.crop((left, top, left + WIDTH, top + HEIGHT))
 
 
