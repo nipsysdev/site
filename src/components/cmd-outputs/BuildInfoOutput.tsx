@@ -1,9 +1,10 @@
 'use client';
 
-import { Button, Typography } from '@nipsys/lsd';
+import { Typography } from '@nipsys/lsd';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Fragment, type JSX } from 'react';
+import Button from '@/components/Button';
 import { useIpnsCid } from '@/hooks/useIpnsCid';
 
 const IPNS_HASH = process.env.IPNS_HASH;
@@ -12,12 +13,6 @@ const REPO_URL = 'https://github.com/nipsysdev/site';
 interface NamedGateway {
   label: string;
   url: string;
-}
-
-interface PublicGateway {
-  label: string;
-  ipnsUrl: string;
-  cidUrlPattern: (cid: string) => string;
 }
 
 export default function BuildInfoOutput() {
@@ -32,21 +27,12 @@ export default function BuildInfoOutput() {
       url: 'https://xav.gwei.site',
     },
     {
+      label: 'gwei.domains',
+      url: 'https://xav.gwei.domains',
+    },
+    {
       label: 'eth.limo',
       url: 'https://nipsys.eth.limo',
-    },
-  ];
-
-  const publicGateways: PublicGateway[] = [
-    {
-      label: 'dweb.link',
-      ipnsUrl: IPNS_HASH ? `https://${IPNS_HASH}.ipns.dweb.link` : '#',
-      cidUrlPattern: (resolvedCid) => `https://${resolvedCid}.ipfs.dweb.link`,
-    },
-    {
-      label: 'ipfs.io',
-      ipnsUrl: IPNS_HASH ? `https://ipfs.io/ipns/${IPNS_HASH}` : '#',
-      cidUrlPattern: (resolvedCid) => `https://ipfs.io/ipfs/${resolvedCid}`,
     },
   ];
 
@@ -111,34 +97,6 @@ export default function BuildInfoOutput() {
                 {g.url.replace('https://', '')}
               </Link>
             </Button>
-          </Fragment>
-        ))}
-
-        {publicGateways.map((g) => (
-          <Fragment key={g.label}>
-            {cell(g.label)}
-            <div className="flex items-center gap-(--lsd-spacing-small)">
-              {cid && (
-                <Button
-                  variant="link"
-                  className="font-bold p-0! h-fit! text-sm!"
-                  asChild
-                >
-                  <Link href={g.cidUrlPattern(cid)} target="_blank">
-                    IPFS CID
-                  </Link>
-                </Button>
-              )}
-              <Button
-                variant="link"
-                className="font-bold p-0! h-fit! text-sm!"
-                asChild
-              >
-                <Link href={g.ipnsUrl} target="_blank">
-                  IPNS Name
-                </Link>
-              </Button>
-            </div>
           </Fragment>
         ))}
       </div>

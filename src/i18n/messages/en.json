@@ -1,68 +1,55 @@
 {
   "Metadata": {
-    "title": "Xavier Saliniere",
-    "description": "My personal and decentralized website"
+    "title": "Xavier Saliniere — Senior front-end developer, Applied AI",
+    "name": "Xavier Saliniere",
+    "description": "Senior front-end developer who designs AI agents and workflows — TypeScript, Vue, Angular, React, with a deep interest in self-hosting and the decentralized web."
   },
-  "Core": {
-    "menu": "menu",
-    "exit": "exit",
-    "or": "or",
-    "na": "N/A",
-    "back": "back",
-    "backspace": "BACKSPACE",
-    "ctrlc": "CTRL+C"
+  "NotFound": {
+    "heading": "Page not found",
+    "message": "The page you are looking for does not exist.",
+    "backToHome": "Go to the homepage"
   },
   "Pages": {
-    "welcome": "welcome",
-    "whoami": "whoami",
-    "gallery": "gallery",
-    "status": "status",
-    "contact": "contact",
-    "resume": "resume"
-  },
-  "logosDelivery": {
-    "connected": "Connected",
-    "connecting": "Connecting...",
-    "disconnected": "Disconnected"
+    "welcome": "Welcome",
+    "whoami": "About me",
+    "contact": "Contact",
+    "resume": "Resume"
   },
   "Header": {
     "languageSelector": "Language selector",
-    "switchToLightMode": "Switch to light mode",
-    "switchToDarkMode": "Switch to dark mode"
+    "navigation": "Navigation",
+    "menuTrigger": "Toggle menu",
+    "language": "Language",
+    "cta": "Get in touch",
+    "primary": "Primary"
   },
-  "Sidebar": {
-    "p2pMessaging": "Logos Delivery",
-    "aboutSite": "About this site",
-    "checkOutCode": "Check out its code",
-    "andItsUI": "and its UI!"
+  "Loading": {
+    "pleaseWait": "Bienvenue"
+  },
+  "Footer": {
+    "source": "Source code"
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "cypherpunk / builder / digital freedom",
+    "tagline": "front-end developer / ai agents / web3",
     "badges": {
-      "location": "France → Canada → Switzerland",
+      "location": "France → Canada → France",
       "experience": "10+ yrs building for the web",
-      "focus": "Privacy, Decentralization, FLOSS",
-      "goal": "Building alternative infrastructure"
+      "focus": "TypeScript · Vue · Angular · React",
+      "goal": "Self-hosting"
     },
     "bio": {
-      "intro1": "My name is Xavier Saliniere — a cypherpunk at heart, building and experimenting for a freer internet.",
-      "intro2": "I'm driven by a simple question: what if the internet and the code running on it actually worked for its users?",
-      "intro3": "Like Bitcoin and Ethereum, I believe decentralized, privacy-respecting, censorship-resistant systems without intermediaries are key to a better internet.",
-      "para1": "I started coding at 14, hacking together PSP homebrews in my bedroom. What began as teenage curiosity evolved into a decade-long journey through the web development world — from joining a real estate startup at 21, to building enterprise security platforms at Bell Canada's Operations Center.",
-      "para2": "But the real story isn't in the job titles. It's in the late nights experimenting and learning about alternative systems and technologies.",
-      "para3": "Diving into Linux, the FLOSS philosophy, self-hosting various services, and gradually extricating myself from the walled gardens of Big Tech. The more I learned about centralized systems and the organizations behind them, the more I developed a passion for their alternatives.",
-      "para4": "After 4 years in Canada, I'm now heading to Switzerland — bringing my passion for decentralized, permissionless, and privacy-preserving technologies with me.",
-      "current": "Currently: Building software for companies while developing AnyMaps, an open-source and offline-first mapping app that leverages decentralized technologies."
+      "intro1": "Who am I, in a few words? A developer who loves building applications and automated systems that genuinely make life easier for the people using them.",
+      "intro2": "I wrote my first lines of code at fourteen, tinkering with PSP homebrews in my bedroom. From there I've made my way through web development end to end — starting out at a real-estate startup in Levallois-Perret, and later working on enterprise security platforms at Bell Canada's operations centre.",
+      "intro3": "In my free time, time with my wife comes first; experimenting with my agents comes a close second. Whether I'm on Linux or macOS, I'm always writing code. Open source, decentralization, blockchain, smart contracts, self-hosting and AI workflows — those are my playgrounds."
     },
-    "gpgLabel": "GPG Fingerprint",
+    "gpgLabel": "GPG fingerprint",
     "copyToast": "GPG fingerprint copied to clipboard"
   },
   "Contact": {
-    "title": "Get in Touch",
-    "subtitle": "Feel free to reach out for collaboration, questions, or just to say hi!",
-    "socialSection": "Social",
-    "directSection": "Direct Contact",
+    "title": "Get in touch",
+    "socialSection": "Social platforms",
+    "directSection": "Direct contact",
     "links": {
       "github": "GitHub",
       "twitter": "Twitter/X",
@@ -71,7 +58,6 @@
       "telegram": "Telegram",
       "matrix": "Matrix",
       "email": "Email",
-      "pixelfed": "Pixelfed",
       "signal": "Signal"
     },
     "copyToast": "Copied to clipboard",
@@ -80,19 +66,10 @@
   "Terminal": {
     "unknownCmdErr": "command not recognized",
     "noMatch": "no match",
-    "visitor": "visitor",
+    "placeholder": "type help to get started",
     "cmds": {
       "build-info": {
         "description": "Show build timestamp and deployment info"
-      },
-      "cat": {
-        "description": "Print the contents of a file"
-      },
-      "cd": {
-        "description": "Change the working directory"
-      },
-      "clear": {
-        "description": "Clear the terminal screen"
       },
       "contact": {
         "description": "Print contact info"
@@ -100,67 +77,168 @@
       "help": {
         "description": "Print list of commands"
       },
-      "ls": {
-        "description": "List directory contents"
-      },
-      "pwd": {
-        "description": "Print the current working directory"
-      },
       "welcome": {
         "description": "Print welcome message"
       },
       "whoami": {
         "description": "Allow me to introduce myself"
       },
-      "gallery": {
-        "description": "View the last pictures I posted on Pixelfed"
-      },
-      "status": {
-        "description": "Display my self-hosted services status"
-      },
       "resume": {
         "description": "View my resume/CV"
       }
     }
   },
-  "Welcome": {
-    "welcome": "Hi there, I'm <name>Xav</name>! Welcome to my own little corner of cyberspace :)",
-    "siteIntro1": "This site can be browsed by clicking on the links in the side navigation.",
-    "siteIntro2": "Or, for a CLI experience... Get started with <cmd></cmd>."
+  "HomePage": {
+    "hero": {
+      "greeting": "Hello, I'm",
+      "name": "Xavier",
+      "subtitle": "Senior front-end developer who designs AI agents and workflows"
+    },
+    "principles": {
+      "heading": "How I build",
+      "items": [
+        {
+          "title": "AI features ship like everything else.",
+          "description": "AI features get designed, tested and verified like everything else — a label that says 'AI' earns no shortcut from me. Agents live under the same discipline as any code I write."
+        },
+        {
+          "title": "Nothing ships unless I have read it.",
+          "description": "I read every line my agents produce the way I would read a colleague's: with the same exacting eye. Code review is where my years of experience truly serve — the agent proposes, I decide what deserves to exist."
+        },
+        {
+          "title": "Security is part of the design, not a step after it.",
+          "description": "Before I write a feature, I think about how it could be attacked. Security is not a layer bolted on at the end — it is a decision I make at the design stage."
+        },
+        {
+          "title": "Standards first, then the code.",
+          "description": "I lay down clear, shared rules a team can build on without fear. Someone else will read and change my code one day, so it needs to be predictable."
+        },
+        {
+          "title": "Modernize without breaking a thing.",
+          "description": "Migrating a live front-end is swapping the engine while the plane keeps flying. I have done it, and everything kept running."
+        }
+      ]
+    },
+    "workWithMe": {
+      "heading": "Words from colleagues",
+      "linkedinLabel": "LinkedIn profile",
+      "testimonials": {
+        "one": {
+          "quote": "He consistently delivered high-quality solutions while keeping both business goals and user experience in mind.",
+          "author": "Juan Fernando Carrillo",
+          "role": "AI Technical Product Manager, Bell"
+        },
+        "two": {
+          "quote": "Someone the team could always rely on to deliver high-quality results.",
+          "author": "Anne Laurice Peralta",
+          "role": "Software Developer"
+        }
+      }
+    },
+    "techStack": {
+      "heading": "Tech stack",
+      "lede": "The technologies I work with, in my jobs and in my own projects.",
+      "items": {
+        "typescript": {
+          "label": "TypeScript",
+          "what": "A language that adds a type system to JavaScript, so errors are caught before the code runs."
+        },
+        "vue": {
+          "label": "Vue",
+          "what": "A framework for building user interfaces, from small components to large applications."
+        },
+        "angular": {
+          "label": "Angular",
+          "what": "A framework for building large applications, with structure and conventions built in."
+        },
+        "react": {
+          "label": "React",
+          "what": "A library for building user interfaces from reusable pieces."
+        },
+        "nextjs": {
+          "label": "Next.js",
+          "what": "The React framework this site is built with — it handles pages, routing and rendering."
+        },
+        "vite": {
+          "label": "Vite",
+          "what": "A build tool that serves code during development and bundles it for production."
+        },
+        "tailwindcss": {
+          "label": "Tailwind CSS",
+          "what": "A CSS framework where the design is written directly in the HTML with utility classes."
+        },
+        "pinia": {
+          "label": "Pinia",
+          "what": "State management for Vue — a shared place where components read and update the same data."
+        },
+        "cypress": {
+          "label": "Cypress",
+          "what": "A test runner that drives the app in a real browser to verify it works end to end."
+        },
+        "playwright": {
+          "label": "Playwright",
+          "what": "A test runner for end-to-end tests in real browsers, with support for Chromium, Firefox and WebKit."
+        },
+        "vitest": {
+          "label": "Vitest",
+          "what": "A fast unit test runner built for the Vite ecosystem and modern projects."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "A runtime that handles thousands of tasks at the same time, making real-time features possible."
+        },
+        "docker": {
+          "label": "Docker",
+          "what": "A platform that runs applications in isolated containers, so they behave the same from development to production."
+        },
+        "rust": {
+          "label": "Rust",
+          "what": "A programming language that runs as fast as C++ without the crashes and memory leaks."
+        },
+        "tauri": {
+          "label": "Tauri",
+          "what": "A framework for building apps across desktop and mobile that are tiny, light on memory, and start instantly."
+        },
+        "python": {
+          "label": "Python",
+          "what": "A readable programming language at the heart of the AI and automation ecosystems."
+        },
+        "fastapi": {
+          "label": "FastAPI",
+          "what": "A modern Python web framework for building APIs, with automatic interactive documentation."
+        },
+        "mlx": {
+          "label": "MLX",
+          "what": "A framework for running AI on Apple Silicon. No cloud, no API keys, your data never leaves your machine."
+        },
+        "mcp": {
+          "label": "MCP",
+          "what": "An open protocol that connects AI assistants to external tools and data sources."
+        },
+        "ipfs": {
+          "label": "IPFS",
+          "what": "A protocol where files live across a decentralized network instead of a single server — found by what they contain, not where they're stored."
+        }
+      }
+    },
+    "closing": {
+      "line": "I am reachable",
+      "body": "Front-end, AI agents, self-hosting, decentralization — if one of these is your thing too, we'll probably find plenty to talk about.",
+      "cta": "Start the conversation"
+    }
   },
   "BuildInfo": {
-    "buildTimeLabel": "Build Time",
+    "buildTimeLabel": "Build time",
     "commitLabel": "Commit",
     "ipfsCid": "IPFS CID",
-    "ipnsName": "IPNS Name",
+    "ipnsName": "IPNS name",
     "gateways": "Gateways",
     "cidResolving": "Resolving…",
     "cidUnavailable": "CID unavailable",
-    "unknown": "Unknown",
-    "notConfigured": "Not configured"
-  },
-  "Status": {
-    "title": "Status",
-    "subtitle": "Status of the services that I proudly self-host",
-    "connectionStatus": "Connection Status",
-    "loading": "Connecting to Logos Delivery...",
-    "waitingForHeartbeats": "Waiting for heartbeats...",
-    "errorLabel": "Error",
-    "lastChecked": "Seen",
-    "noStatusMessage": "No status message available",
-    "healthcheckPrefix": "Healthchecks are performed by",
-    "healthcheckSuffix": ". Which runs as a systemd service on a VPS.",
-    "dpulseSignsPrefix": "signs, and publishes the results which are then retrieved by this static site via",
-    "logosDeliverySuffix": ", a peer-to-peer & censorship-resistant messaging network.",
-    "status": {
-      "healthy": "Stable",
-      "degraded": "Degraded",
-      "down": "Down"
-    }
+    "unknown": "Unknown"
   },
   "Resume": {
     "title": "Resume",
-    "subtitle": "View and download my resume in PDF format",
     "downloadEN": "Download English PDF",
     "downloadFR": "Download French PDF",
     "viewing": "Currently viewing",
@@ -172,25 +250,5 @@
     "generationSuffix": " to generate my resume files. See the repo ",
     "repoLink": "here",
     "generationEnd": "."
-  },
-  "Gallery": {
-    "title": "Gallery",
-    "subtitle": "Here are the most recent pictures I posted on Pixelfed",
-    "loading": "Connecting to Logos Delivery...",
-    "notFound": "No posts found.",
-    "waitingForFeed": "Waiting for feed entries...",
-    "viewOnPixelfed": "View on Pixelfed",
-    "feedPrefix": "Pixelfed feed is provided by",
-    "feedSuffix": ". Which runs as a systemd service on a VPS.",
-    "dpulseSignsPrefix": "retrieves, signs, and publishes the feed which is then retrieved by this static site via",
-    "logosDeliverySuffix": ", a peer-to-peer & censorship-resistant messaging network.",
-    "previousImage": "Previous image",
-    "nextImage": "Next image"
-  },
-  "Cat": {
-    "loading": "Please wait. Fetching {file} from GitHub."
-  },
-  "Ls": {
-    "loading": "Please wait. Loading the repository..."
   }
 }

@@ -1,10 +1,13 @@
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
+import HtmlShell from '@/app/html-shell';
 import MainWrapper from '@/components/layout/MainWrapper';
 import { routing } from '@/i18n/intl';
 import type { RouteData } from '@/types/routing';
 import { setPageMeta } from '@/utils/metadata-utils';
+
+export { viewport } from '@/app/head-tags';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -27,8 +30,10 @@ export default async function Layout({
   setRequestLocale(locale);
 
   return (
-    <NextIntlClientProvider>
-      <MainWrapper>{children}</MainWrapper>
-    </NextIntlClientProvider>
+    <HtmlShell lang={locale}>
+      <NextIntlClientProvider>
+        <MainWrapper>{children}</MainWrapper>
+      </NextIntlClientProvider>
+    </HtmlShell>
   );
 }

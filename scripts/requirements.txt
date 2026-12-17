@@ -1,0 +1,4 @@
+numpy==2.0.2
+Pillow==11.3.0
+fontTools==4.60.2
+brotli==1.2.1

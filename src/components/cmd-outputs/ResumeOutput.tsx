@@ -1,8 +1,9 @@
 'use client';
 
-import { Badge, Button, Typography } from '@nipsys/lsd';
+import { Badge, Typography } from '@nipsys/lsd';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
+import Button from '@/components/Button';
 
 const RESUME_PATHS = {
   en: '/resume/Xavier-SALINIERE_resume.EN.pdf',
@@ -20,9 +21,6 @@ export default function ResumeOutput() {
     <div className="flex flex-col gap-(--lsd-spacing-large) py-(--lsd-spacing-small)">
       <div className="flex flex-col gap-(--lsd-spacing-smallest)">
         <Typography variant="h2">{t('title')}</Typography>
-        <Typography variant="body2" color="secondary">
-          {t('subtitle')}
-        </Typography>
       </div>
 
       <div className="flex items-center gap-(--lsd-spacing-smaller)">

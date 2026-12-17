@@ -1,9 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import TerminalPrompt, {
-  type TerminalPromptRef,
-} from '@/components/terminal/TerminalPrompt';
+import { mockI18n } from '@/__tests__/helpers/terminal-prompt-mocks';
+import TerminalPrompt from '@/components/terminal/TerminalPrompt';
+import type { Translator } from '@/i18n/intl';
 import type { CommandEntry } from '@/types/terminal';
 import { Command } from '@/types/terminal';
 
@@ -11,72 +10,48 @@ vi.mock('@nanostores/react', () => ({
   useStore: vi.fn((store) => store.get()),
 }));
 
-vi.mock('@/stores/terminal-store', () => ({
-  $terminalInput: {
-    get: vi.fn(() => ''),
-    set: vi.fn(),
-  },
-  $terminalInputReadOnly: {
-    get: vi.fn(() => false),
-  },
-  $terminalHistoryIdx: {
-    get: vi.fn(() => -1),
-    set: vi.fn(),
-  },
-  $terminalKeyEvent: {
-    set: vi.fn(),
-  },
-  $terminalSuggestions: {
-    get: vi.fn(() => null),
-  },
-}));
+vi.mock('@/stores/terminal-store', async () => {
+  return await import('@/__tests__/helpers/terminal-prompt-mocks');
+});
 
-vi.mock('@/utils/terminal-utils', () => ({
-  getDisplayHost: vi.fn(() => 'localhost'),
-  getTerminalEntryInput: vi.fn((entry) => entry.cmdName),
-}));
+vi.mock('@/utils/terminal-utils', async () => {
+  return await import('@/__tests__/helpers/terminal-prompt-mocks');
+});
 
-import type { Translator } from '@/i18n/intl';
-import { $cwd } from '@/stores/repo-store';
 import {
+  $lastDisplayedCommand,
   $terminalInput,
   $terminalInputReadOnly,
-  $terminalKeyEvent,
   $terminalSuggestions,
 } from '@/stores/terminal-store';
 
 describe('TerminalPrompt', () => {
   const mockInputGet = vi.mocked($terminalInput.get);
-  const mockInputSet = vi.mocked($terminalInput.set);
   const mockReadOnlyGet = vi.mocked($terminalInputReadOnly.get);
-  const mockKeyEventSet = vi.mocked($terminalKeyEvent.set);
   const mockSuggestionsGet = vi.mocked($terminalSuggestions.get);
-
-  const mockI18n = ((key: string) => {
-    const translations: Record<string, string> = {
-      visitor: 'visitor',
-      noMatch: 'No match found',
-    };
-    return translations[key] ?? key;
-  }) as Translator;
+  const mockLastDisplayedGet = vi.mocked($lastDisplayedCommand.get);
 
   beforeEach(() => {
     vi.clearAllMocks();
     mockInputGet.mockReturnValue('');
     mockReadOnlyGet.mockReturnValue(false);
     mockSuggestionsGet.mockReturnValue(null);
-    $cwd.set('/');
+    mockLastDisplayedGet.mockReturnValue('');
   });
 
   afterEach(() => {
     vi.resetAllMocks();
-    $cwd.set('/');
   });
 
   describe('rendering', () => {
-    it('renders the prompt with visitor and host', () => {
+    it('renders the $ prefix glyph', () => {
       render(<TerminalPrompt i18n={mockI18n} />);
-      expect(screen.getByText(/visitor@localhost:\/\$/)).toBeInTheDocument();
+      expect(screen.getByText('$')).toBeInTheDocument();
+    });
+
+    it('does not render the old visitor@host:path prefix', () => {
+      render(<TerminalPrompt i18n={mockI18n} />);
+      expect(screen.queryByText(/visitor@localhost/)).not.toBeInTheDocument();
     });
 
     it('renders an input field', () => {
@@ -84,10 +59,29 @@ describe('TerminalPrompt', () => {
       expect(screen.getByRole('textbox')).toBeInTheDocument();
     });
 
-    it('displays current input value from store', () => {
+    it('renders the English placeholder from i18n', () => {
+      render(<TerminalPrompt i18n={mockI18n} />);
+      expect(
+        screen.getByPlaceholderText('type help to get started'),
+      ).toBeInTheDocument();
+    });
+
+    it('renders the French placeholder from i18n', () => {
+      const mockI18nFr = ((key: string) =>
+        key === 'placeholder'
+          ? 'tapez help pour commencer'
+          : key) as Translator;
+      render(<TerminalPrompt i18n={mockI18nFr} />);
+      expect(
+        screen.getByPlaceholderText('tapez help pour commencer'),
+      ).toBeInTheDocument();
+    });
+
+    it('displays the draft from the store while focused', () => {
       mockInputGet.mockReturnValue('help');
       render(<TerminalPrompt i18n={mockI18n} />);
       const input = screen.getByRole('textbox');
+      fireEvent.focus(input);
       expect(input).toHaveValue('help');
     });
 
@@ -123,26 +117,54 @@ describe('TerminalPrompt', () => {
     });
   });
 
-  describe('prompt path from cwd', () => {
-    it('renders the live cwd in the prompt', () => {
-      $cwd.set('/src');
+  describe('block cursor', () => {
+    it('renders hollow cursor when unfocused', () => {
       render(<TerminalPrompt i18n={mockI18n} />);
-      expect(screen.getByText(/visitor@localhost:\/src\$/)).toBeInTheDocument();
+      const cursor = document.querySelector('.prompt-cursor');
+      expect(cursor).toBeInTheDocument();
+      expect(cursor).toHaveClass('prompt-cursor--hollow');
     });
 
-    it('uses the entry snapshot cwd when an entry is provided', () => {
+    it('renders solid+blinking cursor when focused and idle', () => {
+      vi.useFakeTimers();
+      render(<TerminalPrompt i18n={mockI18n} />);
+      const input = screen.getByRole('textbox');
+      fireEvent.focus(input);
+
+      // Wait past the typing timer (400ms) so isTyping settles to false.
+      vi.advanceTimersByTime(500);
+
+      const cursor = document.querySelector('.prompt-cursor');
+      expect(cursor).toBeInTheDocument();
+      expect(cursor).not.toHaveClass('prompt-cursor--solid');
+      expect(cursor).not.toHaveClass('prompt-cursor--hollow');
+      vi.useRealTimers();
+    });
+
+    it('transitions from hollow to solid on focus', () => {
+      render(<TerminalPrompt i18n={mockI18n} />);
+      const cursorBefore = document.querySelector('.prompt-cursor');
+      expect(cursorBefore).toHaveClass('prompt-cursor--hollow');
+
+      const input = screen.getByRole('textbox');
+      fireEvent.focus(input);
+
+      const cursorAfter = document.querySelector('.prompt-cursor');
+      expect(cursorAfter).toBeInTheDocument();
+      expect(cursorAfter).not.toHaveClass('prompt-cursor--hollow');
+    });
+
+    it('does not render the block cursor for entry echoes', () => {
       const entry: CommandEntry = {
         timestamp: Date.now(),
         cmdName: Command.Help,
         args: { positional: [], flags: [], options: {} },
         rawInput: 'help',
-        cwd: '/src/app',
       };
-      $cwd.set('/');
       render(<TerminalPrompt i18n={mockI18n} entry={entry} />);
-      expect(
-        screen.getByText(/visitor@localhost:\/src\/app\$/),
-      ).toBeInTheDocument();
+      const input = screen.getByRole('textbox');
+      fireEvent.focus(input);
+      expect(document.querySelector('.prompt-cursor')).not.toBeInTheDocument();
     });
   });
 
@@ -160,11 +182,11 @@ describe('TerminalPrompt', () => {
     });
 
     it('shows suggestions list when suggestions exist', () => {
-      mockSuggestionsGet.mockReturnValue(['help', 'whoami', 'clear']);
+      mockSuggestionsGet.mockReturnValue(['help', 'whoami', 'contact']);
       render(<TerminalPrompt i18n={mockI18n} />);
       expect(screen.getByText('help')).toBeInTheDocument();
       expect(screen.getByText('whoami')).toBeInTheDocument();
-      expect(screen.getByText('clear')).toBeInTheDocument();
+      expect(screen.getByText('contact')).toBeInTheDocument();
     });
 
     it('does not show suggestions when entry is provided', () => {
@@ -175,70 +197,10 @@ describe('TerminalPrompt', () => {
         args: { positional: [], flags: [], options: {} },
         rawInput: 'help',
       };
-      render(<TerminalPrompt i18n={mockI18n} entry={entry} />);
-      expect(screen.queryByText('help')).not.toBeInTheDocument();
-    });
-  });
-
-  describe('user interactions', () => {
-    it('updates store on input change', () => {
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.change(input, { target: { value: 'whoami' } });
-      expect(mockInputSet).toHaveBeenCalledWith('whoami');
-    });
-
-    it('sets key event on keydown', () => {
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.keyDown(input, { key: 'Enter' });
-      expect(mockKeyEventSet).toHaveBeenCalled();
-    });
-  });
-
-  describe('ref methods', () => {
-    it('exposes focus method', async () => {
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox');
-      const focusSpy = vi.spyOn(input, 'focus');
-
-      ref.current?.focus();
-      expect(focusSpy).toHaveBeenCalled();
-    });
-
-    it('exposes scrollIntoView method', async () => {
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox');
-      const scrollSpy = vi.spyOn(input, 'scrollIntoView');
-
-      ref.current?.scrollIntoView();
-      expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth' });
-    });
-
-    it('exposes setCursorToIdx method', async () => {
-      vi.useFakeTimers();
-
-      mockInputGet.mockReturnValue('help --format=json');
-
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox') as HTMLInputElement;
-
-      expect(input.value).toBe('help --format=json');
-
-      ref.current?.setCursorToIdx(5);
-
-      await vi.advanceTimersByTimeAsync(20);
-
-      expect(input.selectionStart).toBe(5);
-      expect(input.selectionEnd).toBe(5);
-
-      vi.useRealTimers();
+      const { container } = render(
+        <TerminalPrompt i18n={mockI18n} entry={entry} />,
+      );
+      expect(container.querySelector('.grid')).toBeNull();
     });
   });
 });

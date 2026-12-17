@@ -5,7 +5,6 @@ import {
   AvatarFallback,
   AvatarImage,
   Badge,
-  Button,
   Typography,
 } from '@nipsys/lsd';
 import {
@@ -18,6 +17,7 @@ import {
 import { useTranslations } from 'next-intl';
 import gpgFingerprint from '@/assets/gpg-fingerprint.json';
 import profileImage from '@/assets/me.webp';
+import Button from '@/components/Button';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 
 const GPG_FINGERPRINT = gpgFingerprint.fingerprint;
@@ -25,6 +25,17 @@ const GPG_FINGERPRINT = gpgFingerprint.fingerprint;
 export default function WhoamiOutput() {
   const tAbout = useTranslations('AboutMe');
   const { copyWithToast, isCopied } = useCopyToClipboard();
+
+  type BioParagraph = {
+    key: 'bio.intro1' | 'bio.intro2' | 'bio.intro3';
+    variant: 'body1';
+  };
+
+  const bioParagraphs: BioParagraph[] = [
+    { key: 'bio.intro1', variant: 'body1' },
+    { key: 'bio.intro2', variant: 'body1' },
+    { key: 'bio.intro3', variant: 'body1' },
+  ];
 
   const quickInfo = [
     { icon: MapPinIcon, textKey: 'badges.location' },
@@ -38,8 +49,11 @@ export default function WhoamiOutput() {
       className="flex flex-col gap-(--lsd-spacing-large) py-(--lsd-spacing-small)"
       data-prevent-terminal-focus
     >
-      <div className="flex gap-(--lsd-spacing-large) items-center">
-        <Avatar className="size-32!">
+      {/* flex-wrap lets the identity column drop below the avatar when the
+          widest badge's min-content no longer fits beside it (narrow phones),
+          so the badge row keeps the full content width and stays in view. */}
+      <div className="flex flex-wrap gap-(--lsd-spacing-large) items-center">
+        <Avatar className="whoami-avatar">
           <AvatarImage src={profileImage.src} alt="Xav" />
           <AvatarFallback>X</AvatarFallback>
         </Avatar>
@@ -69,27 +83,11 @@ export default function WhoamiOutput() {
       </div>
 
       <div className="flex flex-col gap-(--lsd-spacing-base)">
-        <Typography variant="body1">{tAbout('bio.intro1')}</Typography>
-        <Typography variant="body1">{tAbout('bio.intro2')}</Typography>
-        <Typography variant="body1">{tAbout('bio.intro3')}</Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para1')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para2')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para3')}
-        </Typography>
-
-        <Typography variant="body2" color="secondary">
-          {tAbout('bio.para4')}
-        </Typography>
-
-        <Typography variant="body2">{tAbout('bio.current')}</Typography>
+        {bioParagraphs.map(({ key, variant }) => (
+          <Typography key={key} variant={variant}>
+            {tAbout(key)}
+          </Typography>
+        ))}
       </div>
 
       <div className="flex flex-col gap-(--lsd-spacing-smallest)">

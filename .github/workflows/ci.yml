@@ -27,16 +27,16 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js using mise
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           cache: true
 
       - name: Cache dependencies
         id: cache-deps
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.local/share/pnpm/store
@@ -56,15 +56,15 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js using mise
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           cache: true
 
       - name: Restore dependencies
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.local/share/pnpm/store
@@ -81,15 +81,15 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js using mise
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           cache: true
 
       - name: Restore dependencies
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.local/share/pnpm/store
@@ -99,6 +99,12 @@ jobs:
       - name: Test with coverage
         run: pnpm test:coverage
 
+      - name: Test Python asset scripts
+        run: |
+          python3 -m venv .venv-scripts
+          .venv-scripts/bin/pip install -r scripts/requirements.txt -r scripts/requirements-dev.txt
+          .venv-scripts/bin/python -m pytest scripts/tests
+
   build:
     needs: setup
     runs-on: ubuntu-latest
@@ -106,17 +112,17 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
       - name: Set up Node.js using mise
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v5
         with:
           cache: true
 
       - name: Restore dependencies
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: |
             ~/.local/share/pnpm/store
@@ -124,7 +130,7 @@ jobs:
           key: ${{ runner.os }}-deps-${{ hashFiles('**/pnpm-lock.yaml') }}
 
       - name: Cache Next.js build
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.next/cache
@@ -137,7 +143,7 @@ jobs:
         run: pnpm export
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: success()
         with:
           name: build-output
@@ -151,8 +157,19 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     steps:
+      - name: Set up tools using mise
+        uses: jdx/mise-action@v5
+        with:
+          cache: true
+
+      # Kubo is pinned in mise.toml; the deploy action and the CLI steps below
+      # must all use that same version
+      - name: Read kubo version from mise.toml
+        id: kubo-version
+        run: echo "version=v$(mise current aqua:ipfs/kubo)" >> "$GITHUB_OUTPUT"
+
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-output
           path: ./out
@@ -162,7 +179,7 @@ jobs:
         uses: ipshipyard/ipfs-deploy-action@v3
         with:
           path-to-deploy: ./out
-          kubo-version: v0.43.1
+          kubo-version: ${{ steps.kubo-version.outputs.version }}
           # Keep the CID semantics @v1 applied by default (CIDv1, 1 MiB chunks,
           # no raw leaves) so identical content still maps to the same CID.
           cid-profile: ''
@@ -184,7 +201,7 @@ jobs:
           IPNS_NAME=$(echo "$PUBLISH_RESP" | grep -oE 'Published to [a-zA-Z0-9]+' | awk '{print $3}')
           echo "IPNS Name: $IPNS_NAME"
           echo "IPNS published successfully!"
-          echo "Site available at: https://xav.gwei.site"
+          echo "Site available at: https://xav.dev"
 
       - name: Pin to 4EVERLand
         id: pin-4everland

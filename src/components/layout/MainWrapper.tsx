@@ -1,22 +1,42 @@
 'use client';
 
+import { useStore } from '@nanostores/react';
+import { SidebarProvider } from '@nipsys/lsd';
 import { useEffect } from 'react';
 import { Toaster } from 'sonner';
-import { $isAppMounted } from '@/stores/app-store';
-import Sidenav from './Sidenav';
+import { $isAppMounted, $isAppReady } from '@/stores/app-store';
+import { installScrollMemory } from '@/utils/scroll-memory';
+import AppSidebar from './AppSidebar';
+import AuroraBackground from './AuroraBackground';
+import TopNav from './TopNav';
 
 export default function MainWrapper({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isAppReady = useStore($isAppReady);
+
   useEffect(() => {
     $isAppMounted.set(true);
   }, []);
 
+  useEffect(() => installScrollMemory(), []);
+
   return (
     <>
-      <Sidenav>{children}</Sidenav>
+      <AuroraBackground />
+      <SidebarProvider style={{ display: 'contents' }}>
+        <div
+          className={`relative z-10 flex h-dvh w-screen flex-col transition-opacity duration-700 ${isAppReady ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        >
+          <TopNav />
+          <main className="flex w-full min-h-0 flex-1 flex-col overflow-hidden">
+            {children}
+          </main>
+        </div>
+        <AppSidebar />
+      </SidebarProvider>
       {/* TODO: Fix toaster export in @nipsys/lsd package to avoid doing all of this */}
       <Toaster
         className="lsd:toaster lsd:group"

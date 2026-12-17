@@ -2,22 +2,20 @@ import { atom, effect } from 'nanostores';
 import type { KeyboardEvent, RefObject } from 'react';
 import type { TerminalPromptRef } from '@/components/terminal/TerminalPrompt';
 import { Commands } from '@/constants/commands';
-import { completePath } from '@/lib/repo/complete';
-import { $cwd, $repoTree, changeDirectory } from '@/stores/repo-store';
 import { Key } from '@/types/keyboard';
-import { Command, type CommandEntry } from '@/types/terminal';
+import type { CommandEntry } from '@/types/terminal';
+import { isScrollRestoreActive } from '@/utils/scroll-memory';
 import { getPastInputStr, parseTerminalEntry } from '@/utils/terminal-utils';
 
 export const $terminalInput = atom('');
 export const $terminalInputReadOnly = atom(false);
+export const $lastDisplayedCommand = atom<string>('');
 export const $terminalHistory = atom<CommandEntry[]>([]);
 export const $terminalHistoryIdx = atom(-1);
-export const $terminalHistoryVisibleIdx = atom(0);
 export const $terminalSuggestions = atom<string[] | null>(null);
 export const $terminalKeyEvent = atom<KeyboardEvent | null>(null);
 export const $terminalPromptRef =
   atom<RefObject<TerminalPromptRef | null> | null>(null);
-export const $scrollY = atom(0);
 
 effect($terminalKeyEvent, (event) => {
   const isReadOnly = $terminalInputReadOnly.get();
@@ -59,23 +57,19 @@ export function submitTerminalInput() {
   const terminalPromptRef = $terminalPromptRef.get();
   const parsed = parseTerminalEntry(currentInput);
 
-  if (parsed.cmdName === Command.Clear) {
-    $terminalHistoryVisibleIdx.set(currentHistory.length);
-  } else if (parsed.cmdName === Command.Cd) {
-    const cwdBefore = $cwd.get();
-    const target = parsed.args.positional[0] ?? '';
-    const result = changeDirectory(target);
-    const entry: CommandEntry = { ...parsed, cwd: cwdBefore };
-    if (!result.ok) {
-      entry.error = `cd: ${result.error}`;
-    }
-    $terminalHistory.set([...currentHistory, entry]);
-  } else {
-    $terminalHistory.set([...currentHistory, { ...parsed, cwd: $cwd.get() }]);
-  }
+  $terminalHistory.set([...currentHistory, parsed]);
+  // The idle prompt echoes the executed command; the next focus starts from
+  // an empty draft because the input shows $lastDisplayedCommand when
+  // unfocused and $terminalInput when focused.
+  $lastDisplayedCommand.set(parsed.rawInput);
   $terminalInput.set('');
+  $terminalPromptRef.get()?.current?.blur();
   setTimeout(() => {
-    terminalPromptRef?.current?.scrollIntoView();
+    // A back/forward restore is settling the remembered scroll offset; the
+    // boot sequence must not pull the page back to the prompt.
+    if (!isScrollRestoreActive()) {
+      terminalPromptRef?.current?.scrollIntoView();
+    }
   }, 100);
 }
 
@@ -95,7 +89,9 @@ export function simulateInput(input: string) {
 
     setTimeout(() => {
       addChar(cmd);
-      $terminalPromptRef.get()?.current?.focus();
+      if (i < cmd.length) {
+        $terminalPromptRef.get()?.current?.focus();
+      }
     }, 50);
   };
 
@@ -106,8 +102,6 @@ export function simulateInput(input: string) {
 export function initializeTerminal(command: string) {
   $terminalHistory.set([]);
   $terminalHistoryIdx.set(-1);
-  $terminalHistoryVisibleIdx.set(0);
-  $cwd.set('/');
   simulateInput(command);
 }
 
@@ -140,68 +134,25 @@ export function setNextHistoryEntry() {
   $terminalHistoryIdx.set(idx);
 }
 
-/** Commands whose arguments are filesystem paths (eligible for path completion). */
-const PATH_COMMANDS = new Set<Command>([Command.Cd, Command.Cat, Command.Ls]);
-
+/** Command names are completed only before the first space — nothing else autocompletes. */
 export function autocomplete() {
   const input = $terminalInput.get();
-  const lastSpace = input.lastIndexOf(' ');
 
-  // No space yet → complete command names.
-  if (lastSpace === -1) {
-    const matchedCmds = Commands.map((cmd) => cmd.name).filter((cmd) =>
-      cmd.startsWith(input),
-    );
-    if (matchedCmds.length === 1) {
-      $terminalInput.set(matchedCmds[0]);
-    } else {
-      $terminalSuggestions.set(matchedCmds);
-      $terminalPromptRef.get()?.current?.scrollIntoView();
-    }
-    return;
-  }
-
-  // A space is present → complete the last token as a path, but only for
-  // commands that take path arguments (cd / ls / cat).
-  const cmdToken = input.slice(0, input.indexOf(' '));
-  const command = Object.values(Command).find((value) => value === cmdToken) as
-    | Command
-    | undefined;
-
-  if (!command || !PATH_COMMANDS.has(command)) {
+  if (input.includes(' ')) {
     $terminalSuggestions.set(null);
     return;
   }
 
-  const token = input.slice(lastSpace + 1);
-  if (token.startsWith('-')) {
-    // Flags are not completed.
-    $terminalSuggestions.set(null);
-    return;
-  }
-
-  const { vfs } = $repoTree.get();
-  if (!vfs) {
-    $terminalSuggestions.set(null);
-    return;
-  }
-
-  const result = completePath(
-    vfs,
-    $cwd.get(),
-    token,
-    command === Command.Cd ? 'dir' : 'all',
+  const matchedCmds = Commands.map((cmd) => cmd.name).filter((cmd) =>
+    cmd.startsWith(input),
   );
-
-  if (result.completed !== undefined) {
-    $terminalInput.set(`${input.slice(0, lastSpace + 1)}${result.completed}`);
-    $terminalSuggestions.set(null);
-  } else if (result.suggestions.length > 0) {
-    $terminalSuggestions.set(result.suggestions);
+  if (matchedCmds.length === 1) {
+    $terminalInput.set(matchedCmds[0]);
+    return;
+  }
+  $terminalSuggestions.set(matchedCmds);
+  // Skip while a back/forward scroll restore is settling (see scroll-memory).
+  if (!isScrollRestoreActive()) {
     $terminalPromptRef.get()?.current?.scrollIntoView();
-  } else {
-    // No matching file/folder — surface "no match" (empty array) like the
-    // command-name path does, instead of silently rendering nothing.
-    $terminalSuggestions.set([]);
   }
 }

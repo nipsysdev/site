@@ -1,3 +1,257 @@
-body {
-  visibility: hidden;
+@import "../styles/themes/paper-blue.css";
+@import "../styles/aurora.css";
+
+:root {
+  --lsd-font-mono:
+    var(--font-ubuntu-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", "Courier New", monospace;
+  --lsd-font-sans:
+    var(--font-ubuntu), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  /* Legibility halo for text over the aurora — follows the background token
+     so it stays correct if the theme ever changes. */
+  --text-halo: 0 0 15px var(--lsd-background);
+
+  /* Homepage rhythm. App-level values — the lsd spacing scale tops out below
+     section scale. Defined unlayered so they can be consumed as plain CSS
+     variables from Tailwind arbitrary values, e.g. gap-(--lsd-spacing-section). */
+  --lsd-spacing-section: 6rem; /* between major homepage sections */
+  --lsd-content-width: 700px; /* reading-measure sections on the homepage */
+  --lsd-shell-width: 1200px; /* full-width shell columns: TopNav, terminal content, Footer */
+  --lsd-touch-target-min: 2.75rem; /* minimum touch target on phones, for controls smaller than a button */
+}
+
+html {
+  font-family: var(--lsd-font-mono);
+}
+
+.content {
+  text-shadow: var(--text-halo);
+}
+
+.font-proportional {
+  font-family: var(--lsd-font-sans);
+}
+
+/* Brand-accent text. Unlayered so it overrides LSD's layered color utilities
+   (e.g. Typography's default text-neutral) without resorting to !important. */
+.text-accent {
+  color: var(--lsd-primary);
+}
+
+/* Inline text links. Reserved for AA-safe link TEXT on the paper background —
+   the brand primary (#0077b3, ~4.4:1) fails AA contrast, so links use the
+   darker hover tone. Blue buttons/CTAs keep using --lsd-primary. Unlayered so
+   it overrides LSD layered color utilities. */
+.text-link {
+  color: var(--lsd-primary-hover);
+}
+
+/* Muted text. Unlayered so it overrides LSD layered color utilities — needed
+   because consumer color utilities load before @nipsys/lsd/css. */
+.text-muted {
+  color: var(--lsd-text-muted);
+}
+
+/* Hero display type without the line-height the variant carries. Unlayered so
+   it overrides LSD Typography's layered line-height utility (display4 sets
+   lsd:leading-[3.5rem]); consumer utilities load before @nipsys/lsd/css. */
+.display-leading-none {
+  line-height: 1;
+}
+
+/* Terminal command buttons keep their content width. Unlayered so it beats
+   LSD's layered width utilities (fullWidth buttons emit lsd:w-full; consumer
+   utilities load before @nipsys/lsd/css). */
+.w-fit-content {
+  width: fit-content;
+}
+
+/* Whoami profile avatar at its 8rem display size, beyond the Avatar sizes
+   the component offers (default 2rem, sm 1.5rem, lg 2.5rem). Unlayered so it
+   beats LSD's layered size utility (Avatar emits lsd:size-8; consumer
+   utilities load before @nipsys/lsd/css). */
+.whoami-avatar {
+  width: calc(8 * var(--lsd-spacing-base));
+  height: calc(8 * var(--lsd-spacing-base));
+}
+
+/* Prompt input width. styled-jsx sets `all: unset` + `width: inherit` on this
+   input via an inline <style jsx> (which lands after this stylesheet, so it
+   wins ties), leaving the input at its intrinsic width; the ID is the only
+   specificity that beats it without !important. */
+#prompt {
+  width: 100%;
+}
+
+/*
+ * LSD Card tuning. Unlayered so it beats LSD's @layer utilities.
+ *
+ * Padding — LSD puts padding on the Card sub-sections via generic layered
+ * utilities (lsd:px/py/pb/pt → --lsd-spacing-larger = 1.5rem); the Card itself
+ * has no padding. Overriding the shared class or token would shrink padding
+ * app-wide, so we target the sub-sections by data-slot and halve the value:
+ * --lsd-spacing-small (0.75rem) is exactly half of --lsd-spacing-larger.
+ * Overriding the logical padding-inline/padding-block here also beats the
+ * layered physical pb/pt because unlayered > layered regardless of
+ * logical/physical.
+ *
+ * `:not(.p-0)` on card-content — an unlayered padding rule would otherwise beat
+ * the layered Tailwind `p-0` utility that consumers use for flush layouts (e.g.
+ * an edge-to-edge image), forcing 12px padding. Excluding `.p-0`
+ * lets deliberate zero-padding layouts win again. Applied to card-content only;
+ * header/footer have no p-0 usage, so they stay minimal.
+ *
+ * card-content flex-grow — LSD's Card already declares `lsd:flex lsd:flex-col`
+ * (display:flex + flex-direction:column) in the component, and nothing here
+ * competes with it, so we don't re-declare those. We only grow the content area
+ * so footers pin to the bottom of equal-height cards when consumers stack
+ * Cards in grids with `h-full`.
+ *
+ * card-footer justify-content — LSD already sets `display: flex` (lsd:flex) on
+ * the footer; we only add the horizontal alignment to push footer content (CTAs)
+ * to the right.
+ */
+[data-slot="card-header"],
+[data-slot="card-content"]:not(.p-0),
+[data-slot="card-footer"] {
+  padding-inline: var(--lsd-spacing-small);
+  padding-block: var(--lsd-spacing-small);
+}
+
+[data-slot="card-content"] {
+  flex-grow: 1;
+}
+
+[data-slot="card-footer"] {
+  justify-content: flex-end;
+}
+
+/*
+ * LSD Button tuning, keyed on the site-owned classes the local Button
+ * wrapper stamps (src/components/Button.tsx). LSD offers no stable per-button
+ * hook — no data-slot, and its variants exist only as generated utility
+ * classes, which are build artifacts a library update can rewrite. Unlayered
+ * so the rules beat LSD's @layer utilities without !important.
+ *
+ * button-solid — gives the transparent-background variants (outlined /
+ * outlined-rounded / ghost / ghost-rounded) a solid --lsd-foreground surface
+ * so they read as solid subtles instead of borderless ghosts. LSD's layered
+ * `lsd:bg-transparent` (background-color:#0000) loses to this unlayered rule.
+ * Filled-family and destructive/success variants keep their semantic fills;
+ * link stays transparent as inline text.
+ *
+ * button-borderless — drops the 1px border LSD's base cva emits on every
+ * borderful variant (lsd:border). Buttons carry no border-color utility, so
+ * the border paints currentColor — the primary-content white on filled
+ * variants — as a halo around the fill. The borderless LSD variants (link,
+ * ghost, ghost-rounded) get no such class, so ghost-rounded's hover re-add
+ * of a border (lsd:hover:border) keeps working.
+ *
+ * button-borderless:focus-visible — LSD buttons emit no focus styles and
+ * relied on the UA default outline. Primary ring with an offset, matching
+ * the site's FOCUS_RING convention (TechStackSection, TopNav); :focus-visible
+ * only, so mouse clicks stay ring-free.
+ */
+.button-solid {
+  background-color: var(--lsd-foreground);
+}
+
+.button-borderless {
+  border: none;
+}
+
+.button-borderless:focus-visible {
+  outline: 2px solid var(--lsd-primary);
+  outline-offset: 2px;
+}
+
+@keyframes prompt-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.prompt-cursor {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 20px;
+  background-color: var(--lsd-primary);
+  pointer-events: none;
+  animation: prompt-cursor-blink 530ms step-end infinite;
+  box-sizing: border-box;
+  transition: background-color 150ms ease;
+}
+
+.prompt-cursor--hollow {
+  background-color: transparent;
+  border: 1px solid var(--lsd-primary);
+  animation: none;
+}
+
+.prompt-cursor--solid {
+  animation: none;
+  border: 1px solid var(--lsd-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-cursor {
+    animation: none;
+  }
+}
+
+/* Homepage: fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Never keep content invisible from someone tabbing into it before reveal. */
+.fade-in:not(.is-visible):focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* Links: plain (non-animated) underline on hover and keyboard focus. */
+.link-underline:hover,
+.link-underline:focus-visible {
+  text-decoration: underline;
+}
+
+/* Homepage: tech stack spotlight — crossfade on tech change */
+@keyframes tech-spotlight-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tech-spotlight-content {
+  animation: tech-spotlight-fade 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-in.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tech-spotlight-content {
+    animation: none;
+  }
 }

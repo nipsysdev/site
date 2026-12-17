@@ -1,67 +1,54 @@
 {
   "Metadata": {
-    "title": "Xavier Saliniere",
-    "description": "Mon site personnel et décentralisé"
+    "title": "Xavier Saliniere — Développeur front-end senior, IA appliquée",
+    "name": "Xavier Saliniere",
+    "description": "Développeur front-end senior qui conçoit des agents et automatisations IA — TypeScript, Vue, Angular, React, avec un intérêt prononcé pour l'auto-hébergement et le web décentralisé."
   },
-  "Core": {
-    "menu": "menu",
-    "exit": "quitter",
-    "or": "ou",
-    "na": "N/A",
-    "back": "retour",
-    "backspace": "BACKSPACE",
-    "ctrlc": "CTRL+C"
+  "NotFound": {
+    "heading": "Page introuvable",
+    "message": "La page que vous cherchez n'existe pas.",
+    "backToHome": "Aller à la page d'accueil"
   },
   "Pages": {
-    "welcome": "bienvenue",
-    "whoami": "qui suis-je",
-    "gallery": "galerie",
-    "status": "statut",
-    "contact": "contact",
-    "resume": "cv"
-  },
-  "logosDelivery": {
-    "connected": "Connecté",
-    "connecting": "Connexion...",
-    "disconnected": "Déconnecté"
+    "welcome": "Bienvenue",
+    "whoami": "Qui suis-je",
+    "contact": "Contact",
+    "resume": "Mon CV"
   },
   "Header": {
     "languageSelector": "Sélecteur de langue",
-    "switchToLightMode": "Passer au mode jour",
-    "switchToDarkMode": "Passer au mode nuit"
+    "navigation": "Navigation",
+    "menuTrigger": "Ouvrir le menu",
+    "language": "Langue",
+    "cta": "Me contacter",
+    "primary": "Principale"
   },
-  "Sidebar": {
-    "p2pMessaging": "Logos Delivery",
-    "aboutSite": "À propos de ce site",
-    "checkOutCode": "Voir son code",
-    "andItsUI": "et sa lib UI !"
+  "Loading": {
+    "pleaseWait": "Bienvenue"
+  },
+  "Footer": {
+    "source": "Source"
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "cypherpunk / développeur / liberté numérique",
+    "tagline": "développeur front-end / agents IA / web3",
     "badges": {
-      "location": "France → Canada → Suisse",
+      "location": "France → Canada → France",
       "experience": "10+ ans à construire sur le web",
-      "focus": "Confidentialité, Décentralisation, FLOSS",
-      "goal": "Construire des infrastructures alternatives"
+      "focus": "TypeScript · Vue · Angular · React",
+      "goal": "Self-hosting"
     },
     "bio": {
-      "intro1": "Je m'appelle Xavier Saliniere — cypherpunk dans l'âme, je développe et j'expérimente pour un internet plus libre.",
-      "intro2": "Une simple question me motive : et si l'internet et le code qui y tourne pouvaient réellement être au service de leurs utilisateurs ?",
-      "intro3": "À l'instar de Bitcoin et Ethereum, je crois que des systèmes décentralisés, sans tiers de confiance, respectueux de la vie privée et résistants à la censure sont la clef pour un meilleur internet.",
-      "para1": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Ce qui a commencé comme une curiosité d'adolescent s'est transformé en un voyage d'une décennie à travers le monde du développement web — depuis mes débuts dans une startup immobilière à 21 ans, jusqu'à développer des plateformes de sécurité d'entreprise au Centre des Opérations de Bell Canada.",
-      "para2": "Mais la vraie histoire n'est pas dans les postes que j'ai occupé. Elle est dans les nuits blanches à expérimenter et à découvrir des systèmes et technologies alternatifs.",
-      "para3": "Je me suis plongé dans Linux, la philosophie FLOSS, l'auto-hébergement de divers services, et progressivement je me suis extrait des \"walled gardens\" de la Big Tech. Plus j'apprenais sur les systèmes centralisés et les organisations qui les contrôlent, plus je suis devenu passionné par leurs alternatives.",
-      "para4": "Après 4 ans au Canada, la Suisse est ma prochaine étape — emportant avec moi ma passion pour les technologies décentralisées, \"permissionless\" et respectueuses de la vie privée.",
-      "current": "Actuellement : Je continue de développer des logiciels pour des entreprises, tout en construisant AnyMaps, une application de cartographie open-source et offline-first qui s'appuie sur des technologies décentralisées."
+      "intro1": "Qui suis-je en quelques mots ? Un développeur qui aime construire des applications et des systèmes automatisés qui rendent vraiment service à ceux qui les utilisent.",
+      "intro2": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Depuis, j'ai traversé le développement web de bout en bout — des débuts dans une startup immobilière à Levallois-Perret jusqu'aux plateformes de sécurité d'entreprise du Centre des opérations de Bell Canada.",
+      "intro3": "Sur mon temps libre, j'aime d'abord passer du temps avec ma femme, puis en deuxième position : expérimenter avec mes agents. Que je sois sous Linux ou macOS, j'écris du code en permanence. L'open source, la décentralisation, la blockchain, les contrats intelligents, le self-hosting et les workflows IA sont mes terrains de jeu."
     },
     "gpgLabel": "Empreinte GPG",
     "copyToast": "Empreinte GPG copiée dans le presse-papier"
   },
   "Contact": {
     "title": "Me contacter",
-    "subtitle": "N'hésitez pas à me contacter pour collaborer, poser des questions, ou juste pour dire salut !",
-    "socialSection": "Réseaux sociaux",
+    "socialSection": "Plateformes sociales",
     "directSection": "Contact direct",
     "links": {
       "github": "GitHub",
@@ -71,7 +58,6 @@
       "telegram": "Telegram",
       "matrix": "Matrix",
       "email": "Courriel",
-      "pixelfed": "Pixelfed",
       "signal": "Signal"
     },
     "copyToast": "Copié dans le presse-papier",
@@ -80,19 +66,10 @@
   "Terminal": {
     "unknownCmdErr": "commande non reconnue",
     "noMatch": "aucune correspondance",
-    "visitor": "visiteur",
+    "placeholder": "tapez help pour commencer",
     "cmds": {
       "build-info": {
         "description": "Afficher la date du build et les informations de déploiement"
-      },
-      "cat": {
-        "description": "Afficher le contenu d'un fichier"
-      },
-      "cd": {
-        "description": "Changer le répertoire de travail"
-      },
-      "clear": {
-        "description": "Effacer l'écran du terminal"
       },
       "contact": {
         "description": "Afficher les informations de contact"
@@ -100,33 +77,155 @@
       "help": {
         "description": "Afficher la liste des commandes"
       },
-      "ls": {
-        "description": "Lister le contenu du répertoire"
-      },
-      "pwd": {
-        "description": "Afficher le répertoire de travail actuel"
-      },
       "welcome": {
         "description": "Afficher le message de bienvenue"
       },
       "whoami": {
         "description": "Permettez-moi de me présenter"
       },
-      "gallery": {
-        "description": "Voir les dernières photos que j'ai publiées sur Pixelfed"
-      },
-      "status": {
-        "description": "Afficher l'état de mes services auto-hébergés"
-      },
       "resume": {
         "description": "Voir mon CV"
       }
     }
   },
-  "Welcome": {
-    "welcome": "Bien le bonjour, je suis <name>Xav</name>! Bienvenue dans mon petit chez moi en plein cyberspace :)",
-    "siteIntro1": "Ce site peut être parcouru en cliquant sur les liens dans la navigation latérale.",
-    "siteIntro2": "Ou, pour une expérience CLI... Vous pouvez commencer avec <cmd></cmd>."
+  "HomePage": {
+    "hero": {
+      "greeting": "Bonjour, je suis",
+      "name": "Xavier",
+      "subtitle": "Un développeur front-end senior qui conçoit des agents et automatisations IA"
+    },
+    "principles": {
+      "heading": "Comment je développe",
+      "items": [
+        {
+          "title": "Une fonctionnalité IA se livre comme les autres.",
+          "description": "Conçue, testée, vérifiée — pas de raccourci parce qu'il y a « IA » sur l'étiquette. Je mets la même discipline partout, agents compris."
+        },
+        {
+          "title": "Rien ne passe sans que je l’aie lu.",
+          "description": "Je lis chaque ligne produite par mes agents comme je lirais celle d’un collègue : avec le même regard exigeant. La relecture de code, c’est là que mes années d’expérience servent vraiment — l’agent propose, je décide de ce qui mérite d’exister."
+        },
+        {
+          "title": "La sécurité se conçoit avec la fonctionnalité, pas après.",
+          "description": "Avant d'écrire une fonctionnalité, je me demande comment on pourrait l'attaquer. La sécurité n'est pas une couche qu'on ajoute à la fin : c'est une décision de conception."
+        },
+        {
+          "title": "J'écris les standards avant d'écrire le code.",
+          "description": "Des règles claires et partagées, sur lesquelles une équipe peut construire sans peur. Le code que j'écris sera lu et modifié par d'autres : il doit être prévisible."
+        },
+        {
+          "title": "Moderniser sans rien casser.",
+          "description": "Migrer un front-end en production, c'est changer le moteur en plein vol. Je l'ai fait, et tout a continué à tourner."
+        }
+      ]
+    },
+    "workWithMe": {
+      "heading": "Retours de collègues",
+      "linkedinLabel": "Profil LinkedIn",
+      "testimonials": {
+        "one": {
+          "quote": "Il a constamment livré des solutions de grande qualité, tout en gardant en tête les objectifs métier et l'expérience utilisateur.",
+          "author": "Juan Fernando Carrillo",
+          "role": "AI Technical Product Manager, Bell"
+        },
+        "two": {
+          "quote": "Quelqu'un sur qui l'équipe a toujours pu compter pour livrer des résultats de grande qualité.",
+          "author": "Anne Laurice Peralta",
+          "role": "Software Developer"
+        }
+      }
+    },
+    "techStack": {
+      "heading": "Stack technique",
+      "lede": "Les technologies avec lesquelles je travaille, en mission comme dans mes projets personnels.",
+      "items": {
+        "typescript": {
+          "label": "TypeScript",
+          "what": "Un langage qui ajoute un système de types à JavaScript, pour repérer les erreurs avant que le code ne s'exécute."
+        },
+        "vue": {
+          "label": "Vue",
+          "what": "Un framework pour construire des interfaces utilisateur, des petits composants aux grandes applications."
+        },
+        "angular": {
+          "label": "Angular",
+          "what": "Un framework pour construire de grandes applications, avec la structure et les conventions intégrées."
+        },
+        "react": {
+          "label": "React",
+          "what": "Une bibliothèque pour construire des interfaces utilisateur à partir de pièces réutilisables."
+        },
+        "nextjs": {
+          "label": "Next.js",
+          "what": "Le framework React avec lequel ce site est construit — il gère les pages, le routage et le rendu."
+        },
+        "vite": {
+          "label": "Vite",
+          "what": "Un outil de build qui sert le code pendant le développement et produit le bundle de production."
+        },
+        "tailwindcss": {
+          "label": "Tailwind CSS",
+          "what": "Un framework CSS où le design s'écrit directement dans le HTML, avec des classes utilitaires."
+        },
+        "pinia": {
+          "label": "Pinia",
+          "what": "La gestion d'état pour Vue — un espace partagé où les composants lisent et mettent à jour les mêmes données."
+        },
+        "cypress": {
+          "label": "Cypress",
+          "what": "Un outil de test qui pilote l'application dans un vrai navigateur et vérifie qu'elle fonctionne de bout en bout."
+        },
+        "playwright": {
+          "label": "Playwright",
+          "what": "Un outil de test pour les tests end-to-end dans de vrais navigateurs, avec prise en charge de Chromium, Firefox et WebKit."
+        },
+        "vitest": {
+          "label": "Vitest",
+          "what": "Un outil de test unitaire rapide, conçu pour l'écosystème Vite et les projets modernes."
+        },
+        "node": {
+          "label": "Node.js",
+          "what": "Un runtime qui gère des milliers de tâches en même temps et rend possibles les fonctionnalités en temps réel."
+        },
+        "docker": {
+          "label": "Docker",
+          "what": "Une plateforme qui isole les applications dans des conteneurs, pour un comportement identique du développement à la production."
+        },
+        "rust": {
+          "label": "Rust",
+          "what": "Un langage de programmation aussi rapide que le C++, sans plantages ni fuites de mémoire."
+        },
+        "tauri": {
+          "label": "Tauri",
+          "what": "Un framework pour construire des applications de bureau et mobiles minuscules, économes en mémoire et instantanées au démarrage."
+        },
+        "python": {
+          "label": "Python",
+          "what": "Un langage de programmation lisible, au cœur de l'écosystème de l'IA et de l'automatisation."
+        },
+        "fastapi": {
+          "label": "FastAPI",
+          "what": "Un framework web Python moderne pour construire des APIs, avec une documentation interactive générée automatiquement."
+        },
+        "mlx": {
+          "label": "MLX",
+          "what": "Un framework pour faire tourner l'IA sur Apple Silicon. Pas de cloud, pas de clé d'API, vos données ne quittent jamais votre machine."
+        },
+        "mcp": {
+          "label": "MCP",
+          "what": "Un protocole ouvert qui connecte les assistants IA à des outils et des sources de données externes."
+        },
+        "ipfs": {
+          "label": "IPFS",
+          "what": "Un protocole où les fichiers sont répartis sur un réseau décentralisé plutôt que stockés sur un seul serveur — on les retrouve par leur contenu, pas par leur emplacement."
+        }
+      }
+    },
+    "closing": {
+      "line": "Je suis joignable",
+      "body": "Front-end, agents IA, self-hosting ou décentralisation — si l'un de ces sujets vous parle, on a probablement des choses à se dire.",
+      "cta": "Lancez la conversation"
+    }
   },
   "BuildInfo": {
     "buildTimeLabel": "Date du build",
@@ -136,31 +235,10 @@
     "gateways": "Passerelles",
     "cidResolving": "Résolution…",
     "cidUnavailable": "CID indisponible",
-    "unknown": "Inconnu",
-    "notConfigured": "Non configuré"
-  },
-  "Status": {
-    "title": "Statut",
-    "subtitle": "État des services que je suis fier d'auto-héberger",
-    "connectionStatus": "État de la connexion",
-    "loading": "Connexion à Logos Delivery...",
-    "waitingForHeartbeats": "En attente de heartbeats...",
-    "errorLabel": "Erreur",
-    "lastChecked": "Vu",
-    "noStatusMessage": "Aucun message de statut disponible",
-    "healthcheckPrefix": "Les vérifications de l'état des services sont effectuées par",
-    "healthcheckSuffix": ". Qui tourne en tant que service systemd sur un VPS.",
-    "dpulseSignsPrefix": "signe et publie les résultats qui sont ensuite récupérés par ce site statique via",
-    "logosDeliverySuffix": ", un réseau de messagerie pair-à-pair et résistant à la censure.",
-    "status": {
-      "healthy": "Stable",
-      "degraded": "Dégradé",
-      "down": "H.S."
-    }
+    "unknown": "Inconnu"
   },
   "Resume": {
-    "title": "CV",
-    "subtitle": "Afficher et télécharger mon CV en format PDF",
+    "title": "Mon CV",
     "downloadEN": "Télécharger le PDF en anglais",
     "downloadFR": "Télécharger le PDF en français",
     "viewing": "Version",
@@ -172,25 +250,5 @@
     "generationSuffix": " pour générer mon CV. Voir le repo ",
     "repoLink": "ici",
     "generationEnd": "."
-  },
-  "Gallery": {
-    "title": "Galerie",
-    "subtitle": "Voici les dernières photos que j'ai publiées sur Pixelfed",
-    "loading": "Connexion à Logos Delivery...",
-    "notFound": "Aucune publication trouvé.",
-    "waitingForFeed": "En attente du flux de publication...",
-    "viewOnPixelfed": "Voir sur Pixelfed",
-    "feedPrefix": "Le flux Pixelfed est fourni par",
-    "feedSuffix": ". Qui tourne en tant que service systemd sur un VPS.",
-    "dpulseSignsPrefix": "récupère, signe et publie le flux qui est ensuite récupéré par ce site statique via",
-    "logosDeliverySuffix": ", un réseau de messagerie pair-à-pair et résistant à la censure.",
-    "previousImage": "Image précédente",
-    "nextImage": "Image suivante"
-  },
-  "Cat": {
-    "loading": "Veuillez patienter. Récupération de {file} depuis GitHub."
-  },
-  "Ls": {
-    "loading": "Veuillez patienter. Chargement du dépôt..."
   }
 }
