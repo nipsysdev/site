@@ -96,6 +96,12 @@
   display: block;
 }
 
+/* The fallback frame is fully static: the mouse-drift translate must never
+   reach it — only the playing video follows the cursor. */
+.aurora-root.is-video-unavailable .aurora-drift-wrap {
+  transform: none;
+}
+
 /* ===== Loading state: centered heavy pulse over a frozen blob =====
    The aurora IS the loading screen. While loading, the feTurbulence blob
    sits dead-center and pulses hard (the original loading pulse: opacity +

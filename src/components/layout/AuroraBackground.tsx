@@ -9,13 +9,13 @@ import { $isAppReady } from '@/stores/app-store';
 type AuroraPhase = 'loading' | 'transitioning' | 'ready';
 
 /* Mouse-influence roam for the orb (ready state only). Influence, not
-   pursuit: the orb seeks a point 40% of the way from the viewport center
+   pursuit: the orb seeks a point 20% of the way from the viewport center
    toward the cursor, clamped so the glow center stays inside the viewport,
    then eased frame by frame with lerp so it settles instead of snapping.
    Both values are damped on purpose: a low seek share and a low easing
    keep the response slow and soft instead of twitchy. */
-const DRIFT_FACTOR = 0.4; // share of the cursor's offset from the viewport center the orb seeks
-const DRIFT_EASING = 0.025; // lerp approach per frame; lower = softer settle over the longer travel
+const DRIFT_FACTOR = 0.2; // share of the cursor's offset from the viewport center the orb seeks
+const DRIFT_EASING = 0.012; // lerp approach per frame; lower = softer settle over the longer travel
 const VIEWPORT_MARGIN_RATIO = 0.1; // glow center kept this far inside each viewport edge
 const SCROLL_RESUME_DELAY_MS = 200; // idle time after the last scroll event before the aurora unfreezes
 const REDUCED_MOTION_SEEK_S = 6; // static frame the video parks on for reduced-motion users (mid-loop)

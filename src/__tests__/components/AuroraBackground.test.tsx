@@ -127,7 +127,10 @@ describe('AuroraBackground orb roam', () => {
     const travel = Math.hypot(drift.x, drift.y);
 
     expect(travel).toBeGreaterThan(
-      Math.min(window.innerWidth, window.innerHeight) * 0.25,
+      Math.min(window.innerWidth, window.innerHeight) * 0.08,
+    );
+    expect(travel).toBeLessThan(
+      Math.min(window.innerWidth, window.innerHeight) * 0.2,
     );
     expect(anchor.x + drift.x).not.toBeCloseTo(window.innerWidth, 0);
     expect(anchor.y + drift.y).not.toBeCloseTo(window.innerHeight, 0);
