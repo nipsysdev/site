@@ -1,7 +1,9 @@
 """Generate public/og-image.png (1200x630).
 
 Backdrop: static frame of the site aurora (public/aurora/aurora-static.webp,
-the same asset the homepage renders) cover-cropped to 1200x630.
+the same asset the homepage renders) zoomed cover-cropped to 1200x630, with
+the glow's bright core right-anchored near the card's right edge and the text
+sitting on the soft left tail of the glow.
 Text: real Ubuntu (public/fonts/*.woff2, the files next/font/local loads in
 src/app/fonts.ts), converted to TTF via fontTools (brotli for WOFF2 decode).
 
@@ -24,10 +26,15 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 WIDTH, HEIGHT = 1200, 630
-# Aurora framing: enlarge the backdrop beyond the plain cover scale and shift
-# its center right of the card center (text sits on the left).
-ZOOM = 1.25  # multiplier over the cover scale
-CENTER_SHIFT = 120  # px the aurora center moves right of card center
+# Aurora framing: enlarge the backdrop well beyond the plain cover scale and
+# right-anchor the glow's bright core near the right edge (85-90% of card
+# width), bleeding off the top and right edges; the text sits on the soft
+# left tail of the glow, which still washes over the whole text region.
+# Note: in the source frame the bright core sits at ~68% of image width
+# (~340 source px right of the image center), so CENTER_SHIFT moves the
+# IMAGE center, not the core; the value below places the CORE at ~87.5%.
+ZOOM = 1.8  # multiplier over the cover scale
+CENTER_SHIFT = 68  # px the aurora image center moves right of card center
 TEXT_NEUTRAL = (0x13, 0x13, 0x12)
 TEXT_SECONDARY = (0x36, 0x33, 0x2B)
 
@@ -47,11 +54,12 @@ def load_ubuntu_ttf(weight: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 def aurora_backdrop() -> Image.Image:
-    """Zoomed cover-crop of the site's aurora frame, center shifted right.
+    """Zoomed cover-crop of the site's aurora frame, core right-anchored.
 
     The crop window is enlarged by ZOOM over the plain cover scale, then slid
-    CENTER_SHIFT px left of the scaled image's center so the aurora's center
-    lands right of the card center.
+    CENTER_SHIFT px left of the scaled image's center so the glow's bright
+    core lands near the right edge of the card (85-90% of card width), while
+    the soft left tail of the glow still covers the text region on the left.
     """
     src = Image.open(os.path.join(REPO, "public", "aurora", "aurora-static.webp")).convert("RGB")
     scale = max(WIDTH / src.width, HEIGHT / src.height) * ZOOM
