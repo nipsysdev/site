@@ -7,11 +7,12 @@ sitting on the soft left tail of the glow.
 Text: real Ubuntu (public/fonts/*.woff2, the files next/font/local loads in
 src/app/fonts.ts), converted to TTF via fontTools (brotli for WOFF2 decode).
 
-Palette, from src/styles/themes/paper-blue.css:
-  --lsd-background    #f6f2ea  (aurora base)
-  --aurora-glow       #0077b3  (lsd-primary)
-  --lsd-text-neutral  #131312
-  --lsd-text-secondary #36332b
+Palette, from src/constants/theme-tokens.json (mirrors the CSS custom
+properties in src/styles/themes/paper-blue.css):
+  background        #f6f2ea  (--lsd-background, aurora base)
+  primary           #0077b3  (--lsd-primary, --aurora-glow)
+  text-neutral      #131312  (--lsd-text-neutral)
+  text-secondary    #36332b  (--lsd-text-secondary)
 
 Usage:
   python3 scripts/make-og-image.py            generate public/og-image.png
@@ -20,6 +21,7 @@ Requires: Pillow + fontTools + brotli (see scripts/requirements.txt).
 """
 
 import io
+import json
 import os
 import sys
 
@@ -27,6 +29,9 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+with open(os.path.join(REPO, "src", "constants", "theme-tokens.json")) as tokens_file:
+    THEME_TOKENS = json.load(tokens_file)
 
 WIDTH, HEIGHT = 1200, 630
 # Aurora framing: enlarge the backdrop well beyond the plain cover scale and
@@ -38,8 +43,14 @@ WIDTH, HEIGHT = 1200, 630
 # IMAGE center, not the core; the value below places the CORE at ~87.5%.
 ZOOM = 1.8  # multiplier over the cover scale
 CENTER_SHIFT = 68  # px the aurora image center moves right of card center
-TEXT_NEUTRAL = (0x13, 0x13, 0x12)
-TEXT_SECONDARY = (0x36, 0x33, 0x2B)
+
+
+def hex_to_rgb(value: str) -> tuple[int, ...]:
+    return tuple(int(value[i : i + 2], 16) for i in (1, 3, 5))
+
+
+TEXT_NEUTRAL = hex_to_rgb(THEME_TOKENS["text-neutral"])
+TEXT_SECONDARY = hex_to_rgb(THEME_TOKENS["text-secondary"])
 
 
 def load_ubuntu_ttf(weight: str, size: int) -> ImageFont.FreeTypeFont:

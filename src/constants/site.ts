@@ -1,5 +1,7 @@
 export const SITE_URL = 'https://xav.dev';
 
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/xaviersaliniere';
+
 export const OG_IMAGE_PATH = '/og-image.png';
 
 // x-default targets French even though routing.defaultLocale is English:

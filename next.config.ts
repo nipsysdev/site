@@ -28,9 +28,9 @@ const nextConfig: NextConfig = {
   env: {
     BUILD_TIMESTAMP: new Date().toISOString(),
     BUILD_COMMIT: getGitCommit(),
-    IPNS_HASH:
-      process.env.IPNS_HASH ||
-      'k2k4r8ng8uzrtqb5ham8kao889m8qezu96z4w3lpinyqghum43veb6n3',
+    // Undefined when CI did not inject the name: BuildInfoOutput hides the
+    // IPNS row instead of advertising a stale deployment.
+    IPNS_HASH: process.env.IPNS_HASH,
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {

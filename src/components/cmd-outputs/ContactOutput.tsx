@@ -14,6 +14,7 @@ import {
 } from '@phosphor-icons/react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { LINKEDIN_URL } from '@/constants/site';
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard';
 
 const ENCODED_EMAIL = 'Ym9uam91ckB4YXYuZGV2';
@@ -39,7 +40,7 @@ export default function ContactOutput() {
     {
       icon: LinkedinLogoIcon,
       labelKey: 'linkedin',
-      href: 'https://linkedin.com/in/xaviersaliniere',
+      href: LINKEDIN_URL,
       displayText: 'xaviersaliniere',
     },
     {

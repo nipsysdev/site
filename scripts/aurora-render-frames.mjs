@@ -45,9 +45,9 @@ try {
   ({ chromium } = createRequire(import.meta.url)('playwright-core'));
 } catch {
   console.error(
-    'playwright-core is not resolvable from this repo.\n'
-      + 'Install it in the repo (e.g. `pnpm add -D playwright-core`), then make a\n'
-      + 'chromium build available (`npx playwright install chromium`).',
+    'playwright-core is not resolvable from this repo.\n' +
+      'Install it in the repo (e.g. `pnpm add -D playwright-core`), then make a\n' +
+      'chromium build available (`npx playwright install chromium`).',
   );
   process.exit(1);
 }
@@ -58,6 +58,9 @@ const start = Number(process.argv[4] || 0);
 const end = Number(process.argv[5] || FPS * 12); // default: 12 s of timeline
 
 const auroraCss = readFileSync(`${REPO}/src/styles/aurora.css`, 'utf8');
+const themeTokens = JSON.parse(
+  readFileSync(`${REPO}/src/constants/theme-tokens.json`, 'utf8'),
+);
 
 // The video timeline owns the pieces that no longer run live on the ready
 // state: aurora-pulse is not in aurora.css (the video carries it), and the
@@ -77,7 +80,8 @@ const TIMELINE_OVERRIDES = `
 `;
 
 // The pre-rendered ready state: the component's exact markup with the morph
-// <animate> children present, theme values from paper-blue.css.
+// <animate> children present, theme values from theme-tokens.json (the
+// tokens behind paper-blue.css).
 const HARNESS = `<!doctype html><html><head><style>
   html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
   body { width: 1920px; height: 1080px; }
@@ -88,7 +92,7 @@ const HARNESS = `<!doctype html><html><head><style>
   /* The harness root IS the oversized canvas, so no -25% inset here. */
   .aurora-canvas-wrap { inset: 0; }
 </style></head><body>
-<div class="aurora-root is-ready" style="--light-x:70%;--light-y:55%;--aurora-glow:#0077b3;--glow-alpha:0.6">
+<div class="aurora-root is-ready" style="--light-x:70%;--light-y:55%;--aurora-glow:${themeTokens.primary};--glow-alpha:0.6">
   <div class="aurora-drift-wrap">
     <div class="aurora-canvas-wrap">
       <svg role="presentation" viewBox="0 0 1600 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">

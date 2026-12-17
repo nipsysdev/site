@@ -2,7 +2,10 @@
 
 These scripts regenerate the pre-rendered aurora assets shipped in the repo.
 Nothing here runs during the site build; run them only when the aurora design
-changes, then commit the regenerated assets.
+changes, then commit the regenerated assets. The theme colors they bake in
+come from `src/constants/theme-tokens.json` (the same tokens the site's theme
+constants read), so a theme change reaches regenerated assets through that
+file.
 
 ## Dependencies
 
