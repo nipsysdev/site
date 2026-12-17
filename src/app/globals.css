@@ -173,6 +173,34 @@ html {
   background-color: var(--lsd-foreground);
 }
 
+/*
+ * LSD Button: drop the 1px border the base cva emits on every variant
+ * (`lsd:border`, see @nipsys/lsd button/types.js). Buttons carry no
+ * border-color utility, so the border paints currentColor — the
+ * primary-content white on filled variants — as a halo around the fill.
+ *
+ * Targeting: `lsd:cursor-pointer` + `lsd:border` is the Button base signature;
+ * the only other LSD component emitting both is the Badge, excluded via its
+ * `data-slot="badge"` marker (Buttons carry NO data-slot). Unlayered so it
+ * beats LSD's @layer utilities, including the ghost-rounded `lsd:hover:border`
+ * re-add on hover. Link/ghost variants already emit `lsd:border-0`, so the
+ * rule is a no-op for them.
+ */
+.lsd\:cursor-pointer.lsd\:border:not([data-slot="badge"]) {
+  border: none;
+}
+
+/*
+ * Keyboard focus affordance for LSD Buttons: they emit no focus styles and
+ * relied on the UA default outline. Primary ring with an offset, matching the
+ * site's FOCUS_RING convention (TechStackSection, TopNav); :focus-visible only,
+ * so mouse clicks stay ring-free.
+ */
+.lsd\:cursor-pointer.lsd\:border:not([data-slot="badge"]):focus-visible {
+  outline: 2px solid var(--lsd-primary);
+  outline-offset: 2px;
+}
+
 @keyframes prompt-cursor-blink {
   0%,
   49% {
