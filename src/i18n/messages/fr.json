@@ -41,12 +41,7 @@
     "bio": {
       "intro1": "Qui suis-je en quelques mots ? Un développeur qui aime construire des applications et des systèmes automatisés qui rendent vraiment service à ceux qui les utilisent.",
       "intro2": "J'ai commencé à coder à 14 ans, en bricolant des homebrews PSP dans ma chambre. Depuis, j'ai traversé le développement web de bout en bout — des débuts dans une startup immobilière à Levallois-Perret jusqu'aux plateformes de sécurité d'entreprise du Centre des opérations de Bell Canada.",
-      "intro3": "Sur mon temps libre, j'aime d'abord passer du temps avec ma femme, puis en deuxième position : expérimenter avec mes agents. Que je sois sous Linux ou macOS, j'écris du code en permanence. L'open source, la décentralisation, la blockchain, les contrats intelligents, le self-hosting et les workflows IA sont mes terrains de jeu.",
-      "para1": "",
-      "para2": "",
-      "para3": "",
-      "para4": "",
-      "current": ""
+      "intro3": "Sur mon temps libre, j'aime d'abord passer du temps avec ma femme, puis en deuxième position : expérimenter avec mes agents. Que je sois sous Linux ou macOS, j'écris du code en permanence. L'open source, la décentralisation, la blockchain, les contrats intelligents, le self-hosting et les workflows IA sont mes terrains de jeu."
     },
     "gpgLabel": "Empreinte GPG",
     "copyToast": "Empreinte GPG copiée dans le presse-papier"

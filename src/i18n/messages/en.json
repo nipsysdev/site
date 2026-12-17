@@ -41,12 +41,7 @@
     "bio": {
       "intro1": "Who am I, in a few words? A developer who loves building applications and automated systems that genuinely make life easier for the people using them.",
       "intro2": "I wrote my first lines of code at fourteen, tinkering with PSP homebrews in my bedroom. From there I've made my way through web development end to end — starting out at a real-estate startup in Levallois-Perret, and later working on enterprise security platforms at Bell Canada's operations centre.",
-      "intro3": "In my free time, time with my wife comes first; experimenting with my agents comes a close second. Whether I'm on Linux or macOS, I'm always writing code. Open source, decentralization, blockchain, smart contracts, self-hosting and AI workflows — those are my playgrounds.",
-      "para1": "",
-      "para2": "",
-      "para3": "",
-      "para4": "",
-      "current": ""
+      "intro3": "In my free time, time with my wife comes first; experimenting with my agents comes a close second. Whether I'm on Linux or macOS, I'm always writing code. Open source, decentralization, blockchain, smart contracts, self-hosting and AI workflows — those are my playgrounds."
     },
     "gpgLabel": "GPG fingerprint",
     "copyToast": "GPG fingerprint copied to clipboard"
