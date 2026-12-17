@@ -99,6 +99,12 @@ jobs:
       - name: Test with coverage
         run: pnpm test:coverage
 
+      - name: Test Python asset scripts
+        run: |
+          python3 -m venv .venv-scripts
+          .venv-scripts/bin/pip install -r scripts/requirements.txt -r scripts/requirements-dev.txt
+          .venv-scripts/bin/python -m pytest scripts/tests
+
   build:
     needs: setup
     runs-on: ubuntu-latest

@@ -56,6 +56,7 @@ AGENTS.md
 
 # Python virtualenv for the asset scripts (scripts/requirements.txt)
 /.venv-scripts
+.pytest_cache/
 
 # Resume (copied from submodule at build time)
 /public/resume

@@ -16,6 +16,17 @@ Python packages (versions are pinned in `scripts/requirements.txt`):
 Node: `playwright-core` resolvable from the repo root plus a chromium build
 (`npx playwright install chromium`), and `ffmpeg` on PATH for the final encode.
 
+## Tests
+
+The scripts carry a pytest suite in `scripts/tests/`. Run it with the repo
+virtualenv (dependencies from `requirements.txt` + `requirements-dev.txt`):
+
+    python3 -m venv .venv-scripts
+    .venv-scripts/bin/pip install -r scripts/requirements.txt -r scripts/requirements-dev.txt
+    .venv-scripts/bin/python -m pytest scripts/tests
+
+CI runs the same three lines in the `test` job of `.github/workflows/ci.yml`.
+
 ## Hero video: `public/aurora/aurora-ready.webm`
 
 1. Render the timeline frames (playwright-core, chromium):

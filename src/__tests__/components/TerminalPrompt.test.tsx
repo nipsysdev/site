@@ -1,9 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import TerminalPrompt, {
-  type TerminalPromptRef,
-} from '@/components/terminal/TerminalPrompt';
+import { mockI18n } from '@/__tests__/helpers/terminal-prompt-mocks';
+import TerminalPrompt from '@/components/terminal/TerminalPrompt';
+import type { Translator } from '@/i18n/intl';
 import type { CommandEntry } from '@/types/terminal';
 import { Command } from '@/types/terminal';
 
@@ -11,59 +10,26 @@ vi.mock('@nanostores/react', () => ({
   useStore: vi.fn((store) => store.get()),
 }));
 
-vi.mock('@/stores/terminal-store', () => ({
-  $terminalInput: {
-    get: vi.fn(() => ''),
-    set: vi.fn(),
-  },
-  $terminalInputReadOnly: {
-    get: vi.fn(() => false),
-  },
-  $lastDisplayedCommand: {
-    get: vi.fn(() => ''),
-    set: vi.fn(),
-  },
-  $terminalHistoryIdx: {
-    get: vi.fn(() => -1),
-    set: vi.fn(),
-  },
-  $terminalKeyEvent: {
-    set: vi.fn(),
-  },
-  $terminalSuggestions: {
-    get: vi.fn(() => null),
-  },
-}));
+vi.mock('@/stores/terminal-store', async () => {
+  return await import('@/__tests__/helpers/terminal-prompt-mocks');
+});
 
-vi.mock('@/utils/terminal-utils', () => ({
-  getTerminalEntryInput: vi.fn((entry) => entry.cmdName),
-}));
+vi.mock('@/utils/terminal-utils', async () => {
+  return await import('@/__tests__/helpers/terminal-prompt-mocks');
+});
 
-import type { Translator } from '@/i18n/intl';
 import {
   $lastDisplayedCommand,
   $terminalInput,
   $terminalInputReadOnly,
-  $terminalKeyEvent,
   $terminalSuggestions,
 } from '@/stores/terminal-store';
 
 describe('TerminalPrompt', () => {
   const mockInputGet = vi.mocked($terminalInput.get);
-  const mockInputSet = vi.mocked($terminalInput.set);
   const mockReadOnlyGet = vi.mocked($terminalInputReadOnly.get);
-  const mockKeyEventSet = vi.mocked($terminalKeyEvent.set);
   const mockSuggestionsGet = vi.mocked($terminalSuggestions.get);
   const mockLastDisplayedGet = vi.mocked($lastDisplayedCommand.get);
-  const mockLastDisplayedSet = vi.mocked($lastDisplayedCommand.set);
-
-  const mockI18n = ((key: string) => {
-    const translations: Record<string, string> = {
-      noMatch: 'No match found',
-      placeholder: 'type help to get started',
-    };
-    return translations[key] ?? key;
-  }) as Translator;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -235,230 +201,6 @@ describe('TerminalPrompt', () => {
         <TerminalPrompt i18n={mockI18n} entry={entry} />,
       );
       expect(container.querySelector('.grid')).toBeNull();
-    });
-  });
-
-  describe('user interactions', () => {
-    it('updates store on input change', () => {
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.change(input, { target: { value: 'whoami' } });
-      expect(mockInputSet).toHaveBeenCalledWith('whoami');
-    });
-
-    it('sets key event on keydown', () => {
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.keyDown(input, { key: 'Enter' });
-      expect(mockKeyEventSet).toHaveBeenCalled();
-    });
-  });
-
-  describe('idle echo vs draft display (focus-driven)', () => {
-    it('shows the last executed command when unfocused', () => {
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      render(<TerminalPrompt i18n={mockI18n} />);
-      expect(screen.getByRole('textbox')).toHaveValue('whoami');
-    });
-
-    it('shows an empty draft when focused with nothing typed', () => {
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.focus(input);
-      expect(input).toHaveValue('');
-    });
-
-    it('switches back to the echo when focus leaves', () => {
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.focus(input);
-      expect(input).toHaveValue('');
-      fireEvent.blur(input);
-      expect(input).toHaveValue('whoami');
-    });
-
-    it('does not write any store on focus or blur', () => {
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.focus(input);
-      fireEvent.blur(input);
-      expect(mockInputSet).not.toHaveBeenCalled();
-      expect(mockLastDisplayedSet).not.toHaveBeenCalled();
-    });
-
-    it('shows the echo from the store for entry-less idle state with no history', () => {
-      mockLastDisplayedGet.mockReturnValue('');
-      render(<TerminalPrompt i18n={mockI18n} />);
-      expect(screen.getByRole('textbox')).toHaveValue('');
-    });
-  });
-
-  describe('caret position (measured from a mirror span)', () => {
-    // Renders the mirror span with a measured text width and reports input
-    // clientWidth through an immediately-firing ResizeObserver so overflow
-    // behavior is testable in jsdom.
-    class ImmediateResizeObserver {
-      callback: ResizeObserverCallback;
-      observe = (el: Element) => {
-        this.callback([], this as unknown as ResizeObserver);
-        void el;
-      };
-      disconnect = vi.fn();
-      unobserve = vi.fn();
-      constructor(callback: ResizeObserverCallback) {
-        this.callback = callback;
-      }
-    }
-
-    const mockMirrorWidth = (width: number) => {
-      const mirror = document.querySelector('.invisible');
-      expect(mirror).not.toBeNull();
-      vi.spyOn(mirror as Element, 'getBoundingClientRect').mockReturnValue({
-        width,
-        height: 0,
-        top: 0,
-        left: 0,
-        bottom: 0,
-        right: 0,
-        x: 0,
-        y: 0,
-        toJSON: () => ({}),
-      } as DOMRect);
-    };
-
-    afterEach(() => {
-      vi.unstubAllGlobals();
-    });
-
-    it('places the caret at the measured text width', () => {
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      const { rerender } = render(<TerminalPrompt i18n={mockI18n} />);
-      mockMirrorWidth(128);
-      // Changing the displayed value re-runs the measuring effect.
-      mockLastDisplayedGet.mockReturnValue('whoami ');
-      rerender(<TerminalPrompt i18n={mockI18n} />);
-      expect(document.querySelector('.prompt-cursor')).toHaveStyle({
-        left: '128px',
-      });
-    });
-
-    it('hides the caret when the measured position overflows the input width', () => {
-      vi.stubGlobal('ResizeObserver', ImmediateResizeObserver);
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      const { rerender } = render(<TerminalPrompt i18n={mockI18n} />);
-      mockMirrorWidth(400);
-      mockLastDisplayedGet.mockReturnValue('whoami ');
-      rerender(<TerminalPrompt i18n={mockI18n} />);
-      // clientWidth is 0 in jsdom, so the caret at 400px overflows and is
-      // hidden while unfocused.
-      expect(document.querySelector('.prompt-cursor')).not.toBeInTheDocument();
-    });
-
-    it('keeps the caret visible when focused even if it overflows', () => {
-      vi.stubGlobal('ResizeObserver', ImmediateResizeObserver);
-      mockLastDisplayedGet.mockReturnValue('whoami');
-      const { container, rerender } = render(
-        <TerminalPrompt i18n={mockI18n} />,
-      );
-      mockMirrorWidth(400);
-      mockLastDisplayedGet.mockReturnValue('whoami ');
-      rerender(<TerminalPrompt i18n={mockI18n} />);
-      const input = screen.getByRole('textbox');
-      fireEvent.focus(input);
-      const cursor = container.querySelector('.prompt-cursor');
-      expect(cursor).toBeInTheDocument();
-      expect(cursor).toHaveStyle({ left: '400px' });
-    });
-
-    it('renders the mirror span with the same text as the input', () => {
-      mockLastDisplayedGet.mockReturnValue('welcome');
-      render(<TerminalPrompt i18n={mockI18n} />);
-      const mirror = document.querySelector('.invisible');
-      expect(mirror).toHaveTextContent('welcome');
-    });
-  });
-
-  describe('ref methods', () => {
-    it('exposes focus method', async () => {
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox');
-      const focusSpy = vi.spyOn(input, 'focus');
-
-      ref.current?.focus();
-      expect(focusSpy).toHaveBeenCalled();
-    });
-
-    it('exposes blur method', async () => {
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox');
-      const blurSpy = vi.spyOn(input, 'blur');
-
-      ref.current?.blur();
-      expect(blurSpy).toHaveBeenCalled();
-    });
-
-    it('exposes scrollIntoView method — scrolls only when offscreen', async () => {
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox');
-      const scrollSpy = vi.spyOn(input, 'scrollIntoView');
-
-      vi.spyOn(input, 'getBoundingClientRect').mockReturnValue({
-        top: 0,
-        bottom: 40,
-        left: 0,
-        right: 300,
-        width: 300,
-        height: 40,
-        x: 0,
-        y: 0,
-        toJSON: () => ({}),
-      } as DOMRect);
-      ref.current?.scrollIntoView();
-      expect(scrollSpy).not.toHaveBeenCalled();
-
-      vi.mocked(input.getBoundingClientRect).mockReturnValue({
-        top: window.innerHeight + 10,
-        bottom: window.innerHeight + 50,
-        left: 0,
-        right: 300,
-        width: 300,
-        height: 40,
-        x: 0,
-        y: window.innerHeight + 10,
-        toJSON: () => ({}),
-      } as DOMRect);
-      ref.current?.scrollIntoView();
-      expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth' });
-    });
-
-    it('exposes setCursorToIdx method', async () => {
-      vi.useFakeTimers();
-
-      mockLastDisplayedGet.mockReturnValue('help --format=json');
-
-      const ref = createRef<TerminalPromptRef>();
-      render(<TerminalPrompt i18n={mockI18n} ref={ref} />);
-
-      const input = screen.getByRole('textbox') as HTMLInputElement;
-
-      expect(input.value).toBe('help --format=json');
-
-      ref.current?.setCursorToIdx(5);
-
-      await vi.advanceTimersByTimeAsync(20);
-
-      expect(input.selectionStart).toBe(5);
-      expect(input.selectionEnd).toBe(5);
-
-      vi.useRealTimers();
     });
   });
 });
