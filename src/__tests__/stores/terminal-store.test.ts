@@ -151,12 +151,13 @@ describe('terminal-store', () => {
       expect(history[0].cmdName).toBe(Command.Help);
     });
 
-    it('preserves input value after submission (single-prompt model)', () => {
+    it('clears the draft and echoes the command after submission', () => {
       $terminalInput.set('help');
 
       submitTerminalInput();
 
-      expect($terminalInput.get()).toBe('help ');
+      expect($terminalInput.get()).toBe('');
+      expect($lastDisplayedCommand.get()).toBe('help');
     });
 
     it('blurs the prompt ref after submission', () => {
@@ -181,7 +182,7 @@ describe('terminal-store', () => {
       submitTerminalInput();
 
       expect(blur).toHaveBeenCalled();
-      expect($terminalInput.get()).toBe('help ');
+      expect($terminalInput.get()).toBe('');
     });
 
     it('sets $lastDisplayedCommand to the submitted value before blur', () => {
@@ -190,8 +191,8 @@ describe('terminal-store', () => {
 
       submitTerminalInput();
 
-      expect($lastDisplayedCommand.get()).toBe('whoami ');
-      expect($terminalInput.get()).toBe('whoami ');
+      expect($lastDisplayedCommand.get()).toBe('whoami');
+      expect($terminalInput.get()).toBe('');
     });
 
     it('adds entry to existing history', () => {
@@ -227,22 +228,22 @@ describe('terminal-store', () => {
       expect($lastDisplayedCommand.get()).toBe('');
     });
 
-    it('appends a trailing space to the displayed value after submit', () => {
+    it('echoes the submitted command without a trailing space', () => {
       $terminalInput.set('welcome');
 
       submitTerminalInput();
 
-      expect($terminalInput.get()).toBe('welcome ');
-      expect($lastDisplayedCommand.get()).toBe('welcome ');
+      expect($terminalInput.get()).toBe('');
+      expect($lastDisplayedCommand.get()).toBe('welcome');
     });
 
-    it('does not add an extra trailing space if one is already present', () => {
+    it('trims surrounding whitespace from the echoed command', () => {
       $terminalInput.set('help -l ');
 
       submitTerminalInput();
 
-      expect($terminalInput.get()).toBe('help -l ');
-      expect($lastDisplayedCommand.get()).toBe('help -l ');
+      expect($terminalInput.get()).toBe('');
+      expect($lastDisplayedCommand.get()).toBe('help -l');
     });
 
     it('records the original rawInput without trailing space in history', () => {
@@ -588,9 +589,11 @@ describe('simulateInput function', () => {
     expect($terminalInput.get()).toBe('help');
 
     await vi.advanceTimersByTimeAsync(50);
-    // Single-prompt model: input value is preserved after submit (shows the
-    // command just executed); the prompt is blurred instead of cleared.
-    expect($terminalInput.get()).toBe('help ');
+    // Single-prompt model: the draft is cleared after submit and the command
+    // just executed lives in $lastDisplayedCommand; the prompt is blurred so
+    // the idle echo shows it.
+    expect($terminalInput.get()).toBe('');
+    expect($lastDisplayedCommand.get()).toBe('help');
     expect($terminalInputReadOnly.get()).toBe(false);
 
     const history = $terminalHistory.get();

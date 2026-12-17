@@ -32,16 +32,7 @@ export interface CommandOutputProps {
 
 export type CommandOutput = ComponentType<CommandOutputProps>;
 
-export interface CommandArgument {
-  name: string;
-  options?: string[];
-}
-
 export interface CommandInfo {
   name: Command;
   output?: CommandOutput;
-  arguments?: CommandArgument[];
-  options?: string[];
-  /** Positional argument hint shown after the command name, e.g. "[path]" or "<file>". */
-  usage?: string;
 }

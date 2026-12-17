@@ -21,6 +21,9 @@ import type { CommandEntry } from '@/types/terminal';
 import { isScrollRestoreActive } from '@/utils/scroll-memory';
 import { getTerminalEntryInput } from '@/utils/terminal-utils';
 
+/** The block cursor is 9px wide (see .prompt-cursor in globals.css). */
+const CURSOR_WIDTH_PX = 9;
+
 export interface TerminalPromptRef {
   focus: () => void;
   blur: () => void;
@@ -36,25 +39,39 @@ interface Props {
 const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
   ({ i18n, entry }, ref) => {
     const input = useStore($terminalInput);
+    const lastDisplayed = useStore($lastDisplayedCommand);
     const suggestions = useStore($terminalSuggestions);
     const isReadOnly = useStore($terminalInputReadOnly);
 
     const inputRef = useRef<HTMLInputElement>(null);
+    const mirrorRef = useRef<HTMLSpanElement>(null);
     const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
       undefined,
     );
     const [isFocused, setIsFocused] = useState(false);
     const [isTyping, setIsTyping] = useState(false);
     const [scrollLeft, setScrollLeft] = useState(0);
+    const [caretLeft, setCaretLeft] = useState(0);
     const [inputWidth, setInputWidth] = useState(Infinity);
 
-    const value = entry ? getTerminalEntryInput(entry) : input;
+    // While the input holds focus it shows the draft being typed; while idle
+    // it shows the last executed command as the prompt's echo.
+    const value = entry
+      ? getTerminalEntryInput(entry)
+      : isFocused
+        ? input
+        : lastDisplayed;
 
+    // Measure the caret offset from a mirror span that renders the same text
+    // with the same inherited font, instead of estimating it from font metrics.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: the effect re-measures whenever the rendered text (value) changes
     useLayoutEffect(() => {
-      if (inputRef.current) {
-        setScrollLeft(inputRef.current.scrollLeft);
-      }
-    }, []);
+      const mirror = mirrorRef.current;
+      if (!mirror) return;
+      setCaretLeft(mirror.getBoundingClientRect().width);
+      const inputEl = inputRef.current;
+      if (inputEl) setScrollLeft(inputEl.scrollLeft);
+    }, [value]);
 
     useEffect(() => {
       const el = inputRef.current;
@@ -117,9 +134,8 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
       typingTimer.current = setTimeout(() => setIsTyping(false), 400);
     };
 
-    const FONT_SIZE_PX = 20;
-    const caretRightEdge = value.length * 0.5 * FONT_SIZE_PX - scrollLeft + 9;
-    const caretOverflows = caretRightEdge > inputWidth;
+    const caretOverflows =
+      caretLeft - scrollLeft + CURSOR_WIDTH_PX > inputWidth;
 
     const showCursor = !entry && (isFocused || !caretOverflows);
 
@@ -144,18 +160,16 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
               onKeyDown={(e) => $terminalKeyEvent.set(e)}
               onScroll={(e) => setScrollLeft(e.currentTarget.scrollLeft)}
               onBeforeInput={() => $terminalHistoryIdx.set(-1)}
-              onFocus={() => {
-                setIsFocused(true);
-                if (!$terminalInputReadOnly.get()) {
-                  $lastDisplayedCommand.set($terminalInput.get());
-                  $terminalInput.set('');
-                }
-              }}
-              onBlur={() => {
-                setIsFocused(false);
-                $terminalInput.set($lastDisplayedCommand.get());
-              }}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => setIsFocused(false)}
             />
+            <span
+              ref={mirrorRef}
+              aria-hidden="true"
+              className="invisible pointer-events-none absolute top-0 left-0 whitespace-pre"
+            >
+              {value}
+            </span>
             {showCursor && (
               <span
                 aria-hidden="true"
@@ -167,7 +181,7 @@ const TerminalPrompt = forwardRef<TerminalPromptRef, Props>(
                       : 'prompt-cursor'
                 }
                 style={{
-                  left: `calc(${value.length} * 0.5em - ${scrollLeft}px)`,
+                  left: `${caretLeft - scrollLeft}px`,
                 }}
               />
             )}

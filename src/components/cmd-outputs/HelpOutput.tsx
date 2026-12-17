@@ -17,16 +17,6 @@ export default function HelpOutput() {
             - {t(`cmds.${cmd.name}.description`)}
           </Typography>
           <CmdLink cmdInfo={cmd} />
-
-          {(cmd.arguments ?? []).map((arg) => (
-            <div key={arg.name} className="mt-3 flex flex-col leading-5">
-              <Typography variant="subtitle3">
-                - {t(`cmds.${cmd.name}.argsDesc.${arg.name}`)}
-              </Typography>
-
-              <CmdLink cmdInfo={cmd} arg={arg} />
-            </div>
-          ))}
         </div>
       ))}
     </div>

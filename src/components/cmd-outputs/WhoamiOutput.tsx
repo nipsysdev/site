@@ -27,33 +27,15 @@ export default function WhoamiOutput() {
   const { copyWithToast, isCopied } = useCopyToClipboard();
 
   type BioParagraph = {
-    key:
-      | 'bio.intro1'
-      | 'bio.intro2'
-      | 'bio.intro3'
-      | 'bio.para1'
-      | 'bio.para2'
-      | 'bio.para3'
-      | 'bio.para4'
-      | 'bio.current';
-    variant: 'body1' | 'body2';
-    color?: 'secondary';
+    key: 'bio.intro1' | 'bio.intro2' | 'bio.intro3';
+    variant: 'body1';
   };
 
-  const bioSlots: BioParagraph[] = [
+  const bioParagraphs: BioParagraph[] = [
     { key: 'bio.intro1', variant: 'body1' },
     { key: 'bio.intro2', variant: 'body1' },
     { key: 'bio.intro3', variant: 'body1' },
-    { key: 'bio.para1', variant: 'body2', color: 'secondary' },
-    { key: 'bio.para2', variant: 'body2', color: 'secondary' },
-    { key: 'bio.para3', variant: 'body2', color: 'secondary' },
-    { key: 'bio.para4', variant: 'body2', color: 'secondary' },
-    { key: 'bio.current', variant: 'body2' },
   ];
-
-  const bioParagraphs = bioSlots.filter(
-    ({ key }) => tAbout(key).trim().length > 0,
-  );
 
   const quickInfo = [
     { icon: MapPinIcon, textKey: 'badges.location' },
@@ -101,8 +83,8 @@ export default function WhoamiOutput() {
       </div>
 
       <div className="flex flex-col gap-(--lsd-spacing-base)">
-        {bioParagraphs.map(({ key, variant, color }) => (
-          <Typography key={key} variant={variant} color={color}>
+        {bioParagraphs.map(({ key, variant }) => (
+          <Typography key={key} variant={variant}>
             {tAbout(key)}
           </Typography>
         ))}

@@ -58,14 +58,11 @@ export function submitTerminalInput() {
   const parsed = parseTerminalEntry(currentInput);
 
   $terminalHistory.set([...currentHistory, parsed]);
-  // Ensure the displayed command has a trailing space so the unfocused cursor
-  // sits one character to the right of the last letter ($ welcome █ not $ welcome█)
-  let displayedValue = $terminalInput.get();
-  if (displayedValue && !displayedValue.endsWith(' ')) {
-    displayedValue = `${displayedValue} `;
-    $terminalInput.set(displayedValue);
-  }
-  $lastDisplayedCommand.set(displayedValue);
+  // The idle prompt echoes the executed command; the next focus starts from
+  // an empty draft because the input shows $lastDisplayedCommand when
+  // unfocused and $terminalInput when focused.
+  $lastDisplayedCommand.set(parsed.rawInput);
+  $terminalInput.set('');
   $terminalPromptRef.get()?.current?.blur();
   setTimeout(() => {
     // A back/forward restore is settling the remembered scroll offset; the
