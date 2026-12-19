@@ -151,7 +151,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: build
+    needs: [build, test, lint]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     if: github.ref == 'refs/heads/main'
