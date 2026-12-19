@@ -199,6 +199,40 @@ jobs:
           kubo-api-auth: ${{ secrets.KUBO_API_AUTH }}
           github-token: ${{ github.token }}
 
+      - name: Verify the 'site' key against the baked IPNS name
+        env:
+          KUBO_API_URL: ${{ secrets.KUBO_API_URL }}
+          KUBO_API_AUTH: ${{ secrets.KUBO_API_AUTH }}
+        run: |
+          # The key ID is the IPNS name the publish below would use
+          SITE_KEY_NAME=$(ipfs --api "${KUBO_API_URL}" --api-auth "${KUBO_API_AUTH}" key list -l | awk '$2 == "site" {print $1}')
+
+          if [ -z "$SITE_KEY_NAME" ]; then
+            echo "::error::No 'site' key found on the kubo node; the build publishes under an IPNS name baked from the 'site' key"
+            exit 1
+          fi
+
+          BAKED_IPNS_NAME=$(grep -rhoE 'k[0-9a-z]{55}' out --include='*.js' | sort -u)
+
+          if [ -z "$BAKED_IPNS_NAME" ]; then
+            echo "::error::No IPNS name baked into the build output; expected a k[0-9a-z]{55} token in out/*.js"
+            exit 1
+          fi
+
+          BAKED_IPNS_NAME_COUNT=$(printf '%s\n' "$BAKED_IPNS_NAME" | wc -l)
+
+          if [ "$BAKED_IPNS_NAME_COUNT" -ne 1 ]; then
+            echo "::error::Expected exactly one IPNS name baked into the build output, found ${BAKED_IPNS_NAME_COUNT}: $(printf '%s ' $BAKED_IPNS_NAME)"
+            exit 1
+          fi
+
+          if [ "$SITE_KEY_NAME" != "$BAKED_IPNS_NAME" ]; then
+            echo "::error::The 'site' key on the kubo node resolves to the IPNS name $SITE_KEY_NAME but the build was baked with $BAKED_IPNS_NAME; check the 'site' key on the node and the IPNS_NAME used for the build"
+            exit 1
+          fi
+
+          echo "Baked IPNS name matches the 'site' key: $SITE_KEY_NAME"
+
       - name: Publish to IPNS
         env:
           KUBO_API_URL: ${{ secrets.KUBO_API_URL }}
@@ -211,6 +245,12 @@ jobs:
 
           IPNS_NAME=$(echo "$PUBLISH_RESP" | grep -oE 'Published to [a-zA-Z0-9]+' | awk '{print $3}')
           echo "IPNS Name: $IPNS_NAME"
+
+          if [ -z "$IPNS_NAME" ]; then
+            echo "::error::Could not read the published IPNS name from the kubo response"
+            exit 1
+          fi
+
           echo "IPNS published successfully!"
           echo "Site available at: https://xav.dev"
 

@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Fragment, type JSX } from 'react';
 import Button from '@/components/Button';
-import { useIpnsCid } from '@/hooks/useIpnsCid';
+import { useServedIpfsCid } from '@/hooks/useServedIpfsCid';
 
-const IPNS_HASH = process.env.IPNS_HASH;
+const IPNS_NAME = process.env.IPNS_NAME;
 const REPO_URL = 'https://github.com/nipsysdev/site';
 
 interface NamedGateway {
@@ -19,7 +19,7 @@ export default function BuildInfoOutput() {
   const t = useTranslations('BuildInfo');
   const buildTimestamp = process.env.BUILD_TIMESTAMP;
   const buildCommit = process.env.BUILD_COMMIT;
-  const { cid, isLoading } = useIpnsCid(IPNS_HASH);
+  const { cid, isResolving } = useServedIpfsCid();
 
   const namedGateways: NamedGateway[] = [
     {
@@ -50,7 +50,7 @@ export default function BuildInfoOutput() {
       className="flex flex-col gap-(--lsd-spacing-small) py-(--lsd-spacing-small)"
       data-prevent-terminal-focus
     >
-      <div className="grid grid-cols-2 gap-y-(--lsd-spacing-small) w-fit">
+      <div className="grid grid-cols-2 gap-(--lsd-spacing-small) w-fit">
         {cell(
           t('buildTimeLabel'),
           buildTimestamp
@@ -76,11 +76,11 @@ export default function BuildInfoOutput() {
         <div className="col-span-2">
           {cell(
             t('ipfsCid'),
-            isLoading ? t('cidResolving') : cid ? cid : t('cidUnavailable'),
+            isResolving ? t('cidResolving') : (cid ?? t('cidUnavailable')),
           )}
         </div>
-        {IPNS_HASH && (
-          <div className="col-span-2">{cell(t('ipnsName'), IPNS_HASH)}</div>
+        {IPNS_NAME && (
+          <div className="col-span-2">{cell(t('ipnsName'), IPNS_NAME)}</div>
         )}
 
         <div className="col-span-2">{cell(t('gateways'))}</div>
