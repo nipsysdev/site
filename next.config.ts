@@ -16,6 +16,7 @@ function getGitCommit(): string {
 
 // IPNS key the deployment is published under; stable across deploys, the
 // name itself never rotates.
+// The IPNS_NAME override is for local/special builds only; CI validates the baked default against the publish key.
 const ipnsName = process.env.IPNS_NAME ?? 'k2k4r8ng8uzrtqb5ham8kao889m8qezu96z4w3lpinyqghum43veb6n3';
 
 const nextConfig: NextConfig = {

@@ -4,8 +4,8 @@ import { extractIpfsCidFromHeaders } from '@/utils/ipfs-cid';
 const SITE_CID = 'bafybeid7e3sa5rlqe3npfrieyhauvrq3dojwid6d4c362ffkgkszxeru5i';
 const SYNTHETIC_IPNS_NAME =
   'ksyntheticipnsname00000000000000000000000000000000000000';
-const IPNS_GATEWAY_ROOT =
-  'k2k4r8ng8uzrtqb5ham8kao889m8qezu96z4w3lpinyqghum43veb6n3';
+const IPNS_NAME_IN_ROOTS_HEADER =
+  'ksyntheticrootsname0000000000000000000000000000000000000';
 
 const headers = (values: Record<string, string>) => ({
   get: (name: string) => values[name.toLowerCase()] ?? null,
@@ -43,11 +43,11 @@ describe('extractIpfsCidFromHeaders', () => {
     expect(cid).toBe(SITE_CID);
   });
 
-  it('reads the base36 root an /ipns/ gateway serves', () => {
+  it('reads the base36 name an /ipns/ gateway serves in its roots header', () => {
     const cid = extractIpfsCidFromHeaders(
-      headers({ 'x-ipfs-roots': IPNS_GATEWAY_ROOT }),
+      headers({ 'x-ipfs-roots': IPNS_NAME_IN_ROOTS_HEADER }),
     );
-    expect(cid).toBe(IPNS_GATEWAY_ROOT);
+    expect(cid).toBe(IPNS_NAME_IN_ROOTS_HEADER);
   });
 
   it('reads the CID from a quoted etag header', () => {
