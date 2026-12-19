@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { extractIpfsCidFromHeaders } from '@/hooks/useServedIpfsCid';
+import { extractIpfsCidFromHeaders } from '@/utils/ipfs-cid';
 
 const SITE_CID = 'bafybeid7e3sa5rlqe3npfrieyhauvrq3dojwid6d4c362ffkgkszxeru5i';
-const SITE_IPNS_NAME =
+const SYNTHETIC_IPNS_NAME =
+  'ksyntheticipnsname00000000000000000000000000000000000000';
+const IPNS_GATEWAY_ROOT =
   'k2k4r8ng8uzrtqb5ham8kao889m8qezu96z4w3lpinyqghum43veb6n3';
 
 const headers = (values: Record<string, string>) => ({
@@ -20,7 +22,7 @@ describe('extractIpfsCidFromHeaders', () => {
   it('ignores an /ipns/ path header and falls back to roots', () => {
     const cid = extractIpfsCidFromHeaders(
       headers({
-        'x-ipfs-path': `/ipns/${SITE_IPNS_NAME}/`,
+        'x-ipfs-path': `/ipns/${SYNTHETIC_IPNS_NAME}/`,
         'x-ipfs-roots': SITE_CID,
       }),
     );
@@ -39,6 +41,13 @@ describe('extractIpfsCidFromHeaders', () => {
       headers({ 'x-ipfs-roots': `${SITE_CID},bafybeiabc` }),
     );
     expect(cid).toBe(SITE_CID);
+  });
+
+  it('reads the base36 root an /ipns/ gateway serves', () => {
+    const cid = extractIpfsCidFromHeaders(
+      headers({ 'x-ipfs-roots': IPNS_GATEWAY_ROOT }),
+    );
+    expect(cid).toBe(IPNS_GATEWAY_ROOT);
   });
 
   it('reads the CID from a quoted etag header', () => {
@@ -73,8 +82,24 @@ describe('extractIpfsCidFromHeaders', () => {
     expect(extractIpfsCidFromHeaders(headers({}))).toBeNull();
   });
 
-  it('returns null when the etag is not a CID', () => {
-    const cid = extractIpfsCidFromHeaders(headers({ etag: '"abc/def"' }));
-    expect(cid).toBeNull();
+  it('rejects path headers whose segment is not a CID', () => {
+    expect(
+      extractIpfsCidFromHeaders(headers({ 'x-ipfs-path': '/ipfs/about/' })),
+    ).toBeNull();
+  });
+
+  it('rejects roots headers whose value is not a CID', () => {
+    expect(
+      extractIpfsCidFromHeaders(headers({ 'x-ipfs-roots': 'assets' })),
+    ).toBeNull();
+  });
+
+  it('rejects etags that are not CIDs', () => {
+    expect(
+      extractIpfsCidFromHeaders(headers({ etag: '"decafbad123"' })),
+    ).toBeNull();
+    expect(
+      extractIpfsCidFromHeaders(headers({ etag: '"abc/def"' })),
+    ).toBeNull();
   });
 });

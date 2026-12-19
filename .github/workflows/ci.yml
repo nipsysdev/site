@@ -211,6 +211,23 @@ jobs:
 
           IPNS_NAME=$(echo "$PUBLISH_RESP" | grep -oE 'Published to [a-zA-Z0-9]+' | awk '{print $3}')
           echo "IPNS Name: $IPNS_NAME"
+
+          if [ -z "$IPNS_NAME" ]; then
+            echo "::error::Could not read the published IPNS name from the kubo response"
+            exit 1
+          fi
+
+          BAKED_IPNS_NAME=$(grep -rhoE 'k2k4r8[0-9a-z]{50}' out --include='*.js' | sort -u)
+          if [ -z "$BAKED_IPNS_NAME" ]; then
+            echo "::error::No baked IPNS name found in the build output"
+            exit 1
+          fi
+
+          if [ "$IPNS_NAME" != "$BAKED_IPNS_NAME" ]; then
+            echo "::error::Published IPNS name $IPNS_NAME differs from the name baked into the build ($BAKED_IPNS_NAME); the 'site' key was rotated or recreated"
+            exit 1
+          fi
+
           echo "IPNS published successfully!"
           echo "Site available at: https://xav.dev"
 

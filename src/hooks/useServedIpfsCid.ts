@@ -1,55 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { extractIpfsCidFromHeaders } from '@/utils/ipfs-cid';
 
-const CID_PATTERN = /^[a-z0-9]+$/i;
-
-type HeaderReader = Pick<Headers, 'get'>;
+const FETCH_TIMEOUT_MS = 10_000;
 
 interface UseServedIpfsCidResult {
   cid: string | null;
   isResolving: boolean;
-}
-
-function cidFromIpfsPath(value: string): string | null {
-  const segments = value.split('/').filter(Boolean);
-  if (segments[0] !== 'ipfs') return null;
-  const candidate = segments[1];
-  return candidate && CID_PATTERN.test(candidate) ? candidate : null;
-}
-
-function cidFromIpfsRoots(value: string): string | null {
-  const candidate = value.split(',')[0]?.trim();
-  return candidate && CID_PATTERN.test(candidate) ? candidate : null;
-}
-
-function cidFromEtag(value: string): string | null {
-  const candidate = value.replace(/^W\//, '').replaceAll('"', '').trim();
-  return candidate && CID_PATTERN.test(candidate) ? candidate : null;
-}
-
-export function extractIpfsCidFromHeaders(
-  headers: HeaderReader,
-): string | null {
-  const ipfsPath = headers.get('x-ipfs-path');
-  if (ipfsPath) {
-    const cid = cidFromIpfsPath(ipfsPath);
-    if (cid) return cid;
-  }
-
-  const ipfsRoots = headers.get('x-ipfs-roots');
-  if (ipfsRoots) {
-    const cid = cidFromIpfsRoots(ipfsRoots);
-    if (cid) return cid;
-  }
-
-  const etag = headers.get('etag');
-  if (etag) {
-    const cid = cidFromEtag(etag);
-    if (cid) return cid;
-  }
-
-  return null;
 }
 
 export function useServedIpfsCid(): UseServedIpfsCidResult {
@@ -58,9 +16,18 @@ export function useServedIpfsCid(): UseServedIpfsCidResult {
 
   useEffect(() => {
     const pageUrl = `${window.location.origin}${window.location.pathname}`;
+    const controller = new AbortController();
     let cancelled = false;
+    const timeoutId = window.setTimeout(
+      () => controller.abort(),
+      FETCH_TIMEOUT_MS,
+    );
 
-    fetch(pageUrl, { cache: 'no-store' })
+    fetch(pageUrl, {
+      cache: 'no-store',
+      method: 'HEAD',
+      signal: controller.signal,
+    })
       .then((response) => extractIpfsCidFromHeaders(response.headers))
       .then((resolvedCid) => {
         if (cancelled) return;
@@ -73,6 +40,8 @@ export function useServedIpfsCid(): UseServedIpfsCidResult {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
     };
   }, []);
 

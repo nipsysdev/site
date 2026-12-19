@@ -50,7 +50,7 @@ export default function BuildInfoOutput() {
       className="flex flex-col gap-(--lsd-spacing-small) py-(--lsd-spacing-small)"
       data-prevent-terminal-focus
     >
-      <div className="grid grid-cols-2 gap-x-(--lsd-spacing-small) gap-y-(--lsd-spacing-small) w-fit">
+      <div className="grid grid-cols-2 gap-(--lsd-spacing-small) w-fit">
         {cell(
           t('buildTimeLabel'),
           buildTimestamp
