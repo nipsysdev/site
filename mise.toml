@@ -1,5 +1,3 @@
 [tools]
 node = "24"
 pnpm = "10"
-# Kubo (IPFS) CLI, used by the CI deploy job; the workflow reads the pin from here
-"aqua:ipfs/kubo" = "0.43.1"

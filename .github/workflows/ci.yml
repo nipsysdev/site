@@ -163,18 +163,23 @@ jobs:
           fetch-depth: 1
 
       - name: Set up tools using mise
+        id: mise
         uses: jdx/mise-action@v5
         with:
           cache: true
+          # The deploy environment adds mise.deploy.toml (kubo) on top of mise.toml
+          mise_env: deploy
 
-      # Kubo is pinned in mise.toml; the deploy action and the CLI steps below
-      # must all use that same version
-      - name: Read kubo version from mise.toml
+      # Kubo is pinned in mise.deploy.toml; the deploy action and the CLI steps
+      # below must all use that same version
+      - name: Read kubo version from mise
         id: kubo-version
+        env:
+          VERSIONS: ${{ steps.mise.outputs.versions }}
         run: |
-          version=$(sed -nE 's/^[[:space:]]*"aqua:ipfs\/kubo"[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' mise.toml)
+          version=$(jq -r '."aqua:ipfs/kubo"[0].version // empty' <<< "$VERSIONS")
           if [ -z "$version" ]; then
-            echo "::error::No aqua:ipfs/kubo pin found in mise.toml"
+            echo "::error::mise reported no aqua:ipfs/kubo version; check mise.deploy.toml and mise_env: deploy"
             exit 1
           fi
           echo "version=v${version}" >> "$GITHUB_OUTPUT"

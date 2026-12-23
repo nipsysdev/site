@@ -1,0 +1,5 @@
+# Deploy environment: loaded only when mise runs with MISE_ENV=deploy, which the CI
+# deploy job sets. Development machines and the lint/test/build jobs never load it.
+[tools]
+# Kubo (IPFS) CLI; the deploy action and the CLI steps of the deploy job use this pin
+"aqua:ipfs/kubo" = "0.43.1"
