@@ -14,6 +14,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 import Button from '@/components/Button';
+import Wordmark from '@/components/layout/Wordmark';
 import { LangLabels } from '@/constants/lang';
 import { Routes } from '@/constants/routes';
 import { Link, usePathname, useRouter } from '@/i18n/intl';
@@ -34,15 +35,10 @@ export default function AppSidebar() {
     <Sidebar>
       <SidebarContent>
         <div className="px-(--lsd-spacing-base) pt-(--lsd-spacing-base)">
-          <Link
-            href="/"
+          <Wordmark
+            className="inline-block"
             onClick={() => setOpenMobile(false)}
-            className="inline-block text-[16px] font-semibold leading-none text-(--lsd-text-neutral) transition-colors hover:text-(--lsd-primary)"
-          >
-            <span>xav</span>
-            <span className="text-accent">.</span>
-            <span>dev</span>
-          </Link>
+          />
         </div>
         <SidebarGroup>
           <SidebarGroupLabel>{tHeader('navigation')}</SidebarGroupLabel>
