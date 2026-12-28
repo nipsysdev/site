@@ -7,7 +7,7 @@ export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
-    <footer className="border-t border-(--lsd-border)/30 py-(--lsd-spacing-small) bg-(--lsd-foreground)/30">
+    <footer className="border-t border-(--lsd-border)/30 py-(--lsd-spacing-small)">
       <div className="mx-auto flex w-full max-w-(--lsd-shell-width) flex-col items-center gap-(--lsd-spacing-small) px-(--lsd-spacing-base) text-center">
         <Typography as="p" variant="label1" className="text-muted">
           <a

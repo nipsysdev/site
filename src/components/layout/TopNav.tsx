@@ -5,6 +5,7 @@ import { SidebarTrigger, useSidebar } from '@nipsys/lsd';
 import { useLocale, useTranslations } from 'next-intl';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Button from '@/components/Button';
+import Wordmark from '@/components/layout/Wordmark';
 import TerminalPrompt, {
   type TerminalPromptRef,
 } from '@/components/terminal/TerminalPrompt';
@@ -27,9 +28,8 @@ const INNER_BASE =
  * class order.
  */
 const CHROME_TRANSITION = 'transition-colors duration-200';
-const CHROME_BG = 'bg-(--lsd-foreground)/30';
 const CHROME_EDGE_IDLE = 'border-b border-transparent';
-const CHROME_EDGE_SOLID = `border-b border-(--lsd-border) ${CHROME_BG}`;
+const CHROME_EDGE_SOLID = 'border-b border-(--lsd-border)';
 const ACTIVE_TEXT = 'text-(--lsd-primary)';
 const INACTIVE_TEXT = 'text-(--lsd-text-secondary)';
 
@@ -101,17 +101,6 @@ export default function TopNav() {
 
   const activePath = pathname === '/' ? pathname : pathname.replace(/\/+$/, '');
 
-  const wordmark = (
-    <Link
-      href="/"
-      className="shrink-0 text-[16px] font-semibold leading-none text-(--lsd-text-neutral) transition-colors hover:text-(--lsd-primary)"
-    >
-      <span>xav</span>
-      <span className="text-accent">.</span>
-      <span>dev</span>
-    </Link>
-  );
-
   const cta = (
     <Button variant="filled" size="md" asChild>
       <Link href="/contact">{tHeader('cta')}</Link>
@@ -138,13 +127,11 @@ export default function TopNav() {
 
   return (
     <>
-      <header
-        className={`${HEADER_BASE} min-h-[72px] ${CHROME_TRANSITION} ${isScrolled ? CHROME_BG : ''}`}
-      >
+      <header className={`${HEADER_BASE} min-h-[72px]`}>
         <div
           className={`${INNER_BASE} flex items-center gap-(--lsd-spacing-larger)`}
         >
-          {wordmark}
+          <Wordmark className="shrink-0" />
 
           <nav
             aria-label={tHeader('primary')}
@@ -158,7 +145,7 @@ export default function TopNav() {
                   variant="ghost"
                   size="sm"
                   asChild
-                  className={`px-(--lsd-spacing-smaller) text-[17px] leading-5 font-normal transition-colors ${FOCUS_RING} ${
+                  className={`px-(--lsd-spacing-smaller) leading-5 font-normal transition-colors ${FOCUS_RING} ${
                     isActive
                       ? `font-medium ${ACTIVE_TEXT}`
                       : `${INACTIVE_TEXT} hover:text-(--lsd-text-neutral)`
