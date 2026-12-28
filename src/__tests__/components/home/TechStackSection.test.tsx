@@ -39,14 +39,14 @@ afterEach(() => {
 });
 
 describe('TechStackSection', () => {
-  it('renders twenty tabs with unique accessible names', () => {
+  it('renders twenty-four tabs with unique accessible names', () => {
     vi.stubGlobal('IntersectionObserver', IntersectingObserver);
     render(<TechStackSection />);
 
     const tabs = screen.getAllByRole('tab');
-    expect(tabs).toHaveLength(20);
+    expect(tabs).toHaveLength(24);
     const names = tabs.map((tab) => tab.getAttribute('aria-label'));
-    expect(new Set(names).size).toBe(20);
+    expect(new Set(names).size).toBe(24);
     expect(names).not.toContain('Gemini');
     expect(names).toContain('FastAPI');
     for (const name of TECH_ICON_NAMES) {
@@ -150,7 +150,7 @@ describe('TechStackSection', () => {
     expect(firstTab).toHaveFocus();
   });
 
-  it('auto-advances every 4 s and completes a full cycle in 80 s', () => {
+  it('auto-advances every 4 s and completes a full cycle in 96 s', () => {
     vi.stubGlobal('IntersectionObserver', IntersectingObserver);
     vi.useFakeTimers();
     render(<TechStackSection />);
@@ -165,9 +165,10 @@ describe('TechStackSection', () => {
     });
     expect(selectedLabel()).toBe(items.vue.label);
 
-    // Eighteen more steps land on the last tab, one more wraps to the start.
+    // Twenty-two more steps land on the last tab, one more wraps to the
+    // start.
     act(() => {
-      vi.advanceTimersByTime(18 * 4000);
+      vi.advanceTimersByTime(22 * 4000);
     });
     expect(selectedLabel()).toBe(items.ipfs.label);
 

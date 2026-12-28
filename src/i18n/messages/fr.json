@@ -191,6 +191,14 @@
           "label": "Docker",
           "what": "Une plateforme qui isole les applications dans des conteneurs, pour un comportement identique du développement à la production."
         },
+        "mongodb": {
+          "label": "MongoDB",
+          "what": "Une base de données documentaire ; je l’utilise comme cache de requêtes, avec une durée de vie par requête."
+        },
+        "elasticsearch": {
+          "label": "Elasticsearch",
+          "what": "Un moteur de recherche sur de grands corpus de texte ; j’étends ses générateurs de requêtes avec de nouveaux champs et filtres."
+        },
         "rust": {
           "label": "Rust",
           "what": "Un langage de programmation aussi rapide que le C++, sans plantages ni fuites de mémoire."
@@ -206,6 +214,14 @@
         "fastapi": {
           "label": "FastAPI",
           "what": "Un framework web Python moderne pour construire des APIs, avec une documentation interactive générée automatiquement."
+        },
+        "java": {
+          "label": "Java",
+          "what": "Un langage mature et fortement typé, celui des API Spring Boot que je construis."
+        },
+        "springboot": {
+          "label": "Spring Boot",
+          "what": "Un framework Java pour des API de production : validation, accès aux données, tests et déploiement intégrés."
         },
         "mlx": {
           "label": "MLX",
