@@ -12,7 +12,11 @@ export const TECH_ICON_NAMES = [
   'node',
   'python',
   'fastapi',
+  'java',
+  'springboot',
   'docker',
+  'mongodb',
+  'elasticsearch',
   'vitest',
   'cypress',
   'playwright',
@@ -33,11 +37,11 @@ type IconDef = {
 // Icon paths come from Simple Icons, licensed CC0 1.0 Universal. Thirteen are
 // copied verbatim from tag 9.0.0 of simple-icons/simple-icons
 // (https://raw.githubusercontent.com/simple-icons/simple-icons/9.0.0/icons/<slug>.svg);
-// Python, Docker, FastAPI (slug fastapi) and MCP
-// (slug modelcontextprotocol) come from release 16.41.0, the first release
-// publishing the latter. Pinia is not published at tag 9.0.0: its path
-// comes from the same library's develop branch. Non-Simple-Icons marks keep
-// their own source comments.
+// Python, Docker, FastAPI (slug fastapi), MCP (slug modelcontextprotocol),
+// Spring Boot, MongoDB, Elasticsearch and OpenJDK (the Java stand-in) come
+// from release 16.41.0, the first release publishing MCP. Pinia is not
+// published at tag 9.0.0: its path comes from the same library's develop
+// branch. Non-Simple-Icons marks keep their own source comments.
 const ICON_PATHS: Record<TechIconName, IconDef> = {
   typescript: {
     viewBox: '0 0 24 24',
@@ -127,6 +131,25 @@ const ICON_PATHS: Record<TechIconName, IconDef> = {
       <path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z" />
     ),
   },
+  mongodb: {
+    // MongoDB mark from Simple Icons release 16.41.0, slug mongodb
+    // (https://raw.githubusercontent.com/simple-icons/simple-icons/16.41.0/icons/mongodb.svg);
+    // licence CC0 1.0 Universal.
+    viewBox: '0 0 24 24',
+    children: (
+      <path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z" />
+    ),
+  },
+  elasticsearch: {
+    // Elasticsearch mark from Simple Icons release 16.41.0, slug
+    // elasticsearch
+    // (https://raw.githubusercontent.com/simple-icons/simple-icons/16.41.0/icons/elasticsearch.svg);
+    // licence CC0 1.0 Universal.
+    viewBox: '0 0 24 24',
+    children: (
+      <path d="M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z" />
+    ),
+  },
   rust: {
     viewBox: '0 0 24 24',
     children: (
@@ -179,6 +202,26 @@ const ICON_PATHS: Record<TechIconName, IconDef> = {
     viewBox: '0 0 24 24',
     children: (
       <path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896" />
+    ),
+  },
+  java: {
+    // Java is not published by Simple Icons (Oracle trademark); the OpenJDK
+    // mark from the same release stands in. Source: Simple Icons release
+    // 16.41.0, slug openjdk
+    // (https://raw.githubusercontent.com/simple-icons/simple-icons/16.41.0/icons/openjdk.svg);
+    // licence CC0 1.0 Universal.
+    viewBox: '0 0 24 24',
+    children: (
+      <path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z" />
+    ),
+  },
+  springboot: {
+    // Spring Boot mark from Simple Icons release 16.41.0, slug springboot
+    // (https://raw.githubusercontent.com/simple-icons/simple-icons/16.41.0/icons/springboot.svg);
+    // licence CC0 1.0 Universal.
+    viewBox: '0 0 24 24',
+    children: (
+      <path d="m23.693 10.7058-4.73-8.1844c-.4094-.7106-1.4166-1.2942-2.2402-1.2942H7.2725c-.819 0-1.8308.5836-2.2402 1.2942L.307 10.7058c-.4095.7106-.4095 1.873 0 2.5837l4.7252 8.189c.4094.7107 1.4166 1.2943 2.2402 1.2943h9.455c.819 0 1.826-.5836 2.2402-1.2942l4.7252-8.189c.4095-.7107.4095-1.8732 0-2.5838zM10.9763 5.7547c0-.5365.4377-.9742.9742-.9742s.9742.4377.9742.9742v5.8217c0 .5366-.4377.9742-.9742.9742s-.9742-.4376-.9742-.9742zm.9742 12.4294c-3.6427 0-6.6077-2.965-6.6077-6.6077.0047-2.0896.993-4.0521 2.6685-5.304a.8657.8657 0 0 1 1.2142.1788.8657.8657 0 0 1-.1788 1.2143c-2.1602 1.6048-2.612 4.6592-1.0072 6.8194 1.6049 2.1603 4.6593 2.612 6.8195 1.0072 1.2378-.9177 1.9673-2.372 1.9673-3.9157a4.8972 4.8972 0 0 0-1.9861-3.925c-.386-.2824-.466-.8284-.1836-1.2143.2824-.386.8283-.466 1.2143-.1835 1.6895 1.2471 2.6826 3.2238 2.6873 5.3228 0 3.6474-2.965 6.6077-6.6077 6.6077z" />
     ),
   },
   mcp: {

@@ -191,6 +191,14 @@
           "label": "Docker",
           "what": "A platform that runs applications in isolated containers, so they behave the same from development to production."
         },
+        "mongodb": {
+          "label": "MongoDB",
+          "what": "A document database; used as a query cache with a lifetime per query."
+        },
+        "elasticsearch": {
+          "label": "Elasticsearch",
+          "what": "A search engine over large text sets; its query builders extended with new fields and filters."
+        },
         "rust": {
           "label": "Rust",
           "what": "A programming language that runs as fast as C++ without the crashes and memory leaks."
@@ -206,6 +214,14 @@
         "fastapi": {
           "label": "FastAPI",
           "what": "A modern Python web framework for building APIs, with automatic interactive documentation."
+        },
+        "java": {
+          "label": "Java",
+          "what": "A mature, strongly typed language; the one behind the Spring Boot APIs."
+        },
+        "springboot": {
+          "label": "Spring Boot",
+          "what": "A Java framework for production APIs: validation, data access, tests and deployment built in."
         },
         "mlx": {
           "label": "MLX",
