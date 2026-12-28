@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "title": "Xavier Saliniere — Développeur front-end senior, IA appliquée",
+    "title": "Xavier Saliniere — Développeur full-stack senior, IA appliquée",
     "name": "Xavier Saliniere",
-    "description": "Développeur front-end senior qui conçoit des agents et automatisations IA — TypeScript, Vue, Angular, React, avec un intérêt prononcé pour l'auto-hébergement et le web décentralisé."
+    "description": "Développeur full-stack senior qui conçoit des plateformes et agents IA — TypeScript, Vue, Angular, React, avec un intérêt prononcé pour l'auto-hébergement et le web décentralisé."
   },
   "NotFound": {
     "heading": "Page introuvable",
@@ -92,7 +92,7 @@
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Xavier",
-      "subtitle": "Un développeur front-end senior qui conçoit des agents et automatisations IA"
+      "subtitle": "Un développeur full-stack senior qui conçoit des plateformes et agents IA"
     },
     "principles": {
       "heading": "Comment je développe",
