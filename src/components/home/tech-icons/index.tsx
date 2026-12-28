@@ -37,11 +37,11 @@ type IconDef = {
 // Icon paths come from Simple Icons, licensed CC0 1.0 Universal. Thirteen are
 // copied verbatim from tag 9.0.0 of simple-icons/simple-icons
 // (https://raw.githubusercontent.com/simple-icons/simple-icons/9.0.0/icons/<slug>.svg);
-// Python, Docker, FastAPI (slug fastapi) and MCP
-// (slug modelcontextprotocol) come from release 16.41.0, the first release
-// publishing the latter. Pinia is not published at tag 9.0.0: its path
-// comes from the same library's develop branch. Non-Simple-Icons marks keep
-// their own source comments.
+// Python, Docker, FastAPI (slug fastapi), MCP (slug modelcontextprotocol),
+// Spring Boot, MongoDB, Elasticsearch and OpenJDK (the Java stand-in) come
+// from release 16.41.0, the first release publishing MCP. Pinia is not
+// published at tag 9.0.0: its path comes from the same library's develop
+// branch. Non-Simple-Icons marks keep their own source comments.
 const ICON_PATHS: Record<TechIconName, IconDef> = {
   typescript: {
     viewBox: '0 0 24 24',
@@ -205,10 +205,9 @@ const ICON_PATHS: Record<TechIconName, IconDef> = {
     ),
   },
   java: {
-    // Java is shown with the OpenJDK mark: Simple Icons does not publish
-    // the Java mark itself (Oracle trademark), so the OpenJDK mark stands
-    // in, approved by the owner. Source: Simple Icons release 16.41.0, slug
-    // openjdk
+    // Java is not published by Simple Icons (Oracle trademark); the OpenJDK
+    // mark from the same release stands in. Source: Simple Icons release
+    // 16.41.0, slug openjdk
     // (https://raw.githubusercontent.com/simple-icons/simple-icons/16.41.0/icons/openjdk.svg);
     // licence CC0 1.0 Universal.
     viewBox: '0 0 24 24',

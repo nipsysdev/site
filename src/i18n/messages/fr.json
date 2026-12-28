@@ -193,11 +193,11 @@
         },
         "mongodb": {
           "label": "MongoDB",
-          "what": "Une base de données documentaire ; je l’utilise comme cache de requêtes, avec une durée de vie par requête."
+          "what": "Une base de données documentaire ; utilisée comme cache de requêtes, avec une durée de vie par requête."
         },
         "elasticsearch": {
           "label": "Elasticsearch",
-          "what": "Un moteur de recherche sur de grands corpus de texte ; j’étends ses générateurs de requêtes avec de nouveaux champs et filtres."
+          "what": "Un moteur de recherche sur de grands corpus de texte ; ses générateurs de requêtes étendus avec de nouveaux champs et filtres."
         },
         "rust": {
           "label": "Rust",
@@ -217,7 +217,7 @@
         },
         "java": {
           "label": "Java",
-          "what": "Un langage mature et fortement typé, celui des API Spring Boot que je construis."
+          "what": "Un langage mature et fortement typé, celui des API Spring Boot."
         },
         "springboot": {
           "label": "Spring Boot",

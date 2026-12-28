@@ -193,11 +193,11 @@
         },
         "mongodb": {
           "label": "MongoDB",
-          "what": "A document database; I use it as a query cache with a lifetime per query."
+          "what": "A document database; used as a query cache with a lifetime per query."
         },
         "elasticsearch": {
           "label": "Elasticsearch",
-          "what": "A search engine over large text sets; I extend its query builders with new fields and filters."
+          "what": "A search engine over large text sets; its query builders extended with new fields and filters."
         },
         "rust": {
           "label": "Rust",
@@ -217,7 +217,7 @@
         },
         "java": {
           "label": "Java",
-          "what": "A mature, strongly typed language; the one behind the Spring Boot APIs I build."
+          "what": "A mature, strongly typed language; the one behind the Spring Boot APIs."
         },
         "springboot": {
           "label": "Spring Boot",
