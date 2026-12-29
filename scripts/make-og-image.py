@@ -104,7 +104,7 @@ def main() -> None:
     role_font = load_ubuntu_ttf("Regular", 40)
 
     name = "Xavier Saliniere"  # no accent on the e, by owner decision
-    role = "Senior front-end developer, Applied AI"
+    role = "Senior Full-Stack Developer, AI Applications"
 
     margin_x = 110
     name_bbox = draw.textbbox((0, 0), name, font=name_font)

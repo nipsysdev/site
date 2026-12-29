@@ -31,11 +31,11 @@
   },
   "AboutMe": {
     "name": "Xavier Saliniere",
-    "tagline": "développeur front-end / agents IA / web3",
+    "tagline": "développeur full-stack / agents IA / web3",
     "badges": {
       "location": "France → Canada → France",
       "experience": "10+ ans à construire sur le web",
-      "focus": "TypeScript · Vue · Angular · React",
+      "focus": "TypeScript · Vue · Spring Boot · Python",
       "goal": "Self-hosting"
     },
     "bio": {
